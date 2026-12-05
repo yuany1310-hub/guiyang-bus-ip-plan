@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>李总 · 贵阳大巴 IP 全案</title>
+<style>
+:root{
+  --ink:#101828; --ink2:#344054; --muted:#667085; --line:#e7e5e0;
+  --paper:#fbfaf7; --card:#ffffff; --accent:#c2410c; --accent2:#9a3412;
+  --gold:#a16207; --navy:#0f172a; --blue:#1e3a5f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  background:var(--paper); color:var(--ink2); line-height:1.85; font-size:15.5px;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+/* ---------- cover ---------- */
+.cover{
+  background:linear-gradient(155deg,#0b1220 0%,#132033 45%,#1b2c44 100%);
+  color:#fff; padding:88px 8vw 72px; position:relative; overflow:hidden;
+  min-height:62vh; display:flex; flex-direction:column; justify-content:center;
+}
+.cover::after{
+  content:''; position:absolute; right:-8%; top:-18%; width:520px; height:520px;
+  background:radial-gradient(circle,rgba(194,65,12,.22),transparent 68%); border-radius:50%;
+}
+.cover::before{
+  content:''; position:absolute; left:-6%; bottom:-30%; width:420px; height:420px;
+  background:radial-gradient(circle,rgba(30,58,95,.55),transparent 70%); border-radius:50%;
+}
+.cover .kicker{
+  font-size:11.5px; letter-spacing:4px; color:rgba(255,255,255,.42);
+  margin-bottom:24px; position:relative; z-index:2; text-transform:uppercase;
+}
+.cover h1{
+  color:#fff;
+  font-size:clamp(30px,4.4vw,54px); font-weight:800; line-height:1.18;
+  letter-spacing:-.5px; margin-bottom:18px; position:relative; z-index:2;
+}
+.cover h1 em{font-style:normal;color:#f97316}
+.cover .sub{
+  font-size:clamp(14px,1.5vw,17px); color:rgba(255,255,255,.62);
+  max-width:min(640px,100%); width:100%; line-height:1.8; position:relative; z-index:2;
+}
+.cover .tags{margin-top:32px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+.cover .tags span{
+  font-size:12px;padding:6px 14px;border:1px solid rgba(255,255,255,.18);
+  border-radius:99px;color:rgba(255,255,255,.72);
+}
+.cover .meta{
+  margin-top:44px;display:flex;gap:44px;flex-wrap:wrap;position:relative;z-index:2;
+  border-top:1px solid rgba(255,255,255,.1);padding-top:22px;
+}
+.cover .meta div{font-size:12px;color:rgba(255,255,255,.38);letter-spacing:.5px}
+.cover .meta b{display:block;font-size:15px;color:rgba(255,255,255,.86);font-weight:600;margin-top:3px;letter-spacing:0}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px;display:grid;grid-template-columns:236px 1fr;gap:56px}
+nav.toc{
+  position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;
+  padding:44px 0 40px;font-size:13px;
+}
+nav.toc .t{font-size:10.5px;letter-spacing:2.5px;color:var(--muted);margin-bottom:16px;font-weight:700}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:4px 0 4px 12px;border-left:2px solid transparent;border-bottom:none;line-height:1.5}
+nav.toc a:hover{color:var(--accent);border-left-color:var(--accent)}
+nav.toc a.lv3{padding-left:24px;font-size:12.3px;color:var(--muted)}
+nav.toc .grp{margin-top:16px;font-weight:700;color:var(--ink);font-size:12.5px;padding-left:0;border-left:none;line-height:1.45}
+nav.toc a.grp:hover{border-left-color:transparent}
+nav.toc a.lv3{padding-left:12px;font-size:11.8px;color:var(--muted);line-height:1.5;border-left:2px solid transparent}
+nav.toc a.lv3:hover{color:var(--accent);border-left-color:#f0d9cb}
+
+main{padding:48px 0 100px;min-width:0}
+.chapter{margin-bottom:70px;padding-bottom:10px}
+.chapter-label{
+  font-size:11px;letter-spacing:2.5px;color:var(--accent);font-weight:700;margin-bottom:8px;
+}
+h1{font-size:30px;color:var(--ink);font-weight:800;line-height:1.3;margin:6px 0 20px;letter-spacing:-.3px}
+h2{
+  font-size:24px;color:var(--ink);font-weight:800;margin:52px 0 18px;line-height:1.35;
+  padding-bottom:12px;border-bottom:1px solid var(--line);position:relative;letter-spacing:-.2px;
+}
+h2 .h2num{
+  display:inline-block;font-size:12px;font-weight:700;color:var(--accent);
+  letter-spacing:1px;margin-right:12px;vertical-align:middle;
+  background:#fff7ed;padding:3px 9px;border-radius:5px;
+}
+h3{font-size:18px;color:var(--ink);font-weight:700;margin:36px 0 12px;line-height:1.45}
+h4{font-size:15.5px;color:var(--ink);font-weight:700;margin:24px 0 8px}
+p{margin:0 0 13px;max-width:76ch}
+strong{color:var(--ink);font-weight:700}
+a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(194,65,12,.28)}
+a:hover{border-bottom-color:var(--accent)}
+code{
+  background:#f1efe9;padding:1px 5px;border-radius:4px;font-size:.9em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#8a4b1f;
+}
+pre.code{
+  background:#0f172a;color:#e2e8f0;padding:20px 22px;border-radius:10px;
+  overflow-x:auto;margin:16px 0;font-size:13px;line-height:1.7;
+}
+pre.code code{background:none;color:inherit;padding:0}
+
+ul,ol{margin:10px 0 16px;padding-left:22px}
+li{margin:5px 0;line-height:1.75}
+li::marker{color:var(--accent)}
+li.task{list-style:none;margin-left:-18px}
+li.task.done{color:var(--muted)}
+
+hr.rule{border:none;height:1px;background:var(--line);margin:38px 0}
+
+blockquote.quote{
+  background:var(--card);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:16px 22px;margin:16px 0;color:var(--ink2);
+}
+blockquote.quote p:last-child{margin-bottom:0}
+blockquote.quote strong{color:var(--accent2)}
+
+.table-wrap{
+  margin:18px 0;border:1px solid var(--line);border-radius:10px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--card);box-shadow:0 1px 2px rgba(16,24,40,.04);
+}
+table{width:100%;border-collapse:collapse;font-size:13.6px}
+thead th{
+  background:#0f172a;color:#fff;padding:11px 14px;text-align:left;
+  font-weight:600;font-size:12.8px;letter-spacing:.3px;white-space:nowrap;
+}
+tbody td{padding:10px 14px;border-bottom:1px solid #f2f0eb;vertical-align:top;line-height:1.65}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fdfcfa}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-space:nowrap}
+
+/* callout: 用 blockquote 里带 emoji/符号的自动变化略过，保持简洁 */
+
+/* ---------- footer ---------- */
+footer{
+  background:#0b1220;color:rgba(255,255,255,.45);padding:44px 8vw;font-size:12.5px;line-height:2;
+}
+footer b{color:#fff;font-weight:600;display:block;margin-bottom:8px;font-size:13px}
+
+@media(max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:0;padding:0 18px}
+  nav.toc{position:static;max-height:none;padding:26px 0 0;border-bottom:1px solid var(--line);margin-bottom:20px}
+  nav.toc .grp,nav.toc a{display:none}
+  nav.toc .t{margin-bottom:0}
+  main{padding:26px 0 60px}
+  h2{font-size:20px;margin:40px 0 14px}
+  table{font-size:12.6px;min-width:620px}
+  thead th,tbody td{padding:8px 10px}
+  .cover{padding:56px 6vw 46px}
+  .cover h1{font-size:30px}
+  .cover .sub{font-size:14px;max-width:100%}
+  .cover .meta{gap:22px}
+}
+@media print{
+  nav.toc{display:none}
+  .wrap{display:block;max-width:none}
+  .cover{min-height:auto;padding:40px}
+  h2{page-break-after:avoid}
+  .table-wrap,blockquote{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="kicker">IP STRATEGY · 2026 Q4</div>
+  <h1>「车是自己的」<br><em>李总</em>·贵阳大巴 IP 全案</h1>
+  <p class="sub">
+    一个 37 岁、有几十台自营大巴、客运与旅行社双资质的贵阳人，
+    如何在不打价格战、不碰合规红线的前提下，
+    用视频号把「跑不掉」变成一门可持续的生意。
+  </p>
+  <div class="tags">
+    <span>视频号主战场</span><span>12 周内容日历</span><span>12 条完整口播</span>
+    <span>50 条选题库</span><span>多对标综合</span><span>合规风控</span>
+  </div>
+  <div class="meta">
+    <div>对象<b>李总 · 贵阳 · 37 岁</b></div>
+    <div>资产<b>几十台自营大巴 · 双资质</b></div>
+    <div>版本<b>v1.0</b></div>
+    <div>生成<b>2026.12.04</b></div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc"><div class="t">目录</div><a class="grp" href="#part01">01 · 主案：定位与内容战略</a><a class="lv3" href="#h0">执行摘要</a><a class="lv3" href="#h1">对标综合：九个真样本，各取一块，拼一个别人没有的东西</a><a class="lv3" href="#h8">IP 定位</a><a class="lv3" href="#h15">内容战略：一个母题，五条线</a><a class="lv3" href="#h19">选题库（50条）</a><a class="lv3" href="#h25">首批 12 条的发布顺序</a><a class="lv3" href="#h26">口播语言配方（李总专属）</a><a class="lv3" href="#h31">视觉与剪辑规范</a><a class="lv3" href="#h35">合规红线（这一章比流量更重要）</a><a class="lv3" href="#h41">下一步（本方案的落地入口）</a><a class="grp" href="#part02">02 · 首批 12 条口播脚本</a><a class="lv3" href="#h0">六段式母版（背下来，所有选题往里套）</a><a class="lv3" href="#h1">钩子公式库（每条从这三类里选一个）</a><a class="lv3" href="#h2">收口公式（三种，轮着用）</a><a class="lv3" href="#h3">节奏铁律（剪辑时逐条对）</a><a class="lv3" href="#h4">事实校准表（拍摄前必须先填）</a><a class="lv3" href="#h5">第 1 条｜几十台大巴，我为什么不敢说最便宜</a><a class="lv3" href="#h9">第 2 条｜坐我们车的老人，我最怕三件事</a><a class="lv3" href="#h13">第 3 条｜早上五点二十，我在贵阳北站接了三十二位老人</a><a class="lv3" href="#h16">第 4 条｜跑一趟荔波，我把票据摊桌上了</a><a class="lv3" href="#h19">第 5 条｜替爸妈报团，先问这五句</a><a class="lv3" href="#h22">第 6 条｜999 块的贵州团，钱从哪儿赚回来</a><a class="lv3" href="#h25">第 7 条｜49 座的车，我只卖 36 个位</a><a class="lv3" href="#h28">第 8 条｜铜仁的、毕节的、遵义的，能不能上车</a><a class="lv3" href="#h31">第 9 条｜我们的司机，一年要刷掉几个人</a><a class="lv3" href="#h34">第 10 条｜车上那个红箱子，今天打开给你看</a><a class="lv3" href="#h37">第 11 条｜贵州几月来最好？有一个月我劝你别来</a><a class="lv3" href="#h40">第 12 条｜公司包车，为什么别找中介</a><a class="lv3" href="#h43">这 12 条怎么排（每条只干一件事）</a><a class="lv3" href="#h44">拍摄执行清单</a><a class="lv3" href="#h45">十个最容易翻车的点</a><a class="grp" href="#part03">03 · 12 周内容日历与拍摄排产</a><a class="lv3" href="#h0">12 周主线设计</a><a class="lv3" href="#h1">12 周日历（36 条）</a><a class="lv3" href="#h14">拍摄排产（每周半天，拍 3 条）</a><a class="lv3" href="#h18">发布时间与频率</a><a class="lv3" href="#h22">第 1-4 周的额外动作（除发视频外）</a><a class="lv3" href="#h23">每月复盘模板（每月最后一个周五填）</a><a class="grp" href="#part04">04 · 视频号 + 抖音 双平台运营 SOP</a><a class="lv3" href="#h0">两个平台不是&quot;发两遍&quot;，是&quot;干两件事&quot;</a><a class="lv3" href="#h1">账号装修（第 1 周必须做完）</a><a class="lv3" href="#h5">发布 SOP（每条视频照做）</a><a class="lv3" href="#h11">评论区运营（这是转化的主战场）</a><a class="lv3" href="#h16">搜索流量（被严重低估的一块）</a><a class="lv3" href="#h20">投流（第二阶段再开，别一上来就烧钱）</a><a class="lv3" href="#h24">直播（第 2 个月起，每月 2 场）</a><a class="lv3" href="#h29">数据看板（每周一填，5 分钟）</a><a class="lv3" href="#h30">团队分工（1-2 人怎么转）</a><a class="grp" href="#part05">05 · 私域承接 · 变现 · 合规</a><a class="lv3" href="#h0">转化漏斗（每一层都要有人管）</a><a class="lv3" href="#h3">私域承接：企微 + 社群</a><a class="lv3" href="#h11">报名与收款（把&quot;最后一公里&quot;做顺）</a><a class="lv3" href="#h16">平台成交还是私域成交？（这是一道算得清的题）</a><a class="lv3" href="#h22">三阶变现设计（不把鸡蛋放一个篮子）</a><a class="lv3" href="#h27">合规风控（这一章比流量重要十倍）</a><a class="lv3" href="#h32">老带新与复购（合规版）</a><a class="lv3" href="#h36">风险预判与应对</a><a class="lv3" href="#h38">这一章的三句话</a><a class="grp" href="#part06">06 · 90 天执行计划与指标</a><a class="lv3" href="#h0">三个阶段的总览</a><a class="lv3" href="#h1">第一阶段（第 1-4 周）：冷启动 + 人设打桩</a><a class="lv3" href="#h7">第二阶段（第 5-8 周）：转化 + 直播试水</a><a class="lv3" href="#h13">第三阶段（第 9-12 周）：放大 + 复制</a><a class="lv3" href="#h18">90 天总表</a><a class="lv3" href="#h19">三个必须设的&quot;熔断机制&quot;</a><a class="lv3" href="#h20">每周一次的 10 分钟复盘会（固定动作）</a><a class="grp" href="#part07">07 · 附录：对标清单、数据来源与待核事项</a><a class="lv3" href="#h0">A. 对标样本清单（9 个「取结构」+ 4 个「只看不取」）</a><a class="lv3" href="#h2">B. 关键数据与规则来源</a><a class="lv3" href="#h6">C. 法规条文清单（合规章节的依据）</a><a class="lv3" href="#h7">D. 待核事项清单（请李总逐条拍板）</a><a class="lv3" href="#h8">E. 本方案的边界</a><a class="lv3" href="#h9">F. 一句话收尾</a></nav>
+<main><section class="chapter" id="part01"><div class="chapter-label">PART 01</div><h1>主案：定位与内容战略</h1><blockquote class="quote"><p>对象：李总，37 岁，贵阳，自有客运公司（道路旅客运输资质）+ 自有旅行社资质，几十台自营大巴</p><p>参照：9 个跨平台、跨行业的可核验样本（含视频号「周导带队只收车费」13 条样本数据）</p><p>目标：12 周内跑通「内容 → 加微 → 报名 → 成团」的完整闭环</p></blockquote>
+<hr class="rule">
+<h2 id="h0"><span class="h2num">01</span>执行摘要</h2>
+<p><strong>这份方案没有沿用任何一个现成账号的打法。</strong></p>
+<p>我们把能找到的九个样本拆开看了——视频号的周导、抖音的向山和阿智、42 万粉的 37 岁中巴司机、单场直播 200 万的旅行社老板、月更两条却做出 70% 到店量的汽修老板、贵阳本地只有 2 万粉的报价单号——然后只做一件事：<strong>从每个样本里取一块能用的结构，拼成一个别人没有的东西。</strong></p>
+<p>拼出来的结论很直接：</p>
+<blockquote class="quote"><p><strong>李总不该卖"便宜"，该卖"算得清"。</strong></p><p>周导用"只收车费"占住了"便宜"这个词；这个词谁都能喊，喊到最后只能比谁更狠。李总有几十台车、双资质、一支司机队伍——<strong>他能喊一句别人喊不出来的话：账我摊开给你看，跑不掉的人是我。</strong></p></blockquote>
+<p>三条支撑判断：</p>
+<ol><li><strong>"只收车费"不能抄。</strong> 除周导外，我们没查到同类稳定爆款；而"只收车费"正是《旅游法》第三十五条"不合理低价"的高危表述。既没验证过，又踩在线上。</li><li><strong>李总的位置是空的。</strong> 贵阳本地做旅游的，要么是导游个人 IP，要么是报价单小号，要么是旅行社直播间——<strong>"有几十台车的老板本人出镜"，目前没人占。</strong></li><li><strong>这个赛道的信任，不在风景，在证据。</strong> 银发旅游的公开案例里，情绪决定看完、信息决定相信、"可截图的细节"才决定下单；80% 的订单最终在私域完成，不在平台。</li></ol>
+<p>定位一句话：</p>
+<blockquote class="quote"><p><strong>「车是自己的」——贵阳 37 岁大巴老板，用几十台自营车，做贵州人自己的团。</strong></p></blockquote>
+<p>内容公式（详见 1.5）：</p>
+<pre class="code"><code>资产开场（几十台车）→ 算一笔账（成本逐项）→ 一个可截图的硬指标
+→ 替观众问一句话 → 一个低门槛动作（留城市，发表）</code></pre>
+<p>三条必须先做的减法（不做这三条，后面全部白搭）：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>必须砍掉的</th><th>原因</th></tr></thead>
+<tbody>
+<tr><td><strong>不要抄"只收车费"这五个字</strong></td><td>一是毛利撑不住几十台车；二是"低价"是文旅执法的重点词；三是抄了永远只是周导的平替</td></tr>
+<tr><td><strong>不要做"股东/编号/分红"</strong></td><td>这是非法集资的经典外观（会员卡游、投资项目游），中老年客群尤其敏感，一旦被举报，账号和执照一起没</td></tr>
+</tbody></table></div>
+<p>三条必须先做的减法（不做这三条，后面全部白搭）：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>必须砍掉的</th><th>原因</th></tr></thead>
+<tbody>
+<tr><td><strong>不要抄"只收车费"这五个字</strong></td><td>一是毛利撑不住几十台车；二是"低价"是文旅执法的重点词；三是抄了永远只是周导的平替</td></tr>
+<tr><td><strong>不要做"股东/编号/分红"</strong></td><td>这是非法集资的经典外观（会员卡游、投资项目游），中老年客群尤其敏感，一旦被举报，账号和执照一起没</td></tr>
+<tr><td><strong>不要把客群做成"什么都接"</strong></td><td>什么团都发，算法就打不出标签。内容先服务"贵阳出发的中老年长线团"，其余靠一条视频带过</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h1"><span class="h2num">02</span>对标综合：九个真样本，各取一块，拼一个别人没有的东西</h2>
+<h3 id="h2">先说结论：一个都不抄</h3>
+<p>我们查了抖音、视频号、小红书上跟这件事相关的账号，一共九个可核验的样本。结论有三条：</p>
+<p><strong>第一，"只收车费"这条路不能抄。</strong> 我们没有查到除周导之外的同类稳定爆款；最接近的案例是视频号上一条"某地—西藏"的大巴线路视频（衍生出多个地名版本），但它是 9800 元/19 天的打包价，<strong>不是"只收车费"</strong>，报道也没披露互动数据。而"只收车费"这四个字，恰恰是《旅游法》第三十五条"不合理低价"的高危表述。<strong>既没验证过，又踩在线上。</strong></p>
+<p><strong>第二，李总真正的位置，是一个空位。</strong> 贵阳本地做旅游的，要么是导游个人 IP（讲景点），要么是报价单小号（贴价格），要么是旅行社直播间（卖线路）。<strong>"有几十台车的老板本人出镜"这个位子，目前没人占。</strong></p>
+<p><strong>第三，能抄的从来不是内容，是结构。</strong> 下面九个样本，每个只取一块，谁都不整段搬。</p>
+<h3 id="h3">九个样本：它证明了什么，取哪一块</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>样本</th><th>平台/量级</th><th>它证明了什么</th><th>取哪一块</th><th>不取什么</th></tr></thead>
+<tbody>
+<tr><td>A</td><td><strong>周导带队只收车费</strong></td><td>视频号，湖北</td><td>13 条样本里，转发最高的是"自己的车只赚个车费"（377 转/418 赞/219 评），<strong>爆的是账，不是风景</strong></td><td>"把成本摊开"这个动作</td><td>不抄"只收车费"的定价承诺，不抄"精神股东"的身份玩法</td></tr>
+<tr><td>B</td><td><strong>玩拍管家向山</strong></td><td>抖音，近 30 万粉、近 140 万赞</td><td>旅行社负责人<strong>在直播间把成本摊开</strong>，不打价格战也卖得动</td><td>"老板亲自算账"的姿态</td><td>他是渠道方没有车，这层学不来也不用学</td></tr>
+<tr><td>C</td><td><strong>农村客运小飞机（万利军，37 岁）</strong></td><td>抖音，约 42 万粉</td><td>一个 37 岁司机、一台 19 座中巴，靠<strong>固定线路 + 固定场景 + 方言</strong>做到 42 万粉</td><td>"固定场景反复拍"的纪律</td><td>只有一台车，没有交付规模，接不了团</td></tr>
+<tr><td>D</td><td><strong>度假的阿智</strong></td><td>抖音，播放上千万</td><td><strong>"这趟团的钱到底怎么算"是这个赛道最大的流量</strong></td><td>"替观众问出那句不敢问的话"</td><td>靠猎奇和嘲讽，不解决"怎么选对团"</td></tr>
+<tr><td>E</td><td><strong>黄山查理</strong></td><td>抖音，旅行社+民宿老板</td><td>老板本人直播讲线路，<strong>单场 31 万</strong>；他主张"纯玩、慢旅游"</td><td>"老板IP + 直播成交"的闭环</td><td>他是黄山单点目的地，李总是集散地，产品结构不同</td></tr>
+<tr><td>F</td><td><strong>老娄旅行（无锡青旅）</strong></td><td>视频号，711 条原创</td><td>冷启动 1 年半、每晚 2 小时直播，<strong>单场约 200 万</strong>；客群 50-70 岁</td><td>"熬"的耐心 + "一价全包、不购物、不赶路"的可核验承诺</td><td>10 人直播团队，小团队学不来</td></tr>
+<tr><td>G</td><td><strong>徽子墨的旅途见闻</strong></td><td>视频号+抖音，全平台百万粉</td><td>视频号"几乎每条万赞"；60 岁一人一车</td><td>"用可验证的数字讲勇气"（29 天、9566 元）</td><td>高危自驾不可复制，别把冒险包装成适老</td></tr>
+<tr><td>H</td><td><strong>董哥修宝马</strong></td><td>抖音，39.4 万粉</td><td><strong>月更 1-2 条</strong>，70%-80% 客户来自抖音；靠"替车主说话"</td><td>"反向裁判者"姿态：站在客户一边质疑行业惯例</td><td>他是单店服务，李总是重资产运输</td></tr>
+<tr><td>I</td><td><strong>老徐包车（贵阳）</strong></td><td>抖音，2.0 万粉</td><td>一张"贵阳包车价格表"就能吃搜索流量</td><td>"报价单即内容"的搜索打法</td><td>只有价格没有人，没有信任</td></tr>
+</tbody></table></div>
+<p><strong>另外三个只看不取的：</strong> 李福贵（千万粉，带 46 位老人游郑州，单条近 900 万赞）——素人善举，不可设计；徐州飞燕、湘西中巴女司机（38-68 万粉）——靠"女性开大车"的身份反差，李总没有这个反差；丽江涛哥（全网近百万，单条 2300 万播放）——文旅讲解+日更，是目的地导游的路子，不是车队老板的路子。</p>
+<h3 id="h4">从九个样本里，能提出四条铁律</h3>
+<p><strong>铁律一：资产是流量入口，人格才是护城河。</strong></p>
+<p>我们看了五个非旅游行业的重资产老板样本（紧固件厂、大件运输、汽修、民宿、养牛合作社），发现一个反常识的事实：<strong>资产规模本身不构成壁垒。</strong></p>
+<ul><li>做紧固件的程昊天，抖音只有 5.7 万粉，却拿到 3000 多条客户线索、300 万成交；</li><li>做汽修的董哥，39.4 万粉，月更 1-2 条，70%-80% 的到店客户来自抖音；</li><li>反过来，抖音上"厂二代"账号至少有 1413 个，百万粉的屈指可数，大多数停在 10 万以下。</li></ul>
+<p><strong>差距不在资产，在"资产有没有被翻译成人格"。</strong> 厂二代拍晨会、拍巡厂、拍设备，拍的是背景板；董哥拍的是"这个塑料油底壳该不该换"——<strong>老板不是主角，客户的问题才是主角。</strong></p>
+<p><strong>铁律二：纯情绪互动最低，纯猎奇播放最高，但都难成交；"信息+情绪"最稳。</strong></p>
+<p>银发旅游的爆款拆下来是这样：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>类型</th><th>代表</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>纯情绪（生活流）</td><td>大玲子和爸妈去旅行（日更吃饭逛景区）</td><td>单条最高 3762 播放——<strong>真实不等于可看</strong></td></tr>
+<tr><td>纯猎奇（揭秘）</td><td>度假的阿智</td><td>播放上千万，但<strong>接不了单</strong></td></tr>
+<tr><td><strong>信息+情绪</strong></td><td>徽子墨（29 天 9566 元）、老娄（一价全包不购物）</td><td>视频号万赞、单场 200 万</td></tr>
+</tbody></table></div>
+<p><strong>情绪决定看完，信息决定相信，"可截图的细节"决定下单。</strong></p>
+<p><strong>铁律三：子女是付款人，父母是体验者。</strong></p>
+<p>这是整个赛道最容易被忽略的一条。银发旅游的实际决策链是：</p>
+<pre class="code"><code>子女刷到 → 觉得靠谱 → 转给爸妈 → 爸妈看完觉得&quot;这人还行&quot; → 子女付款</code></pre>
+<p>所以一条视频必须<strong>同时过两关</strong>：</p>
+<ul><li>让<strong>子女</strong>看到"可核验的安全证据"（资质、保险、合同、司机、应急）</li><li>让<strong>父母</strong>看到"被尊重的体面"（座位宽、不赶路、有人管、同龄人）</li></ul>
+<p><strong>只对老人说话的内容，转化率会砍一半</strong>——因为付钱的那个人没被说服。</p>
+<p><strong>铁律四：成交在私域，不在平台。</strong></p>
+<ul><li>抖音酒旅团购的核销率<strong>不到 50%</strong>，商家自运营的<strong>不到 30%</strong>，携程约 90%（<a href="https://www.36kr.com/p/3710885092029192" target="_blank" rel="noopener">36氪</a>、<a href="https://www.huxiu.com/article/4839534.html" target="_blank" rel="noopener">虎嗅</a>）；</li><li>某平台披露，其服务的银发游客中 <strong>80% 的订单在私域完成</strong>（单一平台口径，非行业统计）。</li></ul>
+<p>对李总的含义：<strong>平台上只卖"门票"，不卖"团"。</strong> 团在自己手里成交，省掉 3%-5% 的抽佣，也避开平台对低价游的治理。</p>
+<h3 id="h5">三种被验证过的姿态，李总选哪一种</h3>
+<p>重资产老板出镜，最容易死在"不会说"。要么卖惨（"我太难了"），要么吹牛（"我们最强"）。这两条路都不适合李总——他是 37 岁、有几十台车、不差钱也不惨的人。</p>
+<p>行业里被验证过的第三种、第四种、第五种姿态是：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>姿态</th><th>做法</th><th>代表</th><th>适不适合李总</th></tr></thead>
+<tbody>
+<tr><td><strong>透明算账者</strong></td><td>公开成本、报价结构、利润来源</td><td>向山、看见卡车人</td><td>✅ <strong>最适合，作为主线</strong></td></tr>
+<tr><td><strong>职业纪录者</strong></td><td>把外人不懂的现场讲清楚，不评判、不煽情</td><td>镖师雨豪（大件运输，单集 280 万赞）</td><td>✅ 作为副线，占 30%</td></tr>
+<tr><td><strong>反向裁判者</strong></td><td>站在客户一边，质疑行业惯例</td><td>董哥修宝马（替车主骂塑料油底壳）</td><td>⚠️ 每月 1 条，不能多（容易得罪同行）</td></tr>
+<tr><td>卖惨型</td><td>"我有多难"</td><td class="num">—</td><td>❌ 37 岁老板卖惨，观众不信</td></tr>
+<tr><td>吹牛型</td><td>"我们最强"</td><td class="num">—</td><td>❌ 广告法风险 + 观众反感</td></tr>
+</tbody></table></div>
+<p><strong>李总的人设，就是"透明算账者"这三个字的具象化：</strong></p>
+<blockquote class="quote"><p>别人怕你算，我不怕。<strong>我把账摊开，你自己判断值不值。</strong></p></blockquote>
+<p>这句话解决了三个问题：不卖惨、不吹牛、不承诺最低价，但建立了最强的信任。</p>
+<h3 id="h6">李总的原创公式（不是周导的，也不是任何一个样本的）</h3>
+<p>把上面九块拼起来，得到这个公式：</p>
+<pre class="code"><code>【第一层：资产开场 3 秒】
+   用&quot;几十台车&quot;这个别人没有的画面，把人钉住
+   ——取自 C（固定场景）、A（第一帧就是信息）
+
+        ↓
+【第二层：算一笔账 30-45 秒】
+   把这一趟的真实成本，一项一项念出来
+   ——取自 A（成本摊开）、B（老板亲自算）、I（报价单）
+
+        ↓
+【第三层：给一个可截图的硬指标 15 秒】
+   0 进店 / 一天车程不超 X 小时 / 49 座只坐 36 人 / 司机五道关
+   ——取自 F（一价全包的承诺）、银发铁律（可截图的细节）
+
+        ↓
+【第四层：替观众问一句话 10 秒】
+   &quot;你是不是也觉得，这么便宜肯定有套路？&quot;
+   ——取自 D（替观众问出不敢问的话）、H（站在客户一边）
+
+        ↓
+【第五层：一个低门槛动作 5 秒】
+   &quot;评论区留个城市，我把成本表发你&quot;
+   ——取自 A（留言给个车费）、I（留资）</code></pre>
+<p><strong>这个公式跟周导最大的区别：</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>维度</th><th>周导</th><th>李总</th></tr></thead>
+<tbody>
+<tr><td>核心承诺</td><td>只收车费（价格）</td><td>账算给你看（透明）</td></tr>
+<tr><td>信任来源</td><td>我便宜</td><td>我赔得起、跑不掉</td></tr>
+<tr><td>可复制性</td><td>谁都能喊"只收车费"</td><td>没有几十台车，喊不出"跑不掉"</td></tr>
+<tr><td>合规风险</td><td>高（不合理低价）</td><td>低（讲成本，不讲最低价）</td></tr>
+<tr><td>内容寿命</td><td>一旦有人更便宜就失效</td><td>越讲越厚（成本、制度、人）</td></tr>
+</tbody></table></div>
+<h3 id="h7">为什么这个组合别人抄不走</h3>
+<p>一个同行想抄李总，他需要同时具备：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>李总有</th><th>同行要抄，需要</th><th>难度</th></tr></thead>
+<tbody>
+<tr><td>几十台自营大巴</td><td>几千万固定资产 + 几年积累</td><td>极高</td></tr>
+<tr><td>客运 + 旅行社双资质</td><td>两张证 + 合规运营记录</td><td>高（且要时间）</td></tr>
+<tr><td>一支自己的司机队伍</td><td>招聘 + 培训 + 考核体系</td><td>高</td></tr>
+<tr><td>贵阳本地场站</td><td>场地 + 调度系统</td><td>中高</td></tr>
+<tr><td>一个敢把成本摊开的老板</td><td><strong>愿意让客户算自己的账</strong></td><td><strong>最高（这是心态，不是资源）</strong></td></tr>
+</tbody></table></div>
+<p><strong>最后一条才是真正的护城河。</strong> 大部分老板不敢算账，因为一算就露馅；李总敢算，因为他赚的是"把人安全送到"的钱，不是"把人卖出去"的钱。</p>
+<hr class="rule">
+<h2 id="h8"><span class="h2num">03</span>IP 定位</h2>
+<h3 id="h9">一句话人设</h3>
+<blockquote class="quote"><p><strong>「车是自己的」——贵阳37岁大巴老板，几十台车、双资质，专做贵州人自己的团。</strong></p></blockquote>
+<p><strong>姿态：透明算账者。</strong> 不卖惨、不吹牛、不承诺最低价，只做一件事——把账摊开，让你自己判断值不值。</p>
+<p>不是"旅游博主"，不是"导游"，不是"旅行社销售"。是<strong>一个有几十台车、跑不掉的人</strong>。</p>
+<p>他的差异化不在会说，在<strong>赔得起</strong>：</p>
+<ul><li>别人的车是临时调来的，他的车停在贵阳自己的场站；</li><li>别人的司机是当天找的，他的司机每月领工资、每年体检、每趟班前会；</li><li>别人的公司出了事换个马甲，他的执照、车牌、法人都在贵阳。</li></ul>
+<p><strong>"跑不掉"三个字，是重资产唯一的、也是最强的叙事。</strong></p>
+<h3 id="h10">差异化定位表</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>对手类型</th><th>典型打法</th><th>致命缺陷</th><th>李总的差异化</th></tr></thead>
+<tbody>
+<tr><td><strong>低价带队型</strong>（周导式）</td><td>只收车费、人均40一天</td><td>毛利薄、易被认定不合理低价、无资产背书</td><td><strong>不比最低价，比"钱花在哪"</strong>——成本表公开</td></tr>
+<tr><td><strong>导游/领队型</strong></td><td>靠个人魅力、讲段子、拍风景</td><td>人一走号就废，无交付能力</td><td><strong>人不走，场站在</strong>——车场、检修、调度全可拍</td></tr>
+<tr><td><strong>旅行社销售型</strong></td><td>每天发线路海报、发优惠</td><td>没有内容，只有广告，转发为零</td><td><strong>拍过程不拍海报</strong>——报名、集合、上车、回程全记录</td></tr>
+<tr><td><strong>揭秘/打假型</strong>（阿智式）</td><td>混进低价团拍黑幕</td><td>只解构不建设，接不了单</td><td><strong>当事人视角</strong>——"他们那样干，我们这样干"</td></tr>
+<tr><td><strong>包车B端型</strong></td><td>拍车、报价、发名片</td><td>内容枯燥，C端流量为零</td><td><strong>C端养信任，B端收利润</strong>——同一套内容两个买家</td></tr>
+</tbody></table></div>
+<h3 id="h11">名称体系</h3>
+<p>先拆周导的名字，这不是随便起的：</p>
+<pre class="code"><code>周导带队只收车费
+ ├─ 周导   → 姓 + &quot;导&quot;（既是导游又是导演，一个称呼把身份和权威都占了）
+ ├─ 带队   → 动作。不是&quot;组织&quot;、不是&quot;经营&quot;，是&quot;带队&quot;——我跟你在一台车上
+ ├─ 只收车费 → 承诺。7个字里最值钱的4个字，把商业模式直接写进名字
+ └─ 总长8字，念一遍1.5秒，刷到就知道你是谁、卖什么、多少钱</code></pre>
+<p><strong>公式提炼</strong>：<code>[姓+身份] + [动作] + [一句承诺]</code>。三段全部是"人话"，没有一个是形容词。</p>
+<p>李总的命名要保留这个结构，但把"承诺"从<strong>价格</strong>换成<strong>资产</strong>（价格承诺会被比价，资产承诺没法比）。</p>
+<h4>方向A：资产型（推荐，最短路径建立"跑不掉"）</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>选项</th><th>名称</th><th>拆解</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td><strong>李总带队·自己的车</strong></td><td>对标周导的8字节奏。"自己的车"四个字=资产+责任+不可复制，比"只收车费"更难被抄</td></tr>
+<tr><td>A2</td><td><strong>几十台大巴的李总</strong></td><td>数字记忆点最强。缺点是"几十台"听起来像吹，需要第一条视频自证</td></tr>
+<tr><td>A3</td><td><strong>贵阳大巴李总</strong></td><td>地域+品类+人，搜索最友好（"贵阳大巴""贵州包车"都能搜到），B端也能用</td></tr>
+</tbody></table></div>
+<h4>方向B：承诺型（对标周导的位置，但换承诺内容）</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>选项</th><th>名称</th><th>拆解</th></tr></thead>
+<tbody>
+<tr><td>B1</td><td><strong>李总带队·车费算给你看</strong></td><td>"算给你看"= 透明承诺。既接住了"只收车费"的心智，又避开了"最低价"的雷</td></tr>
+<tr><td>B2</td><td><strong>李总带队·不转手</strong></td><td>"不转手"三个字很狠——行业里最多人干的事就是转手卖客。三个字把同行全划到对面</td></tr>
+</tbody></table></div>
+<h4>方向C：连载型（做长期内容资产）</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>选项</th><th>名称</th><th>拆解</th></tr></thead>
+<tbody>
+<tr><td>C1</td><td><strong>李总的车队日记</strong></td><td>"日记"= 持续更新，天然适合周更连载。缺点是承诺感弱</td></tr>
+<tr><td>C2</td><td><strong>一台车到几十台车</strong></td><td>成长叙事，适合做长线人设，前期引流弱</td></tr>
+</tbody></table></div>
+<h4>推荐</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>方案</th><th>主名称</th><th>简介配合</th><th>适用场景</th></tr></thead>
+<tbody>
+<tr><td><strong>首选</strong></td><td><strong>李总带队·自己的车</strong></td><td>资产背书 + 双资质 + 地域 + 低门槛CTA</td><td>视频号主号，C端为主</td></tr>
+<tr><td><strong>次选</strong></td><td><strong>贵阳大巴李总</strong></td><td>同上，但强化"贵阳/贵州"关键词</td><td>想同时吃B端搜索流量</td></tr>
+<tr><td><strong>备选</strong></td><td><strong>李总带队·车费算给你看</strong></td><td>透明承诺路线</td><td>如果李总更愿意讲价格</td></tr>
+</tbody></table></div>
+<p><strong>为什么首选 A1：</strong> 周导用"只收车费"占领了"便宜"这个词，李总不要抢，要占领"自己的车"这个词。便宜是可以被更便宜的打败的，自己的车不行。</p>
+<h3 id="h12">简介体系</h3>
+<p>先看周导的简介问题：他的简介在样本里是<strong>空的</strong>（账号简介未记录）。这是一个巨大的浪费——视频号主页是转发的落地页，简介就是"我为什么信你"的第一屏。</p>
+<p>李总的简介，四行，每行回答一个决策问题：</p>
+<pre class="code"><code>方案一（资产+资质路线，推荐）
+────────────────────────────
+贵阳丨自有客运+旅行社双资质      ← 我是谁（合规身份，一票否决项）
+几十台大巴丨车是自己的，司机是自己的  ← 我有什么（资产，不可复制）
+贵州环线丨跨省长线丨包车团建研学    ← 我做什么（关键词，给算法和搜索）
+想跟车，评论区留个城市            ← 下一步（低门槛，不逼单）
+────────────────────────────</code></pre>
+<pre class="code"><code>方案二（价值观路线，适合做人设号）
+────────────────────────────
+开了十几年大巴，几十台车都在贵阳     ← 年限+资产
+我卖的不是最便宜的团，是跑不掉的团     ← 价值观金句（对标周导&quot;只赚个车费&quot;）
+贵州环线丨跨省16天长线丨企业包车      ← 服务范围
+想去哪，评论区说一声                ← CTA
+────────────────────────────</code></pre>
+<pre class="code"><code>方案三（极简版，适合名称已经很长）
+────────────────────────────
+自有车队·双资质·贵阳出发
+贵州环线 / 跨省长线 / 包车
+评论区留城市，发你线路
+────────────────────────────</code></pre>
+<p><strong>三个不能写进简介的词：</strong> "最便宜"、"零购物"、"保证安全"。前两个是广告法极限词，第三个是承诺不了的事（见第 8 章合规）。</p>
+<h3 id="h13">视觉锤</h3>
+<p>周导的视觉锤是"一台车 + 一个人 + 一块山"——干净，但单薄，13条看下来场景没变化。</p>
+<p>李总的视觉锤应该是<strong>"场站"</strong>，因为这是别人拍不出来的东西：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>场景</th><th>用途</th><th>拍摄要点</th></tr></thead>
+<tbody>
+<tr><td><strong>车场全景（几十台车排开）</strong></td><td>每3条出现一次，做资产自证</td><td>无人机低空斜45度，车牌打码，早上7点侧光</td></tr>
+<tr><td><strong>检修沟/举升机</strong></td><td>安全线专用</td><td>拍扳手、拍底盘、拍检修单签字，不拍人脸特写</td></tr>
+<tr><td><strong>调度室白板</strong></td><td>算账线专用</td><td>白板上写当日车次、人数、司机名，一镜到底</td></tr>
+<tr><td><strong>车厢中门</strong></td><td>情绪线专用</td><td>从车门外往里拍，逆光，老人上车的手</td></tr>
+<tr><td><strong>李总半身（车内第一排）</strong></td><td>口播主场景</td><td>固定机位，安全带上肩，背景是车窗外的山</td></tr>
+</tbody></table></div>
+<p><strong>统一视觉规则</strong>：所有口播在<strong>车内第一排</strong>拍（不是办公室、不是景区门口）。理由：车内=正在工作中，办公室=老板在吹牛。第一排还能露出方向盘和仪表台，天然带"车"的信息。</p>
+<h3 id="h14">人设价值观内核</h3>
+<p><strong>核心主张：这行赚的是"把人安全送到"的钱，不是"把人卖出去"的钱。</strong></p>
+<p>三层价值体系：</p>
+<ol><li><strong>「车是自己的，所以我不敢糊弄」</strong></li> 别人的车坏了可以换一台，我的车坏了，坏的是一整个车队的口碑。几十台车停在场站里，跑不掉。</ol>
+<ol><li><strong>「价格是算出来的，不是砍出来的」</strong></li> 油钱、过路费、司机工资、保险、维保、空驶——一笔一笔算给你看。你能算出我赚多少，你才敢把钱交给我。</ol>
+<ol><li><strong>「出了事找得到人」</strong></li> 公司地址在贵阳，执照挂在墙上，车牌是我的名字。这趟车出了任何事，我跑不掉，这是我能给你的最大保障。</ol>
+<p>（第三层直接对标周导样本里的信任缺口——有观众问「旅行社营业执照都办了？」，说明市场对"跑不掉"有真实焦虑。）</p>
+<hr class="rule">
+<h2 id="h15"><span class="h2num">04</span>内容战略：一个母题，五条线</h2>
+<h3 id="h16">内容母题</h3>
+<p>所有内容只回答一个问题：</p>
+<blockquote class="quote"><p><strong>「凭什么把爸妈交给你？」</strong></p></blockquote>
+<p>这句话有三个买家，三种问法：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>谁在问</th><th>他们真正担心的</th><th>对应内容线</th></tr></thead>
+<tbody>
+<tr><td><strong>老人自己</strong>（55-70岁，自己决策）</td><td>累不累、贵不贵、有没有人管我</td><td>算账线、车上线</td></tr>
+<tr><td><strong>子女</strong>（30-45岁，实际付钱）</td><td>安不安全、靠不靠谱、出事找谁</td><td>安全线、线路线</td></tr>
+<tr><td><strong>企业/单位</strong>（HR、工会、学校）</td><td>有没有资质、能不能开票、会不会出事</td><td>B端线</td></tr>
+</tbody></table></div>
+<p><strong>这是李总跟周导最大的内容差异：周导只对着老人说话，李总要同时让"付钱的人"看见。</strong></p>
+<p>一条视频里只要有 30 秒能让子女觉得"这个老板靠谱"，这条视频的转化率就会翻倍——因为子女会转发到家庭群。</p>
+<h3 id="h17">五条内容线（配比 3:3:2:1.5:0.5）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>线</th><th>占比</th><th>作用</th><th>核心指标</th><th>单条时长</th></tr></thead>
+<tbody>
+<tr><td><strong>① 算账线</strong></td><td class="num">30%</td><td>转发引擎 + 信任地基</td><td>转发</td><td>45-75秒</td></tr>
+<tr><td><strong>② 车上线</strong></td><td class="num">30%</td><td>熟悉感 + 情感</td><td>完播 + 评论</td><td>60-120秒</td></tr>
+<tr><td><strong>③ 安全线</strong></td><td class="num">20%</td><td>子女决策 + 转化</td><td>收藏 + 私信</td><td>60-90秒</td></tr>
+<tr><td><strong>④ 线路线</strong></td><td class="num">15%</td><td>搜索长尾 + 收藏</td><td>收藏 + 主页访问</td><td>45-90秒</td></tr>
+<tr><td><strong>⑤ B端线</strong></td><td class="num">5%</td><td>利润（包车/团建/研学）</td><td>私信 + 电话</td><td>45-60秒</td></tr>
+</tbody></table></div>
+<p><strong>为什么算账线和车上线各占30%：</strong> 因为这是视频号的两个引擎。算账线负责<strong>转发</strong>（"这个账我得转给我老公看看"），车上线负责<strong>追更</strong>（"这个团今天到哪了"）。转发拉新，追更留存，其它线都是配角。</p>
+<h3 id="h18">内容节奏：抖音爆款六段式</h3>
+<pre class="code"><code>① 钩子   0-3秒    一句话让人手停住（反常识 / 数字 / 身份点名）
+② 加压   3-8秒    &quot;不知道这件事会怎样&quot;——让人咯噔一下
+③ 爆点1  8-25秒   一个反常识的数字或行业内幕
+④ 爆点2  25-45秒  一个具体的人、事、单据（有名字、有时间、有金额）
+⑤ 反转   45-60秒  &quot;你以为……其实……&quot;，推翻观众前面的判断
+⑥ 金句   60-80秒  一句能被截图的话 + 一个低门槛动作</code></pre>
+<p><strong>三条密度铁律：</strong></p>
+<ol><li><strong>每 5 秒一个新信息</strong>（数字 / 地名 / 单据 / 反转）。连续 10 秒没有新东西，手指就划走了。</li><li><strong>一句话不超过 12 字</strong>，超过就断。口播的节奏不是靠语速，是靠短句。</li><li><strong>一条只打一个爆点。</strong> 想讲三件事，就拍三条。</li></ol>
+<p><strong>为什么不是 60-90 秒的"观点版"：</strong> 观点版只能让人点头，爆点版才能让人动手（转发、评论、加微）。每条视频拍完，先问自己：这条的"爆点"是哪一句？答不上来，就别发。</p>
+<h2 id="h19"><span class="h2num">05</span>选题库（50条）</h2>
+<blockquote class="quote"><p>每条都标了：钩子（第一句话）、所属线、目标动作。</p><p>「★」= 首批必拍。</p></blockquote>
+<h3 id="h20">① 算账线（15条）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>选题</th><th>钩子（第一句）</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>1★</td><td>我在贵阳有几十台大巴，为什么不敢说最便宜</td><td>"你先别问我多少钱，先看我这一趟花了多少"</td><td>转发</td></tr>
+<tr><td>2★</td><td>一台大巴跑一趟荔波，油钱过路费司机工资摊到每人多少</td><td>"49座的车，跑一趟荔波，成本是3200块，我给你拆开"</td><td>收藏</td></tr>
+<tr><td class="num">3</td><td>为什么同样是6天5晚，有人卖999，有人卖2999</td><td>"差的不是2000块，是这2000块从谁身上省出来的"</td><td>转发</td></tr>
+<tr><td class="num">4</td><td>大巴团的"车费"到底含什么、不含什么</td><td>"车费含三样，不含五样，我一条一条给你数"</td><td>收藏</td></tr>
+<tr><td class="num">5</td><td>一台车空一半座位，为什么要发车</td><td>"空着20个位发车，我图什么？"</td><td>评论</td></tr>
+<tr><td class="num">6</td><td>包车一天多少钱，我按什么报价</td><td>"包车报价没有标准价，只有四个变量"</td><td>B端私信</td></tr>
+<tr><td class="num">7</td><td>旺季和淡季，同一个团差多少钱，差在哪</td><td>"国庆和11月，同一条线差1800，差的是这三项"</td><td>收藏</td></tr>
+<tr><td class="num">8</td><td>为什么我们的团不进购物店，还能赚钱</td><td>"不进店，钱从哪来？就三个字"</td><td>转发</td></tr>
+<tr><td class="num">9</td><td>导游、司机、领队，三个人的钱谁出</td><td>"一个团三个人服务，钱从车费里出，出多少"</td><td>信任</td></tr>
+<tr><td class="num">10</td><td>一台车一年的成本，够买一台新车</td><td>"保险、维保、年检、折旧，一台车一年吃掉多少"</td><td>转发</td></tr>
+<tr><td class="num">11</td><td>为什么我不接"超低价"的团</td><td>"有人拿3000块包我三天车，我为什么拒了"</td><td>人设</td></tr>
+<tr><td class="num">12</td><td>大巴车为什么比自驾便宜，算完你就懂</td><td>"四个人自驾去荔波，比跟团贵多少，我算给你看"</td><td>转发</td></tr>
+<tr><td class="num">13</td><td>一趟团我要垫多少钱</td><td>"发团前我先垫出去多少，你可能想不到"</td><td>信任</td></tr>
+<tr><td class="num">14</td><td>为什么车费要提前收，不能上车再给</td><td>"提前收钱不是怕你跑，是这三件事要先办"</td><td>转化</td></tr>
+<tr><td class="num">15</td><td>我们的车为什么比市场价贵10%，贵在哪</td><td>"贵10%，多的是这三样东西"</td><td>转化</td></tr>
+</tbody></table></div>
+<h3 id="h21">② 车上线（14条）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>选题</th><th>钩子（第一句）</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>16★</td><td>早上5点半，我在贵阳北站接32位老人</td><td>"天还没亮，第一位阿姨已经在了"</td><td>追更</td></tr>
+<tr><td>17★</td><td>一辆车上的16天，我们怎么排座位</td><td>"谁坐前面谁坐后面，第一天就要定死"</td><td>评论</td></tr>
+<tr><td class="num">18</td><td>车上最沉默的那个人，后来成了团里最活跃的</td><td>"第三天，他终于开口了"</td><td>情感转发</td></tr>
+<tr><td class="num">19</td><td>一位78岁的阿姨，一个人报了我们的团</td><td>"她女儿在电话里跟我说了四十分钟"</td><td>转发</td></tr>
+<tr><td class="num">20</td><td>团里吵架了，我是怎么处理的</td><td>"两个阿姨为了一个座位，我停了车"</td><td>信任</td></tr>
+<tr><td class="num">21</td><td>到了景区，我为什么不让大家马上下车</td><td>"车门不开的那三分钟，我在干什么"</td><td>好奇</td></tr>
+<tr><td class="num">22</td><td>路上有人不舒服，我们的处置流程</td><td>"车上有一个箱子，从来没打开过，但必须有"</td><td>子女转发</td></tr>
+<tr><td class="num">23</td><td>每天收车后，司机要做哪五件事</td><td>"别人收车就走，我们要多待40分钟"</td><td>专业</td></tr>
+<tr><td class="num">24</td><td>团里最受欢迎的不是景点，是服务区的这碗粉</td><td>"贵州人出门，第一顿必须吃这个"</td><td>评论互动</td></tr>
+<tr><td class="num">25</td><td>一个团结束，我要打多少个电话</td><td>"送走客人那天晚上，我还得打12个电话"</td><td>信任</td></tr>
+<tr><td class="num">26</td><td>老客户第三次跟我们的团，带了7个人来</td><td>"她第一次来的时候，只报了一个人"</td><td>转介绍</td></tr>
+<tr><td class="num">27</td><td>我们的团里，为什么总有几个年轻人</td><td>"90后为什么来跟老年团？他们说出了实话"</td><td>破圈</td></tr>
+<tr><td class="num">28</td><td>回程那天，车厢里最安静</td><td>"来的时候唱歌，回去的时候都在睡"</td><td>情感</td></tr>
+<tr><td class="num">29</td><td>我们的车，为什么每趟回来必须洗</td><td>"不是讲究，是下一趟的客人要看"</td><td>细节</td></tr>
+</tbody></table></div>
+<h3 id="h22">③ 安全线（10条）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>选题</th><th>钩子（第一句）</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>30★</td><td>坐我们车的老人，我最怕这三件事</td><td>"第一件，不是摔跤，是不肯说自己不舒服"</td><td>子女转发</td></tr>
+<tr><td>31★</td><td>替爸妈报团，先问这5句话</td><td>"这5句话问完，靠谱不靠谱你自己就有数了"</td><td>收藏+转发</td></tr>
+<tr><td class="num">32</td><td>我们的司机，每年要过几道关</td><td>"体检、培训、考核、违章清零，一道都不能少"</td><td>信任</td></tr>
+<tr><td class="num">33</td><td>大巴车的安全带，为什么有人从来不系</td><td>"这根带子，我每趟都要检查一遍"</td><td>安全</td></tr>
+<tr><td class="num">34</td><td>车上那个红色的箱子，装的什么</td><td>"打开给你看，希望你永远用不上"</td><td>好奇+信任</td></tr>
+<tr><td class="num">35</td><td>包车牌是什么，为什么没它不能出省</td><td>"一张纸，决定这趟车合不合法"</td><td>专业</td></tr>
+<tr><td class="num">36</td><td>老人参团，年龄和健康要怎么告知</td><td>"75岁以上，我们要多做三件事"</td><td>收藏</td></tr>
+<tr><td class="num">37</td><td>出了事故，第一通电话打给谁</td><td>"顺序错了，赔偿会少一半"</td><td>收藏</td></tr>
+<tr><td class="num">38</td><td>为什么我们的团不安排夜间行车</td><td>"晚上10点以后，方向盘必须停"</td><td>安全</td></tr>
+<tr><td class="num">39</td><td>一趟团买了几份保险，分别保什么</td><td>"三份保险，很多人只知道一份"</td><td>收藏</td></tr>
+</tbody></table></div>
+<h3 id="h23">④ 线路线（8条）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>选题</th><th>钩子（第一句）</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>40★</td><td>贵州哪几个月最适合来，本地人说真话</td><td>"5月到10月，但有一个月我不建议"</td><td>收藏</td></tr>
+<tr><td class="num">41</td><td>贵阳出发，3天能去哪几个地方</td><td>"3天，三条线，看你想累还是想松"</td><td>收藏</td></tr>
+<tr><td class="num">42</td><td>荔波、西江、黄果树，怎么排不累</td><td>"三个地方排一起，90%的人排错了顺序"</td><td>收藏</td></tr>
+<tr><td class="num">43</td><td>铜仁的、毕节的、遵义的，能不能上车</td><td>"能，我们把上车点排给你看"</td><td>私信</td></tr>
+<tr><td class="num">44</td><td>带爸妈来贵州，最不该去的三个地方</td><td>"不是不好，是不适合这个年纪"</td><td>转发</td></tr>
+<tr><td class="num">45</td><td>60岁以上的团，行程要砍掉什么</td><td>"别人一天三个点，我们一天两个"</td><td>子女转发</td></tr>
+<tr><td class="num">46</td><td>贵州的雨，会不会毁掉一趟行程</td><td>"下雨天，我们的行程是怎么改的"</td><td>信任</td></tr>
+<tr><td class="num">47</td><td>跨省长线，为什么我们选这几个目的地</td><td>"16天的线，为什么只去这四个省"</td><td>收藏</td></tr>
+</tbody></table></div>
+<h3 id="h24">⑤ B端线（3条）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>选题</th><th>钩子（第一句）</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>48★</td><td>公司团建包车，为什么别找中介</td><td>"中介赚你15%，还不管车况"</td><td>私信</td></tr>
+<tr><td class="num">49</td><td>学校研学用车，学校最怕什么</td><td>"学校怕的不是贵，是这三张纸"</td><td>私信</td></tr>
+<tr><td class="num">50</td><td>企业通勤班车，怎么算才不亏</td><td>"一台班车一年，账是这么算的"</td><td>私信</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h25"><span class="h2num">06</span>首批 12 条的发布顺序</h2>
+<blockquote class="quote"><p>顺序不是随便排的。前3条决定算法给你打什么标签，第4-6条决定能不能留住人，第7-12条决定能不能收到钱。</p></blockquote>
+<div class="table-wrap"><table>
+<thead><tr><th>序号</th><th>选题</th><th>线</th><th>发布日</th><th>这条要解决什么</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>我在贵阳有几十台大巴，为什么不敢说最便宜</td><td>算账</td><td>周一</td><td>立人设 + 打"贵阳大巴"标签</td></tr>
+<tr><td class="num">2</td><td>坐我们车的老人，我最怕这三件事</td><td>安全</td><td>周三</td><td>打中子女，建立"靠谱"</td></tr>
+<tr><td class="num">3</td><td>早上5点半，我在贵阳北站接32位老人</td><td>车上</td><td>周五</td><td>开启连载，制造追更</td></tr>
+<tr><td class="num">4</td><td>一台大巴跑一趟荔波，成本拆给你看</td><td>算账</td><td>次周一</td><td>强化"透明"，冲转发</td></tr>
+<tr><td class="num">5</td><td>替爸妈报团，先问这5句话</td><td>安全</td><td>次周三</td><td>收藏+转发（工具型）</td></tr>
+<tr><td class="num">6</td><td>999块的贵州团，钱是从哪赚回来的</td><td>算账</td><td>次周五</td><td>蹭行业话题，破圈</td></tr>
+<tr><td class="num">7</td><td>一辆49座的车，为什么只卖36个位</td><td>算账</td><td>第3周</td><td>反常识，制造讨论</td></tr>
+<tr><td class="num">8</td><td>铜仁的、毕节的、遵义的，能不能上车</td><td>路线</td><td>第3周</td><td>收地域流量，做同城</td></tr>
+<tr><td class="num">9</td><td>我们的司机，每年要过几道关</td><td>安全</td><td>第3周</td><td>补信任拼图</td></tr>
+<tr><td class="num">10</td><td>车上那个红色的箱子，装的什么</td><td>安全</td><td>第4周</td><td>好奇心钩子，高完播</td></tr>
+<tr><td class="num">11</td><td>贵州哪几个月最适合来，本地人说真话</td><td>路线</td><td>第4周</td><td>搜索长尾，收藏</td></tr>
+<tr><td class="num">12</td><td>公司团建包车，为什么别找中介</td><td>B端</td><td>第4周</td><td>开B端口子</td></tr>
+</tbody></table></div>
+<p><strong>前三周只做一件事：让贵阳和贵州的人刷到第3次。</strong> 算法给你打标签需要重复曝光，前12条不要换风格、不要换场景、不要换开场方式——<strong>统一到"车内第一排 + 直接甩数字"</strong>，让系统认死你。</p>
+<hr class="rule">
+<h2 id="h26"><span class="h2num">07</span>口播语言配方（李总专属）</h2>
+<h3 id="h27">语感坐标</h3>
+<p>周导的语感是"老板自我辩解"——"好多人私下问我，价格这么低肯定有套路吧，今天跟你说句掏心窝子的话"。<strong>他用的是防守姿态。</strong></p>
+<p>李总不要防守，要用<strong>算账姿态</strong>：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>维度</th><th>周导</th><th>李总</th></tr></thead>
+<tbody>
+<tr><td>姿态</td><td>解释我为什么这么便宜</td><td>我算给你看，你觉得值不值</td></tr>
+<tr><td>高频词</td><td>掏心窝子、套路、家人们</td><td>我给你算、你看、这笔钱、跑不掉</td></tr>
+<tr><td>句式</td><td>长句、口语重复</td><td>短句、一句一个数</td></tr>
+<tr><td>情绪</td><td>委屈（被误解）</td><td>笃定（不怕你算）</td></tr>
+<tr><td>收尾</td><td>留言给个车费</td><td>留个城市 / 转给你家里人</td></tr>
+</tbody></table></div>
+<h3 id="h28">六条硬规则</h3>
+<ol><li><strong>前3秒不出现"大家好""我是李总"</strong>——第一帧必须是数字、车、或一个具体场景。</li><li><strong>每句话不超过18个字</strong>，超过就断开。</li><li><strong>每30秒必须出现一个具体数字</strong>（价格、天数、人数、公里、年份），没有数字的段落删掉。</li><li><strong>不用形容词</strong>："很舒服"→"座椅间距85公分"；"很安全"→"每趟出车前查23项"。</li><li><strong>不承诺绝对</strong>：不说"最便宜""绝对安全""零购物"，改说"我们这趟不进店""这23项我逐项签字"。</li><li><strong>收尾必须落到一个动作</strong>：留城市、转发家庭群、问一句"你想去哪"。</li></ol>
+<h3 id="h29">李总的口头禅（建议培养3个，每条视频至少用一个）</h3>
+<ul><li><strong>"我给你算笔账。"</strong>（算账线的固定开场）</li><li><strong>"这话我放这儿。"</strong>（表达笃定，替代"我保证"）</li><li><strong>"你想想是不是这个理。"</strong>（替代"对不对"，更适合37岁男性的语感）</li></ul>
+<h3 id="h30">镜头前的三个训练动作</h3>
+<p>37岁的男老板，第一次上镜90%会犯三个错：眼睛飘、语速快、手不知道放哪。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>问题</th><th>训练方法</th><th>周期</th></tr></thead>
+<tbody>
+<tr><td>眼睛飘（看提词器）</td><td>把脚本压缩成5个关键词写在纸上，贴在镜头正下方10公分，只看关键词</td><td>3天</td></tr>
+<tr><td>语速快</td><td>每句话说完停0.5秒，用手机录，回放数"有没有停顿"</td><td>1周</td></tr>
+<tr><td>手不知道放哪</td><td>固定动作：左手扶方向盘/右手拿一张纸（成本表、检修单、名单）。<strong>手上有东西，人就不慌</strong></td><td>立刻见效</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h31"><span class="h2num">08</span>视觉与剪辑规范</h2>
+<h3 id="h32">拍摄参数（手机足够）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项目</th><th>标准</th></tr></thead>
+<tbody>
+<tr><td>设备</td><td>iPhone 13以上 / 安卓旗舰，4K 30帧，横竖各拍一条</td></tr>
+<tr><td>机位</td><td>车内第一排副驾位，平视，镜头与眼睛同高（垫包）</td></tr>
+<tr><td>收音</td><td>领夹麦（200元内），<strong>必须用</strong>。车内回声大，手机直录必废</td></tr>
+<tr><td>光</td><td>面向车窗自然光，阴天补一盏200元补光灯（色温5600K）</td></tr>
+<tr><td>背景</td><td>车窗外的山/路/车牌（打码），不要办公室、不要白墙</td></tr>
+</tbody></table></div>
+<h3 id="h33">剪辑模板（1-2人可执行）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>段落</th><th>处理</th><th>字幕</th></tr></thead>
+<tbody>
+<tr><td>0-3秒</td><td>原速，第一帧加<strong>大字标题</strong>（占屏1/3）</td><td>28号加粗，白字黑边</td></tr>
+<tr><td>3-8秒</td><td>原速，可插一个空镜（车/单据）</td><td>关键词变色</td></tr>
+<tr><td>8-50秒</td><td>每15秒切一次景别（近景↔中景↔空镜）</td><td>数字单独放大</td></tr>
+<tr><td>50-60秒</td><td>原速，不切</td><td>金句整屏</td></tr>
+<tr><td>60-70秒</td><td>结尾定格 + CTA字幕</td><td>"评论区留城市"</td></tr>
+</tbody></table></div>
+<p><strong>剪辑铁律：不加花字特效、不加背景音乐盖过人声、不加转场。</strong> 这个赛道的中老年观众，要的是"听得清"，不是"看得花"。</p>
+<h3 id="h34">封面规范</h3>
+<p>封面是视频号转发到群/朋友圈时的第一眼，比标题重要。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>类型</th><th>封面公式</th><th>示例</th></tr></thead>
+<tbody>
+<tr><td>算账型</td><td><strong>数字 + 一个问句</strong></td><td>「一趟荔波，成本3200」</td></tr>
+<tr><td>安全型</td><td><strong>年龄 + 一个担心</strong></td><td>「带爸妈报团，先问5句」</td></tr>
+<tr><td>车上型</td><td><strong>时间 + 场景</strong></td><td>「早上5:30，贵阳北站」</td></tr>
+<tr><td>揭秘型</td><td><strong>低价 + 反问</strong></td><td>「999的贵州团，钱从哪来」</td></tr>
+</tbody></table></div>
+<p><strong>封面统一元素</strong>：左上一行小字"贵阳·李总带队"，右下角一行"自有车队·双资质"。<strong>每条都带，让转发到群里的截图自带背书。</strong></p>
+<hr class="rule">
+<h2 id="h35"><span class="h2num">09</span>合规红线（这一章比流量更重要）</h2>
+<blockquote class="quote"><p>这一章不是免责声明，是保命条款。李总有双资质、有几十台车、有几十个司机，一旦踩线，损失的不是一个账号。</p></blockquote>
+<h3 id="h36">绝对不能碰的四件事</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>红线</th><th>为什么</th><th>正确做法</th></tr></thead>
+<tbody>
+<tr><td><strong>"股东/编号/分红/返利"</strong></td><td>"会员卡游""投资项目游""预付款游"是被官方点名的三种非法集资外观，专门盯中老年群体（<a href="https://www.jsjrb.gov.cn/art/2023/6/8/art_13_37828.html" target="_blank" rel="noopener">风险提示</a>）</td><td>想做身份感，用<strong>"首发体验官""线路共建人"</strong>——不收钱、不分红、只给优先报名权和行程建议权</td></tr>
+<tr><td><strong>"最便宜/全网最低/零购物/绝对安全"</strong></td><td>广告法极限词 + "不合理低价游"认定</td><td>改说"这趟不进购物店""这23项我逐项签字""比价你可以拿这张表去比"</td></tr>
+<tr><td><strong>储值/预付卡/充值返现</strong></td><td>预付式消费纠纷高发，2025年司法解释支持消费者退款；单用途预付卡还涉及备案</td><td>只做<strong>"定金 + 尾款"</strong>，定金可退规则写清，不做跨团通用储值</td></tr>
+<tr><td><strong>无合同发团/不签旅游合同</strong></td><td>旅行社业务必须签合同、投保责任险；包车必须持包车牌</td><td>每条视频可以拍"我们签的合同长这样"——<strong>合规本身就是内容</strong></td></tr>
+</tbody></table></div>
+<h3 id="h37">老年团的特殊要求</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>要求</th><th>内容化用法</th></tr></thead>
+<tbody>
+<tr><td>年龄</td><td>75岁以上建议家属陪同/健康告知</td><td>拍一条《75岁以上参团，我们多做三件事》</td></tr>
+<tr><td>健康</td><td>报名时填健康信息表</td><td>拍"这张表我们逐项问"</td></tr>
+<tr><td>保险</td><td>旅行社责任险 + 意外险</td><td>拍"一趟团三份保险，分别保什么"</td></tr>
+<tr><td>行程强度</td><td>每天车程/步行量要告知</td><td>拍"别人一天三个点，我们一天两个"</td></tr>
+</tbody></table></div>
+<h3 id="h38">口播自查清单（发布前逐条打勾）</h3>
+<ul><li class="task">○ 有没有出现"最""第一""保证""绝对""零风险"</li><li class="task">○ 有没有出现"股东""分红""返利""储值""充值"</li><li class="task">○ 价格是否说清了"含什么、不含什么"</li><li class="task">○ 有没有承诺具体到"一定/必然/肯定能"</li><li class="task">○ 涉及资质是否准确（客运资质 / 旅行社资质，不要混说）</li><li class="task">○ 老人画面是否取得同意，是否露出个人信息</li><li class="task">○ 车牌、身份证、手机号是否打码</li></ul>
+<h3 id="h39">五个具体到条款的坑（李总这行最容易踩）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>坑</th><th>依据</th><th>怎么绕</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td><strong>"16天海南线"超了包车单运次期限</strong></td><td>《道路旅客运输及客运站管理规定》第五十七条：包车客运<strong>线路一端应在车籍所在地设区市，单运次不超过15日</strong>（<a href="https://www.gov.cn/gongbao/2024/issue_11166/202402/content_6931878.html" target="_blank" rel="noopener">部令2023年第18号</a>）</td><td>16天以上的线，要么拆成两个运次（中途回程/换车），要么改走"旅游客运"或分段接驳；<strong>并在内容里主动讲清楚"我们怎么合规拆段"</strong>——这本身是一条好选题</td></tr>
+<tr><td class="num">2</td><td><strong>口播说"只收车费"，法律上可能是包价旅游</strong></td><td>《旅游法》第一百一十一条第（三）项：预先安排行程、提供<strong>两项以上</strong>服务、<strong>以总价支付</strong>＝包价旅游合同</td><td>只卖车+驾驶劳务、行程客户定、吃住门票自理的，属<strong>包车客运</strong>，用客运资质签约开票；一旦排行程、含住宿门票、派导游、报总价，就是旅行社业务，必须用<strong>旅行社主体</strong>签合同、开行程单。<strong>两套主体、两套合同、两套发票，绝不能混</strong></td></tr>
+<tr><td class="num">3</td><td><strong>"低价"是执法重点，不是营销点</strong></td><td>《旅游法》第三十五条（不得以不合理低价组织旅游并靠购物自费回扣获利），罚则第九十八条：<strong>3万–30万</strong>、停业整顿，情节严重吊销许可证</td><td>不喊"最低价"，改喊"钱花在哪"；用成本表替代价格承诺</td></tr>
+<tr><td class="num">4</td><td><strong>线上引流+私域成团，是2026年专项整治的靶心</strong></td><td>文旅部2026年4月发布会：会同网信办开展<strong>非法网络招徕专项整治</strong>，重点打"线上引流、私域获客、线下成团"（<a href="https://www.ctnews.com.cn/jujiao/content/2026-04/27/content_186533.html" target="_blank" rel="noopener">报道</a>）</td><td>私域只做"咨询与预约"，<strong>成团、收款、签合同必须回到有资质的主体</strong>；群里不发"拼团收款码"，一律走对公/官方小程序</td></tr>
+<tr><td class="num">5</td><td><strong>合同版本已换代</strong></td><td>文旅部、市场监管总局《2026年版团队旅游合同（示范文本）》，<strong>2026-03-31起全国推行</strong>，2014年版废止</td><td>立刻换新版合同；拍一条《我们的合同长这样》——合规本身是最好的信任内容</td></tr>
+</tbody></table></div>
+<p><strong>另外两条容易忽略的：</strong></p>
+<ul><li><strong>凌晨2-5点必须停车</strong>（长途客运强制休息/接驳）。哪怕客户催，也不能剪掉这段"我们在服务区睡了3小时"的素材——这条素材比任何安全口号都值钱。</li><li><strong>75岁以上须成年直系家属签字，宜由家属陪同</strong>（《旅行社老年旅游服务规范》LB/T 052-2016，推荐性行业标准）。注意：这是<strong>推荐性标准，不能对外说成"国家强制规定"</strong>，但可以作为服务卖点讲。</li></ul>
+<h3 id="h40">一句可以直接背下来的合规口诀</h3>
+<blockquote class="quote"><p><strong>钱只收一次（车费或团费，说清含什么）、合同只签一份（谁签谁负责）、人只走一个口（咨询在私域，成交在主体）。</strong></p></blockquote>
+<hr class="rule">
+<h2 id="h41"><span class="h2num">10</span>下一步（本方案的落地入口）</h2>
+<ol><li><strong>本周内定名</strong>（A1 / A3 / B1 三选一），同步改简介、头像、背景图。</li><li><strong>填一份事实清单</strong>（脚本里所有【待确认】的地方），确保每条视频说的都是真事。</li><li><strong>拍第一条</strong>（脚本见《02_首批12条口播脚本》第1条），不要等完美，先发。</li><li><strong>建一个群</strong>（见第 05 章），第一个团的老客户先进来。</li></ol>
+<blockquote class="quote"><p>详细执行见：</p><p>- 《02_首批12条口播脚本》——逐字稿 + 分镜 + 封面</p><p>- 《03_12周内容日历与拍摄排产》</p><p>- 《04_视频号抖音双平台运营SOP》</p><p>- 《05_私域承接_变现与合规》</p><p>- 《06_90天执行计划与指标》</p></blockquote></section>
+<section class="chapter" id="part02"><div class="chapter-label">PART 02</div><h1>首批 12 条口播脚本</h1><blockquote class="quote"><p>上一版错在哪：按"视频号纪录片"写的——铺垫长、句子长、没有爆点，前 3 秒不抓人，中段没有反转，结尾像总结。</p><p>这一版按<strong>抖音爆款六段式</strong>重写：<strong>3 秒钩子 → 加压 → 爆点1 → 爆点2 → 反转 → 金句+CTA</strong>，每条 5-7 个爆点，句子不超过 12 字。</p><p>每条都给了<strong>三个钩子备选</strong>（A/B/C），拍之前先选一个，不要三个都用。</p></blockquote>
+<hr class="rule">
+<h2 id="h0"><span class="h2num">01</span>六段式母版（背下来，所有选题往里套）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>段</th><th>时间</th><th>任务</th><th>判定标准</th></tr></thead>
+<tbody>
+<tr><td>① 钩子</td><td>0-3 秒</td><td>一句话让人手停住</td><td>不看画面只听声音，也想继续</td></tr>
+<tr><td>② 加压</td><td>3-8 秒</td><td>说出"不知道会怎样"</td><td>观众心里"咯噔"一下</td></tr>
+<tr><td>③ 爆点1</td><td>8-25 秒</td><td>一个反常识的数字或内幕</td><td>有人会在评论区说"真的假的"</td></tr>
+<tr><td>④ 爆点2</td><td>25-45 秒</td><td>一个具体的人/事/单据</td><td>有名字、有时间、有金额</td></tr>
+<tr><td>⑤ 反转</td><td>45-60 秒</td><td>"你以为…其实…"</td><td>推翻观众前面的判断</td></tr>
+<tr><td>⑥ 金句+CTA</td><td>60-80 秒</td><td>一句能截图的话 + 一个动作</td><td>有人会转发，并照做</td></tr>
+</tbody></table></div>
+<p><strong>爆点密度</strong>：每 5 秒必须有一个新信息（数字 / 地名 / 单据 / 反转）。连续 10 秒没有新东西，手指就划走了。</p>
+<hr class="rule">
+<h2 id="h1"><span class="h2num">02</span>钩子公式库（每条从这三类里选一个）</h2>
+<p><strong>A. 反常识型</strong>（最适合李总）</p>
+<ul><li>"我在贵阳有几十台大巴，但我从来不敢说我便宜。"</li><li>"车越多，我越不敢压价。"</li><li>"别人都在抢着报低价，我专门把客人往外推。"</li></ul>
+<p><strong>B. 数字冲击型</strong></p>
+<ul><li>"一台车跑一趟荔波，成本 3220。外面报 99。"</li><li>"49 座的车，我只卖 36 个位。"</li><li>"我一趟团要垫 8 万块，你知道我为什么还发车吗？"</li></ul>
+<p><strong>C. 身份点名型</strong>（打子女最准）</p>
+<ul><li>"贵阳家里有 60 岁以上老人的，这条看完。"</li><li>"正在给爸妈挑旅行团的，先别交钱。"</li><li>"你爸妈要是报过那种 999 的团，这条一定要转给他们。"</li></ul>
+<p><strong>禁用钩子</strong>（一用就掉量）：</p>
+<ul><li>"大家好，我是李总" ❌</li><li>"今天给大家分享一个……" ❌</li><li>"最近有很多人问我……" ❌</li></ul>
+<hr class="rule">
+<h2 id="h2"><span class="h2num">03</span>收口公式（三种，轮着用）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>类型</th><th>话术</th><th>用在</th></tr></thead>
+<tbody>
+<tr><td><strong>给东西</strong></td><td>"评论区留个城市，我把成本表发你"</td><td>算账类</td></tr>
+<tr><td><strong>给判断</strong></td><td>"先去问这五句，答不上来的别报"</td><td>安全类</td></tr>
+<tr><td><strong>给立场</strong></td><td>"我不怕你比，我怕你不比"</td><td>态度类</td></tr>
+</tbody></table></div>
+<p><strong>禁用收口</strong>：</p>
+<ul><li>"点赞关注加收藏" ❌（廉价、像乞讨）</li><li>"欢迎咨询" ❌（没有动作）</li><li>"记得转发哦" ❌（没有理由）</li></ul>
+<hr class="rule">
+<h2 id="h3"><span class="h2num">04</span>节奏铁律（剪辑时逐条对）</h2>
+<ol><li>第一帧不要人脸，要<strong>证据</strong>（一张纸、一张票据、一个车门）</li><li>每句话不超过 12 字，超过就断</li><li>每个数字后面停 0.5 秒</li><li>不讲形容词，只讲数字和动作</li><li>不配大悲大喜的背景音乐，人声要清楚</li><li>中段必须有一次"镜头推近"（表示要说真话了）</li><li>结尾 3 秒必须留 CTA 字幕</li><li>全程字幕，字号大（中老年观众 80% 听不清）</li></ol>
+<hr class="rule">
+<h2 id="h4"><span class="h2num">05</span>事实校准表（拍摄前必须先填）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>编号</th><th>事实</th><th>脚本写法</th><th>需替换为</th><th>确认</th></tr></thead>
+<tbody>
+<tr><td>F1</td><td>车队规模</td><td>"几十台"</td><td>实际台数</td><td>李总</td></tr>
+<tr><td>F2</td><td>主力车型</td><td>"49 座 / 37 座"</td><td>实际车型</td><td>李总</td></tr>
+<tr><td>F3</td><td>荔波成本</td><td>3220 元</td><td>财务核算</td><td>财务</td></tr>
+<tr><td>F4</td><td>长线天数</td><td>"16 天海南"</td><td>在售线路</td><td>李总</td></tr>
+<tr><td>F5</td><td>上车点</td><td>北站/金阳/老客车站/遵义/毕节/铜仁</td><td>实际集合点</td><td>调度</td></tr>
+<tr><td>F6</td><td>司机制度</td><td>"五道关"</td><td>实际制度</td><td>安全员</td></tr>
+<tr><td>F7</td><td>急救箱</td><td>8 类物品</td><td>实际清单</td><td>安全员</td></tr>
+<tr><td>F8</td><td>座位政策</td><td>49 卖 36、37 卖 28</td><td>实际政策</td><td>李总</td></tr>
+<tr><td>F9</td><td>垫资</td><td>"8 万"</td><td>实际金额</td><td>财务</td></tr>
+<tr><td>F10</td><td>票价</td><td>黄果树等</td><td>以景区公示为准</td><td>运营</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h5">第 1 条｜几十台大巴，我为什么不敢说最便宜</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>一句话</td><td>别人拿价格抢你，我拿账本留你</td></tr>
+<tr><td>时长</td><td>75 秒</td></tr>
+<tr><td>爆点数</td><td class="num">6</td></tr>
+<tr><td>受众</td><td>子女 + 老人</td></tr>
+<tr><td>目标</td><td>转发 + 留城市</td></tr>
+</tbody></table></div>
+<p><strong>钩子三选一</strong></p>
+<ul><li>A：我在贵阳有几十台大巴，但我从来不敢说一句话——我最便宜。</li><li>B：一台车跑一趟荔波，成本 3220。外面报 99。你自己算。</li><li>C：贵阳家里有老人的，这条可能会得罪同行。</li></ul>
+<h3 id="h6">逐字稿</h3>
+<p><strong>【① 钩子 0-3s】</strong><br>（举起成本表）我不带你看车，先给你看这张纸。</p>
+<p><strong>【② 加压 3-10s】</strong><br>我姓李，贵阳人，三十七，家里几十台大巴。<br>每天有人问我：你车这么多，肯定最便宜吧？<br>（停）这话我不敢接。<br>不是我谦虚。是我一说便宜，你就该怀疑我了。</p>
+<p><strong>【③ 爆点1 10-35s｜数字】</strong><br>一台 49 座，贵阳到荔波，来回 600 公里。<br>油钱 1220。过路费 480。司机两天 800。车损保险 600。空驶 120。<br>（停）三千二百二。<br>三十个人上车，一人一百零七。<br>外面那个"荔波两天 99"，你告诉我，我拿什么发车？</p>
+<p><strong>【④ 爆点2 35-55s｜内幕】</strong><br>那 99 的钱从哪来？三种可能。<br>第一，车不是他的，临时调的，能省一趟是一趟。<br>第二，路上有别的收入——进店、自费、加项。<br>第三，先把你拉上车，路上再慢慢加。<br>（看镜头）这三种，我一种都做不了。</p>
+<p><strong>【⑤ 反转 55-65s】</strong><br>有人说，你车多，肯定能压价。<br>恰恰相反。车越多，越不敢压。<br>车停一天，保险照交，折旧照扣，司机照发工资。</p>
+<p><strong>【⑥ 金句+CTA 65-80s】</strong><br>所以我不说最便宜。我说三句话：<br>车是我的。司机是我发工资的。出了事我在贵阳，跑不掉。<br>想比价，评论区留个城市，我把成本表发你。<br>（停）我不怕你比，我怕你不比。</p>
+<h3 id="h7">分镜</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>画面</th><th>字幕</th><th>爆点</th></tr></thead>
+<tbody>
+<tr><td>0-3s</td><td>成本表怼镜头</td><td>这张纸，我算了三遍</td><td>①</td></tr>
+<tr><td>3-10s</td><td>车内，半身</td><td>这话我不敢接</td><td class="num">—</td></tr>
+<tr><td>10-25s</td><td>手指逐项划过</td><td class="num">1220 / 480 / 800 / 600 / 120</td><td>③</td></tr>
+<tr><td>25-35s</td><td>计算器按出 3220</td><td>一人 107</td><td>③</td></tr>
+<tr><td>35-55s</td><td>三根手指，镜头推近</td><td>三种可能</td><td>④</td></tr>
+<tr><td>55-65s</td><td>车场，一排车静止</td><td>车越多，越不敢压</td><td>⑤</td></tr>
+<tr><td>65-75s</td><td>正面</td><td>跑不掉</td><td>⑥</td></tr>
+<tr><td>75-80s</td><td>定格 + CTA 字幕</td><td>留城市，我发你</td><td>⑥</td></tr>
+</tbody></table></div>
+<h3 id="h8">抖音/视频号差异</h3>
+<ul><li>抖音：75 秒整条发，标题用"成本3220，外面报99"。</li><li>视频号：可加 40 秒"空驶和淡旺季"细节，做成 2 分钟版。</li></ul>
+<hr class="rule">
+<h2 id="h9">第 2 条｜坐我们车的老人，我最怕三件事</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>一句话</td><td>不是怕出事，是怕出事时我们不知道</td></tr>
+<tr><td>时长</td><td>80 秒</td></tr>
+<tr><td>爆点数</td><td class="num">6</td></tr>
+<tr><td>受众</td><td>子女</td></tr>
+<tr><td>目标</td><td>转家庭群</td></tr>
+</tbody></table></div>
+<p><strong>钩子三选一</strong></p>
+<ul><li>A：带团这些年，我最怕的不是下雨，是老人不肯说一句话。</li><li>B：你爸妈要是报过团，这三件事，他们一定没跟你说过。</li><li>C：我一个 78 岁的客人，忍了六个小时，下车走不了路。</li></ul>
+<h3 id="h10">逐字稿</h3>
+<p><strong>【① 钩子 0-3s】</strong><br>带团这些年，我最怕的不是下雨，不是堵车。<br>是老人不说话。</p>
+<p><strong>【② 加压 3-10s】</strong><br>这个年纪的人，一辈子不愿意麻烦别人。<br>不舒服，忍着。走不动，硬撑。等到你发现，已经晚了。</p>
+<p><strong>【③ 爆点1 10-30s｜案例】</strong><br>去年西江，一位阿姨，中午就说没事。<br>傍晚下车，腿是软的，蹲在车门口站不起来。<br>她女儿在电话里问我一句：我妈早上就不舒服，你们怎么没发现？<br>（停）我答不上来。</p>
+<p><strong>【④ 爆点2 30-50s｜动作】</strong><br>那天之后，我们改了个规矩。<br>每两小时，司机广播问一遍。<br>不问"有没有人不舒服"——没人答。<br>问"谁要上厕所、谁头晕，举手"。<br>问具体的，才有人应。</p>
+<p><strong>【⑤ 反转 50-65s】</strong><br>很多人以为，带老人团最关键的是车好不好、住得好不好。<br>不是。<br>是"他难受的时候，有没有人问一句"。</p>
+<p><strong>【⑥ 金句+CTA 65-80s】</strong><br>还有两件：下车点三次名；每到一个地方，群里发合影和定位，不用家属问。<br>你给爸妈报团，就问这三件事怎么做。<br>（停）答不上来的，别报。</p>
+<h3 id="h11">分镜</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>画面</th><th>字幕</th><th>爆点</th></tr></thead>
+<tbody>
+<tr><td>0-3s</td><td>车内，摇头</td><td>我最怕的，是老人不说话</td><td>①</td></tr>
+<tr><td>3-10s</td><td>老人背影、扶车门的手</td><td>忍着，硬撑</td><td>②</td></tr>
+<tr><td>10-30s</td><td>空镜：景区停车场</td><td>去年西江，一位阿姨</td><td>③</td></tr>
+<tr><td>30-45s</td><td>对讲机按钮特写</td><td>谁头晕，举手</td><td>④</td></tr>
+<tr><td>45-50s</td><td>手写卡片</td><td>上下车各点一次名</td><td>④</td></tr>
+<tr><td>50-65s</td><td>正面推近</td><td>不是车好坏</td><td>⑤</td></tr>
+<tr><td>65-80s</td><td>定格</td><td>答不上来的，别报</td><td>⑥</td></tr>
+</tbody></table></div>
+<h3 id="h12">抖音/视频号差异</h3>
+<ul><li>抖音 80 秒，标题："我妈早上就不舒服，你们怎么没发现"</li><li>视频号可拆成两条：一条讲"三件事"，一条专讲"点名和定位"。</li></ul>
+<hr class="rule">
+<h2 id="h13">第 3 条｜早上五点二十，我在贵阳北站接了三十二位老人</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>一句话</td><td>一趟团是从天没亮开始的</td></tr>
+<tr><td>时长</td><td>70 秒</td></tr>
+<tr><td>爆点数</td><td class="num">5</td></tr>
+<tr><td>受众</td><td>子女 + 想跟团的老人</td></tr>
+<tr><td>目标</td><td>追更 + 关注</td></tr>
+</tbody></table></div>
+<p><strong>钩子三选一</strong></p>
+<ul><li>A：早上五点二十，贵阳北站，一位阿姨拎着保温桶站在黑地里。</li><li>B：三十二个老人出门，行李谁搬？我说个实话。</li><li>C：这一趟十六天，我只收车费。但有两件事我不收钱也做。</li></ul>
+<h3 id="h14">逐字稿</h3>
+<p><strong>【① 钩子 0-3s】</strong><br>（黑天，车灯）五点二十，贵阳北站。天还是黑的。</p>
+<p><strong>【② 加压 3-12s】</strong><br>第一位阿姨五点就到了，拎着个保温桶。<br>我问她：这么早，带这个干嘛？<br>她说：怕路上饿。<br>（停）这个桶我记到现在。</p>
+<p><strong>【③ 爆点1 12-35s｜数字+动作】</strong><br>三十二个人，最大的七十八，最小的五十二。<br>行李我一件一件搬，不让他们抬。<br>为什么？这个年纪，弯腰搬一次箱子，可能就把腰闪了。<br>闪一次，这趟团就废了。</p>
+<p><strong>【④ 爆点2 35-55s｜内幕】</strong><br>很多人不知道，大巴团最贵的不是车，是<strong>空位</strong>。<br>我们 49 座，只坐 36 个人。<br>后面留三个位，放行李、放轮椅、放保温桶。<br>少卖 13 个位，一趟少赚几千。这钱我不赚。</p>
+<p><strong>【⑤ 反转 55-62s】</strong><br>有人说，你这不是傻吗？<br>我告诉你，坐这趟车的平均年龄六十二岁。<br>他们不是来挤的，是来玩的。</p>
+<p><strong>【⑥ 金句+CTA 62-75s】</strong><br>这一趟十六天，去海南。<br>从今天起我每天发一条，这三十二个人在路上干了什么，我拍给你们看。<br>想跟一趟的，评论区留个城市。</p>
+<h3 id="h15">分镜</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>画面</th><th>字幕</th><th>爆点</th></tr></thead>
+<tbody>
+<tr><td>0-3s</td><td>黑天、车灯、行李箱</td><td>5:20 贵阳北站</td><td>①</td></tr>
+<tr><td>3-12s</td><td>保温桶特写</td><td>怕路上饿</td><td>②</td></tr>
+<tr><td>12-25s</td><td>搬行李进舱</td><td>不用他们抬</td><td>③</td></tr>
+<tr><td>25-35s</td><td>车厢空位</td><td>32 人，最大 78</td><td>③</td></tr>
+<tr><td>35-55s</td><td>俯拍座位，手指空位</td><td>49 座只卖 36</td><td>④</td></tr>
+<tr><td>55-62s</td><td>正面</td><td>不是来挤的</td><td>⑤</td></tr>
+<tr><td>62-75s</td><td>车启动，窗外后退</td><td>每天一条，跟着看</td><td>⑥</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h16">第 4 条｜跑一趟荔波，我把票据摊桌上了</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>一句话</td><td>我说的每个数，后面都有一张纸</td></tr>
+<tr><td>时长</td><td>70 秒</td></tr>
+<tr><td>爆点数</td><td class="num">6</td></tr>
+<tr><td>受众</td><td>爱比价的人</td></tr>
+<tr><td>目标</td><td>收藏</td></tr>
+</tbody></table></div>
+<p><strong>钩子三选一</strong></p>
+<ul><li>A：这些不是道具，是这个月跑荔波留下来的票据。</li><li>B：有人问我凭什么收这个价，我把票摊给他看。</li><li>C：自驾去荔波比跟团便宜？我给你算完你再说话。</li></ul>
+<h3 id="h17">逐字稿</h3>
+<p><strong>【① 钩子 0-3s】</strong><br>（票据摊桌）这些不是道具，是这个月跑荔波留下的。</p>
+<p><strong>【② 加压 3-10s】</strong><br>加油票、过路费、工资表、维保单。<br>今天我不讲道理，你跟我一起算。</p>
+<p><strong>【③ 爆点1 10-35s｜逐项】</strong><br>油，1220。过路，480。司机两天，800。<br>车损保险年检，摊两天，600。<br>还有空驶——车得从场站开到集合点，接完再空车回来，120。<br>（停）三千二百二。一人一百零七。</p>
+<p><strong>【④ 爆点2 35-55s｜对比】</strong><br>有人说自驾便宜。<br>四个人一台车，油 500，过路 480，停车 60，一共 1040。<br>一人 260。<br>（停）是比我们便宜。<br>但你得开六个小时，回来再开六个小时。<br>老人坐后排六小时，下车腿是麻的。</p>
+<p><strong>【⑤ 反转 55-65s】</strong><br>所以你看明白了：<br>自驾省的是钱，花的是人。<br>我们收的钱，买的是"你不用开、不用找、不用扛"。</p>
+<p><strong>【⑥ 金句+CTA 65-75s】</strong><br>这张成本表我做成图了。<br>评论区留个城市，我发你。<br>你拿着去问任何一家：这五项你怎么算。<br>（停）他答得上来，你找他；答不上来，回来找我。</p>
+<h3 id="h18">分镜</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>画面</th><th>字幕</th><th>爆点</th></tr></thead>
+<tbody>
+<tr><td>0-3s</td><td>票据摊开</td><td>不是道具</td><td>①</td></tr>
+<tr><td>3-10s</td><td>逐张拿起</td><td>加油 / 过路 / 工资</td><td>②</td></tr>
+<tr><td>10-30s</td><td>手指划过每项</td><td class="num">1220 / 480 / 800 / 600 / 120</td><td>③</td></tr>
+<tr><td>30-35s</td><td>计算器 3220</td><td>一人 107</td><td>③</td></tr>
+<tr><td>35-45s</td><td>导航截图</td><td>自驾 1040，一人 260</td><td>④</td></tr>
+<tr><td>45-55s</td><td>老人揉膝盖</td><td>六小时，腿是麻的</td><td>④</td></tr>
+<tr><td>55-65s</td><td>正面推近</td><td>省的是钱，花的是人</td><td>⑤</td></tr>
+<tr><td>65-75s</td><td>定格</td><td>留城市，我发你</td><td>⑥</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h19">第 5 条｜替爸妈报团，先问这五句</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>一句话</td><td>五个问题，筛掉一半不靠谱的团</td></tr>
+<tr><td>时长</td><td>75 秒</td></tr>
+<tr><td>爆点数</td><td>6（每句一个）</td></tr>
+<tr><td>受众</td><td>子女</td></tr>
+<tr><td>目标</td><td>收藏 + 转兄弟姐妹</td></tr>
+</tbody></table></div>
+<p><strong>钩子三选一</strong></p>
+<ul><li>A：替爸妈报团，别问多少钱。问这五句。</li><li>B：我妈报过一个团，回来我问了她五个问题，她一个都答不上。</li><li>C：旅行社最怕你问这五句话。</li></ul>
+<h3 id="h20">逐字稿</h3>
+<p><strong>【① 钩子 0-3s】</strong><br>替爸妈报团，第一句别问多少钱。<br>问这五句。</p>
+<p><strong>【② 加压 3-8s】</strong><br>问价格，谁都会报。<br>问这五句，才看得出他到底有没有车、有没有人。</p>
+<p><strong>【③ 爆点1 8-45s｜五连问】</strong><br>第一句：这趟车是你们自己的，还是外面调的？<br>（停）调车的，路上出事他兜不住。</p>
+<p>第二句：包车牌有没有，能不能给我看一眼？<br>（停）没有包车牌，出省就是违规。</p>
+<p>第三句：司机是你们员工吗，跑这条线几年了？<br>（停）临时找的司机，不认路、不认人。</p>
+<p>第四句：一天最多坐几个小时，中间停几次？<br>（停）超过四小时不停，老人受不了。</p>
+<p>第五句：路上不舒服，你们的流程是什么？<br>（停）答"放心吧没事"，就是不靠谱。</p>
+<p><strong>【④ 爆点2 45-58s｜反转认知】</strong><br>你会发现，这五句里，没有一句问价格。<br>因为价格是最容易骗人的东西。<br>车、牌、人、时长、应急——这五样骗不了。</p>
+<p><strong>【⑤ 反转 58-68s】</strong><br>有人说，问这么细，人家不耐烦。<br>不耐烦的，正好别报。</p>
+<p><strong>【⑥ 金句+CTA 68-78s】</strong><br>存下来，下次报团拿出来对着问。<br>转给你兄弟姐妹，他们迟早用得上。<br>（停）想要这五句做成图片的，评论区说一声。</p>
+<h3 id="h21">分镜</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>画面</th><th>字幕</th><th>爆点</th></tr></thead>
+<tbody>
+<tr><td>0-3s</td><td>手掌张开五指</td><td>别问价格，问五句</td><td>①</td></tr>
+<tr><td>3-8s</td><td>正面</td><td>问价格谁都会报</td><td>②</td></tr>
+<tr><td>8-45s</td><td>五个数字角标逐个弹出</td><td>1车 2牌 3人 4时长 5应急</td><td>③</td></tr>
+<tr><td>45-58s</td><td>镜头推近</td><td>没有一句问价格</td><td>④</td></tr>
+<tr><td>58-68s</td><td>正面</td><td>不耐烦的，别报</td><td>⑤</td></tr>
+<tr><td>68-78s</td><td>五句整屏</td><td>存下来，对着问</td><td>⑥</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h22">第 6 条｜999 块的贵州团，钱从哪儿赚回来</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>一句话</td><td>便宜不是省出来的，是转移出来的</td></tr>
+<tr><td>时长</td><td>80 秒</td></tr>
+<tr><td>爆点数</td><td class="num">6</td></tr>
+<tr><td>受众</td><td>泛人群（破圈）</td></tr>
+<tr><td>目标</td><td>转发 + 评论</td></tr>
+</tbody></table></div>
+<p><strong>钩子三选一</strong></p>
+<ul><li>A：999 块，六天五晚，包吃包住。你自己算算，这价做得出来吗？</li><li>B：我不说人家违法，我只说钱从哪来。</li><li>C：报过低价团的，回来都对得上这三条。</li></ul>
+<h3 id="h23">逐字稿</h3>
+<p><strong>【① 钩子 0-3s】</strong><br>999，六天五晚，包吃包住包车。<br>你自己算：住宿多少？门票多少？车费多少？</p>
+<p><strong>【② 加压 3-10s】</strong><br>这个价，正常做生意做不出来。<br>做不出来，就一定有地方被换掉了。</p>
+<p><strong>【③ 爆点1 10-35s｜三个来源】</strong><br>三个地方。<br>第一，购物店。进店有返点，一个人头几十到几百。<br>第二，自费项目。行程上写的景点免费，好看的都另掏钱。<br>第三，车。最便宜的车，最便宜的司机，能省则省。</p>
+<p><strong>【④ 爆点2 35-55s｜具体场景】</strong><br>我见过最狠的一趟：<br>早上六点出发，上午两个店，下午一个景点，晚上还有一个自费。<br>一天在车上六个小时，在店里三个小时，在景区一个小时。<br>（停）这叫什么旅游？这叫拉练。</p>
+<p><strong>【⑤ 反转 55-68s】</strong><br>我不说人家违法。我只说一句：<br>我不做这种团。<br>为什么？因为车是我的，司机是我的人。<br>进了店，我的司机、我的车、我的牌子，都挂在那。</p>
+<p><strong>【⑥ 金句+CTA 68-80s】</strong><br>你可以说我贵。<br>但你不能说，我不知道钱花在哪。<br>不信，评论区留个城市，我把成本表发你，你拿去跟 999 的比。</p>
+<h3 id="h24">分镜</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>画面</th><th>字幕</th><th>爆点</th></tr></thead>
+<tbody>
+<tr><td>0-3s</td><td>手机计算器</td><td>999，六天五晚</td><td>①</td></tr>
+<tr><td>3-10s</td><td>正面</td><td>一定有地方被换掉了</td><td>②</td></tr>
+<tr><td>10-35s</td><td>三个手指</td><td>购物 / 自费 / 车</td><td>③</td></tr>
+<tr><td>35-55s</td><td>车内时钟、景区门口</td><td>店里 3 小时，景区 1 小时</td><td>④</td></tr>
+<tr><td>55-68s</td><td>车场，车牌</td><td>车是我的，牌子挂在那</td><td>⑤</td></tr>
+<tr><td>68-80s</td><td>定格</td><td>你拿去比</td><td>⑥</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h25">第 7 条｜49 座的车，我只卖 36 个位</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>一句话</td><td>少卖 13 个位，是我算过账的决定</td></tr>
+<tr><td>时长</td><td>70 秒</td></tr>
+<tr><td>爆点数</td><td class="num">6</td></tr>
+<tr><td>受众</td><td>老人 + 子女</td></tr>
+<tr><td>目标</td><td>评论 + 讨论</td></tr>
+</tbody></table></div>
+<p><strong>钩子三选一</strong></p>
+<ul><li>A：49 座的车，我只卖 36 个位。空 13 个位，少赚几千。</li><li>B：有人劝我多卖 13 个位，我说这钱我不赚。</li><li>C：坐 16 个小时的大巴，你知道坐后排中间是什么感觉吗？</li></ul>
+<h3 id="h26">逐字稿</h3>
+<p><strong>【① 钩子 0-3s】</strong><br>（俯拍空车厢）49 座，我只卖 36 个位。</p>
+<p><strong>【② 加压 3-10s】</strong><br>空的 13 个位，一趟少赚几千块。<br>有人劝我：你傻啊，多卖 13 个，一趟多几千。</p>
+<p><strong>【③ 爆点1 10-30s｜体验】</strong><br>我给你说个事。<br>后排中间那几个位，坐 16 个小时，什么感觉？<br>腰是直的，腿是麻的，下车要扶一下门。<br>【案例位：填一位客人的原话，比如"阿姨下车说：这腰不是我的了"】</p>
+<p><strong>【④ 爆点2 30-50s｜三个理由】</strong><br>所以那 13 个位，我用来干三件事：<br>第一，放行李、放轮椅、放保温桶。<br>第二，留出上下车的空间——人一多，上下车慢十分钟。<br>第三，一天三个景点，慢十分钟就是半小时。</p>
+<p><strong>【⑤ 反转 50-62s】</strong><br>你说这半小时值多少钱？<br>一个 70 岁的人，在景区少走半小时，可能就是"玩得动"和"玩不动"的区别。</p>
+<p><strong>【⑥ 金句+CTA 62-75s】</strong><br>我们所有长线都是这个规矩：49 座卖 36，37 座卖 28。<br>你觉得值不值？<br>评论区说说，你坐过最挤的一趟车，坐了多少人。</p>
+<h3 id="h27">分镜</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>画面</th><th>字幕</th><th>爆点</th></tr></thead>
+<tbody>
+<tr><td>0-3s</td><td>俯拍空车厢</td><td>49 座，只卖 36</td><td>①</td></tr>
+<tr><td>3-10s</td><td>手指点空位</td><td>少赚几千</td><td>②</td></tr>
+<tr><td>10-30s</td><td>后排中间座位特写</td><td>16 小时，腰是直的</td><td>③</td></tr>
+<tr><td>30-50s</td><td>行李舱 / 轮椅 / 车门</td><td>三个用途</td><td>④</td></tr>
+<tr><td>50-62s</td><td>景区门口，老人走</td><td>半小时的差别</td><td>⑤</td></tr>
+<tr><td>62-75s</td><td>正面</td><td>49 卖 36，37 卖 28</td><td>⑥</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h28">第 8 条｜铜仁的、毕节的、遵义的，能不能上车</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>一句话</td><td>车是自己的，才敢为你绕一段</td></tr>
+<tr><td>时长</td><td>70 秒</td></tr>
+<tr><td>爆点数</td><td class="num">5</td></tr>
+<tr><td>受众</td><td>贵阳以外的贵州人</td></tr>
+<tr><td>目标</td><td>评论留城市 → 私信</td></tr>
+</tbody></table></div>
+<p><strong>钩子三选一</strong></p>
+<ul><li>A：每天评论区问得最多的一句：我们那儿能不能上车？</li><li>B：铜仁、毕节、遵义、安顺的，这条看完再问。</li><li>C：为什么外面的团不接你，我们的车接？</li></ul>
+<h3 id="h29">逐字稿</h3>
+<p><strong>【① 钩子 0-3s】</strong><br>评论区问得最多的一句：我们那儿能不能上车？</p>
+<p><strong>【② 加压 3-10s】</strong><br>能。但我先把点说清楚，别到时候你跑到贵阳来集合。</p>
+<p><strong>【③ 爆点1 10-40s｜干货清单】</strong><br>贵阳，主城区三个点：北站、金阳客车站、老客车站。<br>遵义，杭瑞高速遵义服务区。<br>毕节，毕节西收费站。<br>铜仁，铜仁南收费站。<br>安顺、都匀、凯里，按人数单独排。</p>
+<p><strong>【④ 爆点2 40-58s｜内幕】</strong><br>为什么外面调的团不接你？<br>因为车不是他的。司机多跑 100 公里，他不愿意，公司也不给补。<br>我们的车，绕一段就是一段油钱。<br>（停）这个钱，我认。</p>
+<p><strong>【⑤ 反转 58-65s】</strong><br>所以不是我们服务好。<br>是我们算得过来这笔账。</p>
+<p><strong>【⑥ 金句+CTA 65-75s】</strong><br>你把你所在的城市打在评论区。<br>我告诉你最近的上车点在哪、几点集合、要提前多久到。<br>（停）打城市名就行，别打"在吗"。</p>
+<h3 id="h30">分镜</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>画面</th><th>字幕</th><th>爆点</th></tr></thead>
+<tbody>
+<tr><td>0-3s</td><td>正面</td><td>我们那儿能上车吗</td><td>①</td></tr>
+<tr><td>3-10s</td><td>地图展开</td><td>先把点说清楚</td><td>②</td></tr>
+<tr><td>10-40s</td><td>地图红点逐个亮</td><td>北站 / 金阳 / 老站 / 遵义 / 毕节 / 铜仁</td><td>③</td></tr>
+<tr><td>40-58s</td><td>高速收费站</td><td>绕一段，我认</td><td>④</td></tr>
+<tr><td>58-65s</td><td>正面</td><td>不是服务好，是算得过来</td><td>⑤</td></tr>
+<tr><td>65-75s</td><td>定格</td><td>打城市名</td><td>⑥</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h31">第 9 条｜我们的司机，一年要刷掉几个人</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>一句话</td><td>会开车的人很多，能开我们车的很少</td></tr>
+<tr><td>时长</td><td>80 秒</td></tr>
+<tr><td>爆点数</td><td class="num">6</td></tr>
+<tr><td>受众</td><td>子女</td></tr>
+<tr><td>目标</td><td>信任 + 私信</td></tr>
+</tbody></table></div>
+<p><strong>钩子三选一</strong></p>
+<ul><li>A：我们的司机，不是会开就能上。一年要刷掉几个人。</li><li>B：A1 驾照、三年无事故，只是第一关。</li><li>C：有人问我，你们的司机老不老？我说，老不重要，合适才重要。</li></ul>
+<h3 id="h32">逐字稿</h3>
+<p><strong>【① 钩子 0-3s】</strong><br>我们的司机，会开车不算数。</p>
+<p><strong>【② 加压 3-10s】</strong><br>一年，五道关，刷掉的人不少。<br>有人说我太严。我说这不是严。</p>
+<p><strong>【③ 爆点1 10-40s｜五道关】</strong><br>第一道，驾龄。A1 驾照，三年内无重大事故。<br>第二道，体检。血压、心脏、视力，一项不合格就下车。<br>第三道，培训。每月一次安全会，每季度一次应急演练。<br>第四道，考核。违章、投诉、油耗、准点率，四项打分，末位停班。<br>第五道，班前。出车前测酒精、量血压、问睡眠，签字。</p>
+<p><strong>【④ 爆点2 40-58s｜案例】</strong><br>【案例位：填一位被停班的司机——跑了多少年、因为什么被停、停了多久、后来怎么处理。示例：一位跑了十几年的老师傅，因为连续两次超速被停班一个月，回来重新考。】<br>他跟我说：我跑这么多年，没出过事。<br>我说：出事，一次就够了。</p>
+<p><strong>【⑤ 反转 58-68s】</strong><br>很多人选团，看车新不新、酒店几星。<br>我告诉你，最该看的是开车那个人。</p>
+<p><strong>【⑥ 金句+CTA 68-80s】</strong><br>车是铁的，人是肉的。<br>这不是严。这是几十台车、几十条命。<br>（停）想看看我们班前会怎么开的，评论区说一声。</p>
+<h3 id="h33">分镜</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>画面</th><th>字幕</th><th>爆点</th></tr></thead>
+<tbody>
+<tr><td>0-3s</td><td>司机上车背影</td><td>会开不算数</td><td>①</td></tr>
+<tr><td>3-10s</td><td>五根手指</td><td>五道关</td><td>②</td></tr>
+<tr><td>10-40s</td><td>体检/培训/签字特写</td><td>驾龄/体检/培训/考核/班前</td><td>③</td></tr>
+<tr><td>40-58s</td><td>空镜：停在场站的车</td><td>没出过事，不等于不会出事</td><td>④</td></tr>
+<tr><td>58-68s</td><td>正面推近</td><td>最该看开车那个人</td><td>⑤</td></tr>
+<tr><td>68-80s</td><td>定格</td><td>不是严，是命</td><td>⑥</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h34">第 10 条｜车上那个红箱子，今天打开给你看</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>一句话</td><td>希望你永远用不上，但不能没有</td></tr>
+<tr><td>时长</td><td>70 秒</td></tr>
+<tr><td>爆点数</td><td class="num">5</td></tr>
+<tr><td>受众</td><td>子女</td></tr>
+<tr><td>目标</td><td>完播 + 收藏</td></tr>
+</tbody></table></div>
+<p><strong>钩子三选一</strong></p>
+<ul><li>A：每台车驾驶座后面都有一个红箱子，今天打开给你看。</li><li>B：这个东西，希望你一辈子用不上。</li><li>C：报团前问一句"车上有急救箱吗"，能筛掉一半。</li></ul>
+<h3 id="h35">逐字稿</h3>
+<p><strong>【① 钩子 0-3s】</strong><br>（手伸向红箱子）每台车都有一个，今天打开。</p>
+<p><strong>【② 加压 3-8s】</strong><br>里面的东西，最好一辈子用不上。</p>
+<p><strong>【③ 爆点1 8-35s｜清单】</strong><br>血压计、血糖仪、速效救心丸、创可贴、碘伏、纱布、晕车药、一次性手套。<br>还有一张纸——离这条路最近的医院在哪，几公里，叫什么。</p>
+<p><strong>【④ 爆点2 35-52s｜案例】</strong><br>【案例位：填一次真实打开的场景——哪一年、哪位客人、什么症状、怎么处理、最后怎么样。】<br>这个箱子，一年打开不了几次。<br>但每趟出车前，都要检查一遍，过期的药换掉。</p>
+<p><strong>【⑤ 反转 52-62s】</strong><br>有人说这是小事。<br>对一个 70 岁的人，从景区到最近的医院，可能是四十分钟。<br>这四十分钟里，这个箱子就是全部。</p>
+<p><strong>【⑥ 金句+CTA 62-72s】</strong><br>你报团的时候，就问一句：车上有急救箱吗？里面有什么？<br>（停）这个问题，能筛掉一半不靠谱的。</p>
+<h3 id="h36">分镜</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>画面</th><th>字幕</th><th>爆点</th></tr></thead>
+<tbody>
+<tr><td>0-3s</td><td>红箱子特写</td><td>每台车都有一个</td><td>①</td></tr>
+<tr><td>3-8s</td><td>手打开箱子</td><td>最好用不上</td><td>②</td></tr>
+<tr><td>8-35s</td><td>逐件拿出摆开</td><td>8 样东西 + 1 张纸</td><td>③</td></tr>
+<tr><td>35-52s</td><td>纸张特写：医院位置</td><td>最近医院几公里</td><td>④</td></tr>
+<tr><td>52-62s</td><td>景区到山路的空镜</td><td>四十分钟</td><td>⑤</td></tr>
+<tr><td>62-72s</td><td>正面</td><td>问一句，筛掉一半</td><td>⑥</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h37">第 11 条｜贵州几月来最好？有一个月我劝你别来</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>一句话</td><td>我不赚你旺季那趟钱</td></tr>
+<tr><td>时长</td><td>75 秒</td></tr>
+<tr><td>爆点数</td><td class="num">5</td></tr>
+<tr><td>受众</td><td>全国想来贵州的人 + 子女</td></tr>
+<tr><td>目标</td><td>收藏 + 评论月份</td></tr>
+</tbody></table></div>
+<p><strong>钩子三选一</strong></p>
+<ul><li>A：贵州几月来最好？我说真话，有一个月我劝你别来。</li><li>B：七月下旬到八月上旬来贵州，你会后悔。</li><li>C：做旅游的都希望你旺季来，我反过来说。</li></ul>
+<h3 id="h38">逐字稿</h3>
+<p><strong>【① 钩子 0-3s】</strong><br>贵州什么时候来最好？<br>有一个月，我劝你别来。</p>
+<p><strong>【② 加压 3-10s】</strong><br>先说结论：五月到十月。<br>但七月下旬到八月上旬，我不建议。</p>
+<p><strong>【③ 爆点1 10-35s｜具体】</strong><br>为什么？<br>人多、价高、下雨。<br>黄果树排队两小时，荔波的水是浑的。<br>你大老远来一趟，看到的是人头，不是瀑布。</p>
+<p><strong>【④ 爆点2 35-55s｜最好的月份】</strong><br>最好的两个时间段：<br>五月中到六月中，九月份。<br>这两个月，人少、水清、价格低三成。<br>缺点是五月有时下雨，九月早晚凉。</p>
+<p><strong>【⑤ 反转 55-65s】</strong><br>有人说，旺季才好看。<br>错。旺季看的是人，不是景。<br>我们做这行的，最清楚哪个时候的水是清的。</p>
+<p><strong>【⑥ 金句+CTA 65-78s】</strong><br>带老人的，我建议九月。不热、不挤、不赶。<br>你说个大概月份，评论区打出来。<br>我告诉你那个月适合走哪条线。<br>（停）别在旺季来受罪。</p>
+<h3 id="h39">分镜</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>画面</th><th>字幕</th><th>爆点</th></tr></thead>
+<tbody>
+<tr><td>0-3s</td><td>正面</td><td>有一个月别来</td><td>①</td></tr>
+<tr><td>3-10s</td><td>日历/月份条</td><td>5-10 月，但 7 下-8 上不行</td><td>②</td></tr>
+<tr><td>10-35s</td><td>人挤的景区、雨</td><td>排队两小时</td><td>③</td></tr>
+<tr><td>35-55s</td><td>9 月的山、5 月的水</td><td>5 中-6 中 / 9 月</td><td>④</td></tr>
+<tr><td>55-65s</td><td>正面</td><td>旺季看人，不是看景</td><td>⑤</td></tr>
+<tr><td>65-78s</td><td>定格</td><td>打月份，我告诉你走哪条</td><td>⑥</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h40">第 12 条｜公司包车，为什么别找中介</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>一句话</td><td>中介赚你 15%，还不担责</td></tr>
+<tr><td>时长</td><td>70 秒</td></tr>
+<tr><td>爆点数</td><td class="num">5</td></tr>
+<tr><td>受众</td><td>HR、行政、工会、学校</td></tr>
+<tr><td>目标</td><td>私信"包车"</td></tr>
+</tbody></table></div>
+<p><strong>钩子三选一</strong></p>
+<ul><li>A：公司包车，第一反应是找中介。中介赚你 15%，你不知道。</li><li>B：你多花的钱，买的是他一个电话。</li><li>C：出事了，车是车队的，合同是中介的，责任在中间扯皮。</li></ul>
+<h3 id="h41">逐字稿</h3>
+<p><strong>【① 钩子 0-3s】</strong><br>公司要包车，很多人第一反应：找个中介问价。</p>
+<p><strong>【② 加压 3-10s】</strong><br>我告诉你中介怎么赚钱。</p>
+<p><strong>【③ 爆点1 10-35s｜结构】</strong><br>他手里没有车。<br>他去找车队，车队给他一个价，他加 15% 到 20% 报给你。<br>你多花的钱，买的是他一个电话。</p>
+<p><strong>【④ 爆点2 35-52s｜风险】</strong><br>更麻烦的是出事的时候。<br>车是车队的，合同是中介跟你签的，发票是第三家开的。<br>真出了事，责任在中间扯皮。<br>（停）你找谁？</p>
+<p><strong>【⑤ 反转 52-62s】</strong><br>有人说，中介省事。<br>省的是你的事，不是他的责。</p>
+<p><strong>【⑥ 金句+CTA 62-72s】</strong><br>我们直接对客户：<br>车是我的，司机是我的，合同跟我签，发票我开，出事我负责。<br>公司包车、学校研学、工厂通勤，评论区打"包车"两个字。<br>（停）我把报价单发你，你自己比。</p>
+<h3 id="h42">分镜</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>画面</th><th>字幕</th><th>爆点</th></tr></thead>
+<tbody>
+<tr><td>0-3s</td><td>正面</td><td>找个中介问价</td><td>①</td></tr>
+<tr><td>3-10s</td><td>手画三层结构</td><td>你→中介→车队</td><td>②</td></tr>
+<tr><td>10-35s</td><td>手指在中间那层画圈</td><td>加 15%-20%</td><td>③</td></tr>
+<tr><td>35-52s</td><td>合同、发票、车牌</td><td>车 / 合同 / 发票，三家</td><td>④</td></tr>
+<tr><td>52-62s</td><td>正面</td><td>省事，不省责</td><td>⑤</td></tr>
+<tr><td>62-72s</td><td>定格</td><td>打"包车"</td><td>⑥</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h43"><span class="h2num">18</span>这 12 条怎么排（每条只干一件事）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>序</th><th>选题</th><th>主爆点</th><th>任务</th><th>周次</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>不敢说最便宜</td><td>成本 3220</td><td>立人设 + 打标签</td><td>第1周</td></tr>
+<tr><td class="num">2</td><td>最怕三件事</td><td>"我妈早上就不舒服"</td><td>打动子女</td><td>第1周</td></tr>
+<tr><td class="num">3</td><td>五点二十接人</td><td>49 座只坐 36</td><td>开连载</td><td>第1周</td></tr>
+<tr><td class="num">4</td><td>票据摊桌上</td><td>自驾一人 260</td><td>强化透明</td><td>第2周</td></tr>
+<tr><td class="num">5</td><td>报团先问五句</td><td>没有一句问价格</td><td>收藏爆款</td><td>第2周</td></tr>
+<tr><td class="num">6</td><td>999 的团</td><td>店里 3 小时景区 1 小时</td><td>破圈</td><td>第2周</td></tr>
+<tr><td class="num">7</td><td>49 座卖 36</td><td>空 13 个位</td><td>制造讨论</td><td>第3周</td></tr>
+<tr><td class="num">8</td><td>能不能上车</td><td>绕一段我认</td><td>收地域流量</td><td>第3周</td></tr>
+<tr><td class="num">9</td><td>司机五道关</td><td>老师傅被停班</td><td>补信任</td><td>第3周</td></tr>
+<tr><td class="num">10</td><td>红箱子</td><td>最近的医院四十分钟</td><td>高完播</td><td>第4周</td></tr>
+<tr><td class="num">11</td><td>几月来最好</td><td>我劝你别来</td><td>搜索长尾</td><td>第4周</td></tr>
+<tr><td class="num">12</td><td>包车别找中介</td><td>加 15%</td><td>开 B 端</td><td>第4周</td></tr>
+</tbody></table></div>
+<p><strong>前三条决定算法给你打什么标签。</strong> 三条都必须是"贵阳 + 大巴 + 老人"，不要掺别的。</p>
+<hr class="rule">
+<h2 id="h44"><span class="h2num">19</span>拍摄执行清单</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>要求</th></tr></thead>
+<tbody>
+<tr><td>一次拍几条</td><td>3 条（同场景、同服装），90 分钟拍完</td></tr>
+<tr><td>机位</td><td>车内第一排，平视，镜头与眼睛同高</td></tr>
+<tr><td>收音</td><td>领夹麦必用，车内回声大</td></tr>
+<tr><td>手上有东西</td><td>成本表 / 票据 / 卡片 / 对讲机，<strong>手空着人就慌</strong></td></tr>
+<tr><td>每条拍摄前</td><td>先念一遍钩子，念不顺就换备选</td></tr>
+<tr><td>每条拍摄后</td><td>当场回放，只检查两件事：数字有没有错、有没有违规词</td></tr>
+</tbody></table></div>
+<p><strong>不要做的事</strong>：不要背稿念、不要一次只拍一条、不要等到"状态好"再拍。</p>
+<hr class="rule">
+<h2 id="h45"><span class="h2num">20</span>十个最容易翻车的点</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>翻车点</th><th>后果</th><th>怎么避</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>数字说错</td><td>评论区抓住，信任崩塌</td><td>拍前用真数替换【核】</td></tr>
+<tr><td class="num">2</td><td>说"最便宜/绝对安全/零购物"</td><td>广告法 + 平台限流</td><td>换成"这趟不进店""23 项逐项签字"</td></tr>
+<tr><td class="num">3</td><td>点名骂同行</td><td>商业诋毁，被举报</td><td>只说"我不做这种团"</td></tr>
+<tr><td class="num">4</td><td>编案例</td><td>一旦被识破，全盘皆输</td><td>案例位必须真有其事</td></tr>
+<tr><td class="num">5</td><td>前 3 秒打招呼</td><td>直接划走</td><td>第一帧是证据，不是脸</td></tr>
+<tr><td class="num">6</td><td>一条讲三件事</td><td>什么都记不住</td><td>一条只打一个爆点</td></tr>
+<tr><td class="num">7</td><td>报价太低吸粉</td><td>被认定不合理低价</td><td>不报"最低价"，只报"成本"</td></tr>
+<tr><td class="num">8</td><td>评论区报价</td><td>违规 + 询盘流失</td><td>一律"私信说人数和月份"</td></tr>
+<tr><td class="num">9</td><td>老人画面没授权</td><td>侵权投诉</td><td>拍背影/侧脸，或书面同意</td></tr>
+<tr><td class="num">10</td><td>车牌不打码</td><td>隐私 + 安全风险</td><td>全部打码</td></tr>
+</tbody></table></div></section>
+<section class="chapter" id="part03"><div class="chapter-label">PART 03</div><h1>12 周内容日历与拍摄排产</h1><blockquote class="quote"><p>用法：这张表是给"每周一早上开会 10 分钟"用的。会上只做三件事：确认本周 3 条选题、确认拍摄时间、复盘上周数据。</p><p>选题编号对应《01_主案》第 4 章的 50 条选题库。</p></blockquote>
+<hr class="rule">
+<h2 id="h0"><span class="h2num">01</span>12 周主线设计</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>阶段</th><th>周次</th><th>阶段主题</th><th>要解决的问题</th></tr></thead>
+<tbody>
+<tr><td><strong>打桩期</strong></td><td>第 1-3 周</td><td>"这个人是谁、他有什么"</td><td>让算法打上"贵阳/贵州大巴/跟团游"标签</td></tr>
+<tr><td><strong>验证期</strong></td><td>第 4-6 周</td><td>"他说的是不是真的"</td><td>用成本表、司机、急救箱、车队全景做真实性核验</td></tr>
+<tr><td><strong>收口期</strong></td><td>第 7-9 周</td><td>"我怎么找他"</td><td>地域收口、线路收口、报名收口</td></tr>
+<tr><td><strong>复购期</strong></td><td>第 10-12 周</td><td>"我为什么还找他"</td><td>老客户、回访、转介绍、B端</td></tr>
+</tbody></table></div>
+<p><strong>一条铁律：前 3 周不换风格、不换场景、不换开场方式。</strong> 全部"车内第一排 + 直接甩数字"。算法认脸也认场景，你换来换去，它就不给你打标签。</p>
+<hr class="rule">
+<h2 id="h1"><span class="h2num">02</span>12 周日历（36 条）</h2>
+<h3 id="h2">第 1 周｜打桩：我是谁</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>选题#</th><th>标题</th><th>线</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>周一</td><td>1★</td><td>几十台大巴，我为什么不敢说最便宜</td><td>算账</td><td>转发+留城市</td></tr>
+<tr><td>周三</td><td>30★</td><td>带爸妈报团，先看这三件事有没有人管</td><td>安全</td><td>转家庭群</td></tr>
+<tr><td>周五</td><td>16★</td><td>早上5点半的贵阳北站，我接了32位老人</td><td>车上</td><td>追更+关注</td></tr>
+</tbody></table></div>
+<h3 id="h3">第 2 周｜打桩：钱怎么算</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>选题#</th><th>标题</th><th>线</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>周一</td><td>2★</td><td>跑一趟荔波，这台车到底花了多少钱</td><td>算账</td><td>收藏+转发</td></tr>
+<tr><td>周三</td><td>31★</td><td>替爸妈报团，先问这5句话</td><td>安全</td><td>收藏+转兄弟姐妹</td></tr>
+<tr><td>周五</td><td class="num">3</td><td>999块玩6天贵州，钱是从哪儿赚回来的</td><td>算账</td><td>破圈转发</td></tr>
+</tbody></table></div>
+<h3 id="h4">第 3 周｜打桩：车和人</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>选题#</th><th>标题</th><th>线</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>周一</td><td class="num">4</td><td>一辆49座的车，为什么只卖36个位</td><td>算账</td><td>评论</td></tr>
+<tr><td>周三</td><td class="num">32</td><td>我们的司机，一年要过五道关</td><td>安全</td><td>信任+私信</td></tr>
+<tr><td>周五</td><td>43★</td><td>铜仁的、毕节的、遵义的，能不能上车</td><td>路线</td><td>留城市</td></tr>
+</tbody></table></div>
+<h3 id="h5">第 4 周｜验证：把证据摊开</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>选题#</th><th>标题</th><th>线</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>周一</td><td class="num">34</td><td>每台车上都有个红箱子，今天打开给你看</td><td>安全</td><td>完播+收藏</td></tr>
+<tr><td>周三</td><td>48★</td><td>公司包车团建，为什么别找中介</td><td>B端</td><td>私信"包车"</td></tr>
+<tr><td>周五</td><td>40★</td><td>贵州几月来最好？本地开车的说句实话</td><td>路线</td><td>收藏</td></tr>
+</tbody></table></div>
+<h3 id="h6">第 5 周｜验证：把制度摊开</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>选题#</th><th>标题</th><th>线</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>周一</td><td class="num">35</td><td>包车牌是什么，为什么没它不能出省</td><td>安全</td><td>专业信任</td></tr>
+<tr><td>周三</td><td class="num">23</td><td>每天收车后，司机要做哪五件事</td><td>车上</td><td>专业</td></tr>
+<tr><td>周五</td><td class="num">8</td><td>为什么我们的团不进购物店，还能赚钱</td><td>算账</td><td>转发</td></tr>
+</tbody></table></div>
+<h3 id="h7">第 6 周｜验证：把人摊开</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>选题#</th><th>标题</th><th>线</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>周一</td><td class="num">19</td><td>一位78岁的阿姨，一个人报了我们的团</td><td>车上</td><td>情感转发</td></tr>
+<tr><td>周三</td><td class="num">39</td><td>一趟团买了几份保险，分别保什么</td><td>安全</td><td>收藏</td></tr>
+<tr><td>周五</td><td class="num">7</td><td>旺季和淡季，同一个团差多少钱，差在哪</td><td>算账</td><td>收藏</td></tr>
+</tbody></table></div>
+<h3 id="h8">第 7 周｜收口：报名的门</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>选题#</th><th>标题</th><th>线</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>周一</td><td class="num">41</td><td>贵阳出发，3天能去哪几个地方</td><td>路线</td><td>收藏+私信</td></tr>
+<tr><td>周三</td><td class="num">14</td><td>为什么车费要提前收，不能上车再给</td><td>算账</td><td>转化</td></tr>
+<tr><td>周五</td><td class="num">20</td><td>团里吵架了，我是怎么处理的</td><td>车上</td><td>信任</td></tr>
+</tbody></table></div>
+<h3 id="h9">第 8 周｜收口：一条线的全过程</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>选题#</th><th>标题</th><th>线</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>周一</td><td class="num">17</td><td>一辆车上16天，我们怎么排座位</td><td>车上</td><td>评论</td></tr>
+<tr><td>周三</td><td class="num">42</td><td>荔波、西江、黄果树，怎么排不累</td><td>路线</td><td>收藏</td></tr>
+<tr><td>周五</td><td class="num">36</td><td>75岁以上参团，我们多做三件事</td><td>安全</td><td>子女转发</td></tr>
+</tbody></table></div>
+<h3 id="h10">第 9 周｜收口：三种客人都接得住</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>选题#</th><th>标题</th><th>线</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>周一</td><td class="num">27</td><td>我们的团里，为什么总有几个年轻人</td><td>车上</td><td>破圈</td></tr>
+<tr><td>周三</td><td class="num">44</td><td>带爸妈来贵州，最不该去的三个地方</td><td>路线</td><td>转发</td></tr>
+<tr><td>周五</td><td class="num">49</td><td>学校研学用车，学校最怕什么</td><td>B端</td><td>私信</td></tr>
+</tbody></table></div>
+<h3 id="h11">第 10 周｜复购：老客户说话</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>选题#</th><th>标题</th><th>线</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>周一</td><td class="num">26</td><td>老客户第三次跟我们的团，带了7个人来</td><td>车上</td><td>转介绍</td></tr>
+<tr><td>周三</td><td class="num">25</td><td>一个团结束，我要打多少个电话</td><td>车上</td><td>信任</td></tr>
+<tr><td>周五</td><td class="num">13</td><td>一趟团我要垫多少钱</td><td>算账</td><td>信任</td></tr>
+</tbody></table></div>
+<h3 id="h12">第 11 周｜复购：把"靠谱"变成流程</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>选题#</th><th>标题</th><th>线</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>周一</td><td class="num">37</td><td>出了事故，第一通电话打给谁</td><td>安全</td><td>收藏</td></tr>
+<tr><td>周三</td><td class="num">29</td><td>我们的车，为什么每趟回来必须洗</td><td>车上</td><td>细节</td></tr>
+<tr><td>周五</td><td class="num">8</td><td>为什么我们的团不进购物店，还能赚钱</td><td>算账</td><td>转发</td></tr>
+</tbody></table></div>
+<h3 id="h13">第 12 周｜复购：把一年的线摊开</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>选题#</th><th>标题</th><th>线</th><th>目标动作</th></tr></thead>
+<tbody>
+<tr><td>周一</td><td class="num">47</td><td>跨省长线，为什么我们选这几个目的地</td><td>路线</td><td>收藏</td></tr>
+<tr><td>周三</td><td class="num">50</td><td>企业通勤班车，怎么算才不亏</td><td>B端</td><td>私信</td></tr>
+<tr><td>周五</td><td class="num">6</td><td>包车一天多少钱，我按什么报价</td><td>B端</td><td>私信</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h14"><span class="h2num">03</span>拍摄排产（每周半天，拍 3 条）</h2>
+<h3 id="h15">时间表（可复制到日历）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>动作</th><th>人</th><th>时长</th></tr></thead>
+<tbody>
+<tr><td><strong>周日上午 9:00</strong></td><td>对稿：把本周 3 条脚本读一遍，改掉念不顺的句子</td><td>李总+编导</td><td>30分钟</td></tr>
+<tr><td><strong>周日上午 9:30</strong></td><td>拍口播：车内第一排，3 条连拍</td><td>李总+摄像</td><td>90分钟</td></tr>
+<tr><td><strong>周日上午 11:00</strong></td><td>补空镜：车场/检修/加油/急救箱/名单/群消息截图</td><td>摄像</td><td>40分钟</td></tr>
+<tr><td><strong>周日下午</strong></td><td>粗剪 3 条，加字幕、封面</td><td>剪辑</td><td>2-3小时</td></tr>
+<tr><td><strong>周一上午</strong></td><td>李总审片（只看两件事：有没有说错数、有没有违规词）</td><td>李总</td><td>20分钟</td></tr>
+<tr><td><strong>周一 20:00</strong></td><td>发第 1 条</td><td>运营</td><td>10分钟</td></tr>
+</tbody></table></div>
+<p><strong>关键：一次拍 3 条，不要一次拍 1 条。</strong> 换衣服、调光、找状态的成本太高，一次拍完效率是分开拍的 3 倍。</p>
+<h3 id="h16">空镜素材库（一次拍够，够剪 1 个月）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>类别</th><th>要拍的镜头</th><th>数量</th></tr></thead>
+<tbody>
+<tr><td>资产</td><td>车场全景（无人机/高处）、车牌特写（打码）、车辆列队</td><td class="num">8-10</td></tr>
+<tr><td>检修</td><td>举升机、底盘、扳手、检修单签字、轮胎花纹</td><td class="num">8</td></tr>
+<tr><td>运营</td><td>调度白板、发车单、点名册、群消息（打码）</td><td class="num">6</td></tr>
+<tr><td>服务</td><td>搬行李、扶老人上车、发水、系安全带、急救箱</td><td class="num">8</td></tr>
+<tr><td>路上</td><td>高速、服务区、隧道、雨刮、方向盘</td><td class="num">8</td></tr>
+<tr><td>情绪</td><td>老人笑脸（征得同意）、挥手、车窗外的山</td><td class="num">8</td></tr>
+</tbody></table></div>
+<p><strong>什么时候拍都不浪费</strong>：这些空镜会用满 12 周，是剪辑的"子弹"。</p>
+<h3 id="h17">每条视频的交付清单（剪辑交付前自查）</h3>
+<ul><li class="task">○ 竖版 1080×1920，时长符合脚本</li><li class="task">○ 前 3 秒有大字标题（28 号以上，白字黑边）</li><li class="task">○ 全程有字幕（中老年观众 80% 静音看或听不清）</li><li class="task">○ 所有数字单独放大、变色</li><li class="task">○ 车牌、身份证、手机号、群昵称已打码</li><li class="task">○ 封面按第 01 章 7.3 的公式做，带"贵阳·李总带队"和"自有车队·双资质"</li><li class="task">○ 结尾 CTA 字幕停留 ≥3 秒</li><li class="task">○ 导出前用第 01 章 8.3 的合规清单过一遍</li></ul>
+<hr class="rule">
+<h2 id="h18"><span class="h2num">04</span>发布时间与频率</h2>
+<h3 id="h19">频率</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>平台</th><th>频率</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>视频号</td><td><strong>每周 3 条</strong>（一/三/五）</td><td>稳定比爆发重要，视频号吃"持续更新"</td></tr>
+<tr><td>抖音</td><td>每周 2 条（从 3 条里挑 2 条改版）</td><td>不追量，追精准</td></tr>
+<tr><td>朋友圈</td><td>每周 3-4 条</td><td>发视频 + 发车现场 + 客户反馈</td></tr>
+<tr><td>社群</td><td>每天 1-2 条</td><td>见第 05 章</td></tr>
+</tbody></table></div>
+<h3 id="h20">时间</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>平台</th><th>首选</th><th>次选</th><th>依据</th></tr></thead>
+<tbody>
+<tr><td>视频号</td><td><strong>晚 19:30-20:30</strong></td><td>早 7:00-8:00</td><td>中老年晚饭后刷手机高峰；早间是"起床刷一圈"的第二个峰</td></tr>
+<tr><td>抖音</td><td>中午 12:00-13:00</td><td>晚 20:00-21:00</td><td>抖音的午休与睡前双峰</td></tr>
+</tbody></table></div>
+<p><strong>前 4 周做一次 A/B</strong>：同样类型的两条，一条早 7:30 发、一条晚 20:00 发，比 7 日累计转发。<strong>用数据定，不要凭感觉。</strong></p>
+<h3 id="h21">为什么是周一/三/五</h3>
+<ul><li>周一：办公室人群（子女）在线，适合"安全线"和"工具型"</li><li>周三：中段，适合"算账线"（需要思考的内容）</li><li>周五：情绪最好，适合"车上线"（连载、故事），周末要出门，转化窗口打开</li></ul>
+<hr class="rule">
+<h2 id="h22">第 1-4 周的额外动作（除发视频外）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>周</th><th>动作</th><th>目的</th></tr></thead>
+<tbody>
+<tr><td>第 1 周</td><td>账号装修完成（名称/简介/头像/背景图）；建第一个客户群</td><td>有地方接人</td></tr>
+<tr><td>第 1 周</td><td>把过去 3 年所有团的照片、视频整理进一个文件夹</td><td>素材库</td></tr>
+<tr><td>第 2 周</td><td>整理一张《真实成本表》Excel（每条线一行）</td><td>内容弹药 + 报价工具</td></tr>
+<tr><td>第 2 周</td><td>找 5 个老客户，各录一段 30 秒语音/视频评价</td><td>社会证明</td></tr>
+<tr><td>第 3 周</td><td>定 3 条主推线路（短线/长线/包车各一条），价格与包含项写死</td><td>收口的前提</td></tr>
+<tr><td>第 3 周</td><td>做一张《上车点地图》图</td><td>第 8 条脚本的道具</td></tr>
+<tr><td>第 4 周</td><td>第一次数据复盘：哪条转发最高？为什么？</td><td>迭代</td></tr>
+</tbody></table></div>
+<p><strong>这五个动作里，最重要的是"3 条主推线路"</strong>——没有明确的产品，所有流量都接不住。第 3 周必须定下来。</p>
+<hr class="rule">
+<h2 id="h23"><span class="h2num">06</span>每月复盘模板（每月最后一个周五填）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>指标</th><th>本月</th><th>上月</th><th>判断</th></tr></thead>
+<tbody>
+<tr><td>发布条数</td><td></td><td></td><td>是否达标（12条/月）</td></tr>
+<tr><td>总播放</td><td></td><td></td><td class="num">—</td></tr>
+<tr><td>单条最高转发</td><td></td><td></td><td><strong>核心指标</strong></td></tr>
+<tr><td>单条最高收藏</td><td></td><td></td><td>工具型内容是否有效</td></tr>
+<tr><td>涨粉</td><td></td><td></td><td class="num">—</td></tr>
+<tr><td>加微人数</td><td></td><td></td><td>转化第一关</td></tr>
+<tr><td>报名咨询数</td><td></td><td></td><td>转化第二关</td></tr>
+<tr><td>成团数/人数</td><td></td><td></td><td>终局指标</td></tr>
+<tr><td>转发最高的一条是哪条</td><td></td><td></td><td>复制它</td></tr>
+<tr><td>评论里问得最多的三个问题</td><td></td><td></td><td>下一批选题就从这里出</td></tr>
+</tbody></table></div>
+<p><strong>一条最重要的复盘原则：不要看总播放，要看"哪一条被转发得最多，然后下个月再拍三条同类型的"。</strong> 播放是平台给的，转发是人给的。</p></section>
+<section class="chapter" id="part04"><div class="chapter-label">PART 04</div><h1>视频号 + 抖音 双平台运营 SOP</h1><blockquote class="quote"><p>结论先说：<strong>视频号是主战场，抖音是放大器。</strong></p><p>依据：银发客群在视频号的转化效率是抖音的 2-3 倍（行业访谈口径，见第 05 章来源），而抖音的绝对播放上限更高。同一批素材，剪两个版本，两边都发。</p></blockquote>
+<hr class="rule">
+<h2 id="h0"><span class="h2num">01</span>两个平台不是"发两遍"，是"干两件事"</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>维度</th><th>视频号</th><th>抖音</th></tr></thead>
+<tbody>
+<tr><td>角色</td><td><strong>成交场</strong>：熟人转发 → 加微 → 报名</td><td><strong>流量场</strong>：陌生推荐 → 关注 → 再回视频号</td></tr>
+<tr><td>观众</td><td>45-70 岁为主，贵州本地及周边</td><td>30-55 岁为主，全国</td></tr>
+<tr><td>第一指标</td><td><strong>转发</strong></td><td><strong>完播 + 收藏</strong></td></tr>
+<tr><td>内容调性</td><td>娓娓道来但要密，90 秒-3 分钟</td><td>快、冲突、前3秒必须炸，45-75 秒</td></tr>
+<tr><td>黄金时长</td><td>90 秒-3 分钟（信息密度优先）</td><td>45-75 秒</td></tr>
+<tr><td>发布高峰</td><td>晚 19:30-20:30 / 早 7:00-8:00</td><td>午 12:00-13:00 / 晚 20:00-21:00</td></tr>
+<tr><td>转化路径</td><td>视频号 → 企业微信 → 社群 → 报名</td><td>抖音 → 主页 → 私信 → 转视频号/企微</td></tr>
+<tr><td>不该做的</td><td>不要用抖音那种"吼"的语气</td><td>不要发 90 秒以上的慢节奏内容</td></tr>
+</tbody></table></div>
+<p><strong>一条素材两个版本的做法：</strong></p>
+<pre class="code"><code>同一段口播 → 剪 90 秒版（视频号）：保留完整论证、加案例、加细节
+          → 剪 40 秒版（抖音）：只留钩子 + 一个数字 + 一句结论，其余全砍</code></pre>
+<hr class="rule">
+<h2 id="h1"><span class="h2num">02</span>账号装修（第 1 周必须做完）</h2>
+<h3 id="h2">视频号主页</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>要求</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>名称</td><td>《01_主案》第 2.3 节三选一</td><td>定了一年不改</td></tr>
+<tr><td>头像</td><td>李总本人半身、车内、看镜头、浅色衬衫</td><td>不要 logo、不要风景、不要墨镜</td></tr>
+<tr><td>背景图</td><td>车场全景 + 一行字"自有车队·双资质·贵阳出发"</td><td>图里必须能看出"很多车"</td></tr>
+<tr><td>简介</td><td>《01_主案》第 2.4 节方案一/二</td><td>第一行必须是资质</td></tr>
+<tr><td>地区</td><td>贵州·贵阳</td><td>影响同城推荐</td></tr>
+<tr><td>合集</td><td>建三个：「算账」「车上」「带爸妈」</td><td>合集是视频号的"栏目"，能显著提升复访</td></tr>
+<tr><td>置顶</td><td>置顶第 1 条（立人设）+ 第 5 条（工具型）</td><td>新观众进来先看这两条</td></tr>
+</tbody></table></div>
+<h3 id="h3">抖音主页</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>要求</th></tr></thead>
+<tbody>
+<tr><td>名称</td><td>与视频号一致（降低认知成本）</td></tr>
+<tr><td>简介</td><td>同上，末尾加"商务：xxx"（微信/电话）</td></tr>
+<tr><td>背图</td><td>同视频号</td></tr>
+<tr><td>置顶</td><td>置顶"成本表"那条（最容易被收藏）</td></tr>
+<tr><td>企业号</td><td><strong>建议认证</strong>（600元/年）：可挂电话、可自动回复、可看数据</td></tr>
+</tbody></table></div>
+<h3 id="h4">三个必须提前准备的"道具"</h3>
+<ol><li><strong>成本表</strong>（Excel 打印一张 A4）——第 1、2、4 条的道具，也是私域发人的凭证</li><li><strong>上车点地图</strong>（一张图，标红点）——第 8 条的道具</li><li><strong>急救箱 + 检修单 + 点名册</strong>——第 9、10 条的道具</li></ol>
+<p><strong>这三样东西，是这个账号"看得见的证据"。</strong> 没有它们，所有口播都是空话。</p>
+<hr class="rule">
+<h2 id="h5"><span class="h2num">03</span>发布 SOP（每条视频照做）</h2>
+<h3 id="h6">发布前 5 项检查</h3>
+<ul><li class="task">○ 封面按公式做好，带"贵阳·李总带队"+"自有车队·双资质"</li><li class="task">○ 标题 ≤ 20 字，含一个具体信息（地名/数字/人群）</li><li class="task">○ 话题 3-5 个（见 3.2）</li><li class="task">○ 位置定位：贵阳（或当日实际发车地）</li><li class="task">○ 合集归入对应栏目</li><li class="task">○ 合规词过一遍（《01_主案》8.3）</li></ul>
+<h3 id="h7">话题标签库（每条选 3-5 个，不要堆）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>类型</th><th>标签</th></tr></thead>
+<tbody>
+<tr><td>地域</td><td>#贵阳 #贵州 #贵州旅游 #贵阳周边游 #贵州大巴</td></tr>
+<tr><td>品类</td><td>#跟团游 #老年团 #包车 #旅游大巴 #贵阳包车</td></tr>
+<tr><td>人群</td><td>#带爸妈旅行 #退休生活 #银发族</td></tr>
+<tr><td>内容</td><td>#旅游避坑 #旅行社 #大巴车</td></tr>
+</tbody></table></div>
+<p><strong>规则</strong>：地域 2 个 + 品类 1-2 个 + 人群 1 个。<strong>不要用 #热门 #涨粉 这类无效标签。</strong></p>
+<h3 id="h8">首条评论（自己发，置顶）</h3>
+<p>每条视频发出后 2 分钟内，用账号自己发一条评论并置顶，作用是<strong>把 CTA 再重复一次 + 引导互动</strong>：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>视频类型</th><th>置顶评论文案</th></tr></thead>
+<tbody>
+<tr><td>算账型</td><td>「成本表我整理成一张图了，评论区留个城市，我发你」</td></tr>
+<tr><td>安全型</td><td>「这5句话我做成图片了，想要的说一声」</td></tr>
+<tr><td>车上型</td><td>「这一趟还有12天，每天更新，想看的点个关注」</td></tr>
+<tr><td>地域型</td><td>「把你的城市打出来，我告诉你最近的上车点」</td></tr>
+<tr><td>B端型</td><td>「打'包车'两个字，我把报价单发你」</td></tr>
+</tbody></table></div>
+<h3 id="h9">发布后 1 小时（冷启动窗口）</h3>
+<p><strong>视频号（社交裂变四件套）：</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>动作</th><th>谁</th></tr></thead>
+<tbody>
+<tr><td>0-10 分钟</td><td>发到 3 个内部群（员工群/司机群/家属群），配一句"帮转一下"</td><td>运营</td></tr>
+<tr><td>0-30 分钟</td><td>找 8-10 个核心好友：完播 + 点赞 + 一条真实评论 + 转发朋友圈</td><td>李总</td></tr>
+<tr><td>30-60 分钟</td><td>发到自己朋友圈，配文不要复述视频，写一句"今天这条讲的是……"</td><td>李总</td></tr>
+<tr><td>1 小时内</td><td>回复每一条评论（哪怕只回"谢谢"）</td><td>李总/运营</td></tr>
+</tbody></table></div>
+<p><strong>抖音：</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>动作</th></tr></thead>
+<tbody>
+<tr><td>0-10 分钟</td><td>3 个员工号在评论区提 3 个不同角度的问题（不是"好棒"，是"那旺季呢？""包车也这样算吗？"）</td></tr>
+<tr><td>0-60 分钟</td><td>逐条回复，把评论数拉起来</td></tr>
+<tr><td>2 小时内</td><td><strong>不要投 DOU+</strong>，先让自然流量跑完初始池</td></tr>
+</tbody></table></div>
+<h3 id="h10">发布后 24 小时 / 7 天</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时点</th><th>动作</th></tr></thead>
+<tbody>
+<tr><td>24 小时</td><td>记录数据（播放/完播/点赞/转发/收藏/评论/加微）</td></tr>
+<tr><td>48 小时</td><td>如果转发 &gt; 50，把这条挂到主页置顶；如果 &lt; 10，分析是钩子问题还是选题问题</td></tr>
+<tr><td>7 天</td><td>视频号有"7天长效赛马"，第 4-7 天可能二次爆发，<strong>不要删数据差的作品</strong></td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h11"><span class="h2num">04</span>评论区运营（这是转化的主战场）</h2>
+<h3 id="h12">三类评论，三种回法</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>类型</th><th>例子</th><th>回复原则</th><th>话术模板</th></tr></thead>
+<tbody>
+<tr><td><strong>问价型</strong></td><td>"多少钱？""贵州6天多少钱"</td><td><strong>不在评论区报价</strong>，引导私信</td><td>"看人数和月份，你说个大概时间，我私信给你算个准数"</td></tr>
+<tr><td><strong>问地域型</strong></td><td>"铜仁能上车吗""毕节呢"</td><td>公开答，制造"我们覆盖广"的印象</td><td>"能，铜仁南收费站集合，具体时间私信你"</td></tr>
+<tr><td><strong>质疑型</strong></td><td>"又是套路""低价团吧"</td><td><strong>不删、不吵、用事实回</strong></td><td>"你说的那种团确实有，我们不进店、车是自己的，成本表可以发你看看"</td></tr>
+</tbody></table></div>
+<h3 id="h13">绝对不能做的三件事</h3>
+<ol><li><strong>不在评论区发手机号/微信号</strong>（会被限流，也容易招来骚扰）</li><li><strong>不删负面评论</strong>（删了会被截图，反而放大）</li><li><strong>不和同行对骂</strong>（会被举报"商业诋毁"）</li></ol>
+<h3 id="h14">关键词自动回复（抖音企业号）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>关键词</th><th>自动回复</th></tr></thead>
+<tbody>
+<tr><td>包车</td><td>"包车按天算，你把人数、天数、去哪发我，我给你报个准价"</td></tr>
+<tr><td>多少钱 / 价格</td><td>"看线路和月份，你说个大概时间，我给你算"</td></tr>
+<tr><td>报名</td><td>"把城市、人数、想去的线发我，我看看哪个团有位"</td></tr>
+<tr><td>贵州 / 贵阳</td><td>"贵阳主城三个上车点，你说你在哪个区，我告诉你最近的"</td></tr>
+<tr><td>老年 / 爸妈</td><td>"带爸妈的话，我把老年团的注意事项发你一份"</td></tr>
+</tbody></table></div>
+<p><strong>回复里永远不放联系方式，只放"下一步动作"。</strong> 联系方式在私信第二句给。</p>
+<h3 id="h15">私信 SOP（黄金 3 句）</h3>
+<pre class="code"><code>第1句（30秒内）：你好，看到你问XX线，你是几个人、大概什么时候走？
+第2句（对方回后）：这个时间正好有个团，X天X晚，车费含什么不含什么，我发你看看。
+第3句（对方有兴趣）：方便加个微信吗？我把行程和上车点发你，你慢慢看。</code></pre>
+<p><strong>私信的三条纪律</strong>：不群发、不催单、不承诺"肯定有位"。</p>
+<hr class="rule">
+<h2 id="h16"><span class="h2num">05</span>搜索流量（被严重低估的一块）</h2>
+<p>视频号的"搜一搜"和抖音的搜索框，是这个赛道<strong>最稳定的免费流量</strong>，因为搜的人已经有意向了。</p>
+<h3 id="h17">要占的关键词</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>平台</th><th>关键词</th><th>对应内容</th></tr></thead>
+<tbody>
+<tr><td>视频号/抖音</td><td>贵阳包车多少钱</td><td>第 6 条（包车报价）</td></tr>
+<tr><td>视频号/抖音</td><td>贵州跟团游 老年</td><td>第 5 条（报团5句话）</td></tr>
+<tr><td>视频号/抖音</td><td>贵州几月去最好</td><td>第 11 条</td></tr>
+<tr><td>视频号/抖音</td><td>贵阳到荔波 大巴</td><td>第 4 条（成本表）</td></tr>
+<tr><td>视频号/抖音</td><td>带爸妈去贵州</td><td>第 2 条（三件事）</td></tr>
+<tr><td>抖音</td><td>贵阳大巴包车 价格表</td><td>第 12 条（B端）</td></tr>
+</tbody></table></div>
+<h3 id="h18">让内容"被搜到"的三个动作</h3>
+<ol><li><strong>标题里必须有搜索词</strong>（"贵阳包车多少钱"比"包车那些事"强十倍）</li><li><strong>口播里把关键词说一遍</strong>（平台会做语音识别，口播关键词也算）</li><li><strong>封面大字里带关键词</strong>（截图传播时也是搜索素材）</li></ol>
+<h3 id="h19">搜索流量的特点</h3>
+<p>来得慢、但<strong>转化率最高</strong>。一条"贵阳包车多少钱"的视频，可能播放只有 3000，但能带来 20 个电话。<strong>这条线的 KPI 不是播放，是私信数。</strong></p>
+<hr class="rule">
+<h2 id="h20"><span class="h2num">06</span>投流（第二阶段再开，别一上来就烧钱）</h2>
+<h3 id="h21">什么时候投</h3>
+<p><strong>满足三个条件才投：</strong></p>
+<ol><li>已经发满 12 条，找到至少 1 条自然流量明显好的（转发 &gt; 50 或播放 &gt; 5 万）</li><li>私域承接已经跑通（有人加微、有人报名）</li><li>单条视频能带来至少 1 个真实咨询</li></ol>
+<h3 id="h22">怎么投</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>平台</th><th>工具</th><th>预算</th><th>定向</th></tr></thead>
+<tbody>
+<tr><td>视频号</td><td>视频号加热/ADQ</td><td>300-500元/条试投</td><td>地域：贵阳+贵州全省；年龄 45-65；兴趣：旅游/中老年</td></tr>
+<tr><td>抖音</td><td>DOU+</td><td>300-500元/条试投</td><td>地域：贵阳+贵州；年龄 40-60；达人相似：旅游类</td></tr>
+</tbody></table></div>
+<p><strong>投放的唯一判断标准：单个加微成本（CPL）。</strong><br>行业参考：ADQ 投放加企微约 40-70 元/人，加个人微信约 130-180 元/人（实操口径，见第 05 章 4.5）。</p>
+<ul><li>CPL ≤ 60 元：加预算</li><li>CPL 60-120 元：维持，优化定向与素材</li><li>CPL &gt; 150 元：停，回去改内容</li></ul>
+<h3 id="h23">不要做的事</h3>
+<ul><li>不要投"涨粉"，要投"私信/加微"</li><li>不要投没有 CTA 的视频</li><li>不要同时投 5 条，一次只测 1-2 条</li></ul>
+<hr class="rule">
+<h2 id="h24"><span class="h2num">07</span>直播（第 2 个月起，每月 2 场）</h2>
+<h3 id="h25">为什么必须做直播</h3>
+<p>短视频是"我说你听"，直播是"你问我答"。<strong>中老年客群最大的顾虑是"这家是不是真的"，直播是唯一能实时证明"真的有人在"的形式。</strong></p>
+<p>黄山查理的案例证明：老板本人直播讲线路、讲价格、讲福利，单场能产出 31 万（<a href="http://www.investorscn.com/2025/04/29/121119/" target="_blank" rel="noopener">来源</a>）。李总的条件比他更好——<strong>他有几十台车可以现场拍。</strong></p>
+<h3 id="h26">直播形式（三选一，推荐 A）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>形式</th><th>场景</th><th>优点</th><th>缺点</th></tr></thead>
+<tbody>
+<tr><td><strong>A. 车场实景直播</strong></td><td>站在几十台车中间，边走边讲</td><td>资产可视化，最有说服力</td><td>需要收音设备、光线</td></tr>
+<tr><td>B. 车内坐播</td><td>第一排，讲线路答疑</td><td>简单、稳定</td><td>画面单调</td></tr>
+<tr><td>C. 检修/发车现场</td><td>早上发车时直播</td><td>真实感最强</td><td>时间受限（早6点）</td></tr>
+</tbody></table></div>
+<h3 id="h27">一场直播的结构（60 分钟）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>内容</th><th>目的</th></tr></thead>
+<tbody>
+<tr><td>0-5 分钟</td><td>站在车场，镜头扫一圈车："这些车都是我们的"</td><td>建立"真"</td></tr>
+<tr><td>5-15 分钟</td><td>讲一条主推线路：去哪、几天、多少钱、含什么</td><td>给出产品</td></tr>
+<tr><td>15-35 分钟</td><td>答疑：连麦/读评论，回答"累不累""安全吗""能上车吗"</td><td>消除顾虑</td></tr>
+<tr><td>35-50 分钟</td><td>讲一个真实团的故事 + 老客户连麦</td><td>社会证明</td></tr>
+<tr><td>50-60 分钟</td><td>讲下个月发团计划 + 怎么报名</td><td>收口</td></tr>
+</tbody></table></div>
+<h3 id="h28">直播纪律</h3>
+<ul><li><strong>不喊"最后3个名额"</strong>（虚假紧迫感，且容易被投诉）</li><li><strong>不承诺"绝对有位"</strong></li><li><strong>不收款</strong>（收款一律回到有资质主体，见第 05 章）</li><li>直播回放剪成 3-5 条短视频，二次分发</li></ul>
+<hr class="rule">
+<h2 id="h29"><span class="h2num">08</span>数据看板（每周一填，5 分钟）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>作品</th><th>发布日期</th><th>平台</th><th>播放</th><th>完播率</th><th>点赞</th><th>转发</th><th>收藏</th><th>评论</th><th>加微</th><th>报名咨询</th></tr></thead>
+<tbody>
+<tr><td>#1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>#2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<p><strong>看三个数就够了：</strong></p>
+<ol><li><strong>转发数</strong>（视频号第一指标）</li><li><strong>加微数</strong>（转化第一关）</li><li><strong>报名咨询数</strong>（转化第二关）</li></ol>
+<p>播放量只用来判断"平台给不给量"，不用来判断"内容好不好"。</p>
+<hr class="rule">
+<h2 id="h30"><span class="h2num">09</span>团队分工（1-2 人怎么转）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>角色</th><th>谁</th><th>每周投入</th><th>具体做什么</th></tr></thead>
+<tbody>
+<tr><td>出镜</td><td>李总</td><td>3 小时</td><td>周日上午拍摄 3 条 + 每天回复评论 30 分钟</td></tr>
+<tr><td>编导/拍摄</td><td>1 人</td><td>15 小时</td><td>对稿、拍摄、空镜、剪辑 3 条、做封面</td></tr>
+<tr><td>运营/客服</td><td>同一人或兼职</td><td>10 小时</td><td>发布、评论区、私信、加微、登记报名</td></tr>
+<tr><td>数据</td><td>编导兼</td><td>1 小时</td><td>每周一填看板</td></tr>
+</tbody></table></div>
+<p><strong>如果只有 1 个人</strong>：把"编导"和"运营"合并，拍摄改成"李总自己架机位 + 员工帮拍空镜"，剪辑用剪映模板，效率能保住 70%。</p>
+<p><strong>最容易被忽略的一件事</strong>：李总每天必须花 30 分钟亲自回评论。<strong>这个号的核心资产是"老板本人在"，不是"内容做得多好"。</strong> 一旦评论交给客服，人设就塌了一半。</p></section>
+<section class="chapter" id="part05"><div class="chapter-label">PART 05</div><h1>私域承接 · 变现 · 合规</h1><blockquote class="quote"><p>这一章解决一个问题：<strong>流量进来之后，人往哪儿去，钱怎么收，红线在哪。</strong></p><p>视频号最大的优势不是播放，是「看完能直接加到微信」。抖音做不到这一点，这是李总必须重仓视频号的根本原因。</p></blockquote>
+<hr class="rule">
+<h2 id="h0"><span class="h2num">01</span>转化漏斗（每一层都要有人管）</h2>
+<pre class="code"><code>① 播放 / 完播
+      ↓   （靠内容质量：钩子 + 信息密度）
+② 评论 / 转发
+      ↓   （靠 CTA：留城市 / 转发家庭群）
+③ 私信
+      ↓   （靠自动回复 + 30 分钟内人工响应）
+④ 加企业微信
+      ↓   （靠&quot;给你发成本表/行程单&quot;这个理由）
+⑤ 报名咨询
+      ↓   （靠一条主推线路 + 明确价格 + 明确发团日）
+⑥ 交定金 / 签合同
+      ↓   （回到有资质主体，见第六章合规）
+⑦ 出行 → 复购 → 转介绍</code></pre>
+<h3 id="h1">每一层的行业参考值（用于判断哪一环断了）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>环节</th><th>合理区间</th><th>低于下限说明</th></tr></thead>
+<tbody>
+<tr><td>播放 → 私信</td><td class="num">0.1%-0.5%</td><td>CTA 太弱，或没有"给东西"的理由</td></tr>
+<tr><td>私信 → 加微</td><td class="num">40%-70%</td><td>私信回复太慢（&gt;2小时）或话术太硬</td></tr>
+<tr><td>加微 → 报名咨询</td><td class="num">20%-40%</td><td>没有明确产品，或从不主动触达</td></tr>
+<tr><td>报名咨询 → 交定金</td><td class="num">15%-35%</td><td>价格不透明、发团日期不定、信任不足</td></tr>
+<tr><td>出行 → 复购/转介绍</td><td class="num">20%-40%</td><td>服务没做出差异，或没有转介绍机制</td></tr>
+</tbody></table></div>
+<blockquote class="quote"><p>说明：以上为旅游/本地生活行业的<strong>经验区间</strong>，可信度与来源见 4.5。<strong>第一次跑，先记录真实值，不要套目标。</strong></p></blockquote>
+<h3 id="h2">每一层谁负责</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>环节</th><th>负责人</th><th>时限</th></tr></thead>
+<tbody>
+<tr><td>评论区</td><td>李总本人</td><td>每天 30 分钟，2 小时内回</td></tr>
+<tr><td>私信</td><td>运营</td><td><strong>30 分钟内</strong>首次响应</td></tr>
+<tr><td>加微</td><td>运营</td><td>当天通过，当天发资料</td></tr>
+<tr><td>报名咨询</td><td>运营 + 李总</td><td>24 小时内给方案</td></tr>
+<tr><td>交定金</td><td>财务/计调</td><td>走对公或官方收款</td></tr>
+<tr><td>出行后</td><td>运营</td><td>回程 3 天内回访</td></tr>
+</tbody></table></div>
+<p><strong>最容易被忽略的一环：私信 30 分钟响应。</strong> 旅游决策是冲动型的，一个人晚上 9 点问"多少钱"，你第二天中午才回，他已经在别家交定金了。</p>
+<hr class="rule">
+<h2 id="h3"><span class="h2num">02</span>私域承接：企微 + 社群</h2>
+<h3 id="h4">为什么必须用企业微信，不用个人微信</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>维度</th><th>个人微信</th><th>企业微信</th></tr></thead>
+<tbody>
+<tr><td>好友上限</td><td>1 万（实际 5000 更稳）</td><td>无上限（可扩容）</td></tr>
+<tr><td>员工离职</td><td>客户带走</td><td>客户可继承</td></tr>
+<tr><td>群发</td><td>手动、易封</td><td>有合规群发工具</td></tr>
+<tr><td>朋友圈</td><td>个人号</td><td>企微朋友圈，可统一发</td></tr>
+<tr><td>信任感</td><td>更"私人"</td><td>有企业认证，反而更可信（对老年客群）</td></tr>
+</tbody></table></div>
+<p><strong>结论</strong>：李总本人用个人微信做"人设号"（加核心客户、发生活），运营用企业微信做"承接号"（加所有人、发资料、登记）。<strong>两个号分工，不要混。</strong></p>
+<h3 id="h5">建几个群、怎么分</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>群</th><th>人数</th><th>谁在里面</th><th>每天发什么</th></tr></thead>
+<tbody>
+<tr><td><strong>贵阳出发·短线群</strong></td><td class="num">100-200</td><td>想周末周边游的</td><td>本周发团、余位、天气</td></tr>
+<tr><td><strong>长线团·意向群</strong></td><td class="num">80-150</td><td>问过海南/西北/东北线的</td><td>行程、价格、报名进度</td></tr>
+<tr><td><strong>包车·B端群</strong></td><td class="num">30-50</td><td>企业HR、学校、工厂</td><td>车型、报价规则、案例</td></tr>
+<tr><td><strong>老客户群</strong></td><td class="num">50-100</td><td>已出行过的</td><td>回访、新线预告、转介绍</td></tr>
+</tbody></table></div>
+<p><strong>分群原则：按"想去的线"分，不按"加人时间"分。</strong> 一个群如果什么人都有，发什么都是打扰。</p>
+<h3 id="h6">入群欢迎语（复制即用）</h3>
+<pre class="code"><code>欢迎进群 👋
+我是李总，贵阳的，自己有几十台大巴，客运和旅行社的证都齐全。
+这个群只干三件事：
+1. 每周一公布本周发团线路和余位
+2. 发真实的发车视频，不修图不摆拍
+3. 你问什么我答什么，价格、含什么、几点集合，都告诉你
+先说一句：群里不发收款码，报名一律走公司对公，签合同、开发票。
+想了解哪条线，直接群里问，或者私聊我。</code></pre>
+<p><strong>这段话里有三个"信任动作"</strong>：亮资质、说真话、主动堵住"私人收款"的疑虑。中老年客群最怕的就是"钱转给个人"。</p>
+<h3 id="h7">社群每日节奏（每天不超过 2 条，多了就退群）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>内容</th><th>示例</th></tr></thead>
+<tbody>
+<tr><td>早 7:30</td><td><strong>一条实拍</strong>（今天发车/车场/路上）</td><td>"今天 6 点发车，32 位，去荔波"</td></tr>
+<tr><td>晚 20:00</td><td><strong>一条信息</strong>（余位/线路/答疑）</td><td>"9 月 12 号那趟还剩 6 个位"</td></tr>
+</tbody></table></div>
+<p><strong>每周固定三个动作：</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>周几</th><th>动作</th></tr></thead>
+<tbody>
+<tr><td>周一</td><td>发本周发团表（图）</td></tr>
+<tr><td>周三</td><td>发一条客户反馈/合影（征得同意）</td></tr>
+<tr><td>周五</td><td>发一条"下周预告"+ 一个小福利（如免费接送站）</td></tr>
+</tbody></table></div>
+<h3 id="h8">朋友圈怎么发（李总个人号）</h3>
+<p><strong>比例：3 条业务 + 2 条生活 + 1 条价值观 = 每周 6 条</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>类型</th><th>内容</th><th>频率</th></tr></thead>
+<tbody>
+<tr><td>业务</td><td>发车现场、车队、线路余位</td><td>每周 3 条</td></tr>
+<tr><td>生活</td><td>吃饭、和家人、在路上看到的风景</td><td>每周 2 条</td></tr>
+<tr><td>价值观</td><td>一段话，不讲产品（如"今天拒了一个低价团"）</td><td>每周 1 条</td></tr>
+</tbody></table></div>
+<p><strong>朋友圈的黄金时间</strong>：早 7:00-8:00、中午 12:00、晚 20:00-22:00。中老年刷朋友圈的高峰是<strong>早饭后和睡前</strong>。</p>
+<h3 id="h9">朋友圈文案模板（12 条，可直接用）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>场景</th><th>文案</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>发车</td><td>早上 5:40，天没亮，32 位，去荔波。车是自己的，司机是自己的，我心里踏实。</td></tr>
+<tr><td class="num">2</td><td>回程</td><td>刚送走一批，车上睡得东倒西歪。平平安安回来，比什么都强。</td></tr>
+<tr><td class="num">3</td><td>车场</td><td>今天场站停满了，数了数，37 台。这些车，每一台我都认得。</td></tr>
+<tr><td class="num">4</td><td>检修</td><td>出车前例行检查，第 23 项，轮胎。这个不能省。</td></tr>
+<tr><td class="num">5</td><td>拒单</td><td>今天拒了一个单，3000 块包三天车，要求"能省就省"。这钱我不赚。</td></tr>
+<tr><td class="num">6</td><td>客户反馈</td><td>一位阿姨回程拉着我说：下次还找你。就这一句，够我干一年。</td></tr>
+<tr><td class="num">7</td><td>余位</td><td>9 月 12 号那趟还剩 6 个位，想去的说一声，满了就截止。</td></tr>
+<tr><td class="num">8</td><td>线路</td><td>这条线我们跑了七年，改了 17 次，现在这个版本，是最不累的。</td></tr>
+<tr><td class="num">9</td><td>天气</td><td>贵州这两天降温，来的朋友带件外套，山上早晚凉。</td></tr>
+<tr><td class="num">10</td><td>团队</td><td>司机班前会，测酒精、量血压、签字。五道关，少一道都不发车。</td></tr>
+<tr><td class="num">11</td><td>价值观</td><td>做这行十几年，最怕的不是没客人，是客人信了我，我没做好。</td></tr>
+<tr><td class="num">12</td><td>生活</td><td>跑了一天，回来吃碗粉。贵阳的粉，别的地方吃不到。</td></tr>
+</tbody></table></div>
+<p><strong>规则：不要每天发广告，不要把朋友圈做成海报墙。</strong> 中老年客户会翻你半年朋友圈，判断"这人靠不靠谱"。</p>
+<h3 id="h10">大巴车是这个生意里最好的私域入口</h3>
+<p>这是纯线上旅行社永远拿不到的东西：<strong>一车 36-49 个人，在你自己的车里，坐 6-16 天。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>时点</th><th>动作</th><th>转化逻辑</th></tr></thead>
+<tbody>
+<tr><td>上车第一天</td><td>每座位放一张卡片：群二维码 + "行程照片都发在群里"</td><td>老人不会扫码？让子女在群里代扫</td></tr>
+<tr><td>每天行程结束</td><td>群里发当天合影 + 次日安排</td><td>养成"每天看群"的习惯</td></tr>
+<tr><td>回程前一天</td><td>群里发"下一条线路预告"</td><td>复购的黄金窗口</td></tr>
+<tr><td>回程当天</td><td>群公告："这个群保留，下次发团先通知大家"</td><td><strong>把团群变成长期客户池</strong></td></tr>
+</tbody></table></div>
+<p><strong>关键设计：团群不散。</strong> 一个 40 人的团，如果群保留下来，就是 40 个可反复触达的客户；如果散群，这 40 个人下次还要重新买流量。</p>
+<p><strong>一年发 30 个团 × 40 人 = 1200 人次触达</strong>，这是花多少钱投流都买不回来的资产。</p>
+<hr class="rule">
+<h2 id="h11"><span class="h2num">03</span>报名与收款（把"最后一公里"做顺）</h2>
+<h3 id="h12">报名流程（越简单越好）</h3>
+<pre class="code"><code>看到视频/群消息
+   ↓
+私信或群里问&quot;多少钱&quot;
+   ↓
+运营发一张【线路卡】（图）：几天、去哪、多少钱、含什么、发团日
+   ↓
+客户问细节（累不累/住哪/能不能上车）
+   ↓
+运营登记：【城市 + 人数 + 线路 + 可出行时间 + 联系电话】
+   ↓
+满 20 人 → 通知交定金 → 签合同 → 建&quot;出行群&quot;</code></pre>
+<h3 id="h13">线路卡（一张图解决 80% 的咨询）</h3>
+<p>每条主推线路做一张图，必须包含 7 项：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>示例</th></tr></thead>
+<tbody>
+<tr><td>线路名</td><td>贵州环线 6 天 5 晚（贵阳起止）</td></tr>
+<tr><td>发团日</td><td>每周二、周五</td></tr>
+<tr><td>价格</td><td>2680 元/人（含车费、住宿、门票、保险）</td></tr>
+<tr><td>不含</td><td>餐费自理、个人消费</td></tr>
+<tr><td>上车点</td><td>贵阳北站 / 金阳客车站 / 老客车站</td></tr>
+<tr><td>适合谁</td><td>55-75 岁，能连续坐车 2 小时</td></tr>
+<tr><td>一句话卖点</td><td>49 座只坐 36 人，一天最多两个点</td></tr>
+</tbody></table></div>
+<p><strong>这张图是整个转化链路的核心物料。</strong> 有了它，运营不用每次手打；没有它，每条咨询都要重新解释一遍。</p>
+<h3 id="h14">收款的三条纪律</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>纪律</th><th>原因</th></tr></thead>
+<tbody>
+<tr><td><strong>只走对公账户或官方收款渠道</strong></td><td>私人收款是"非法集资/诈骗"的最大嫌疑点，也是投诉时最说不清的</td></tr>
+<tr><td><strong>定金和尾款分开收，写清退款规则</strong></td><td>2025 年预付式消费司法解释支持 7 日内退款（见第六章）</td></tr>
+<tr><td><strong>每笔都开票或开收据</strong></td><td>中老年客户信任"有凭证"</td></tr>
+</tbody></table></div>
+<h3 id="h15">合同</h3>
+<ul><li>用<strong>《2026 年版团队旅游合同（示范文本）》</strong>（文旅部、市场监管总局 2026-03-31 起推行，2014 版已废止）</li><li>包价产品用<strong>旅行社主体</strong>签；纯包车用<strong>客运主体</strong>签</li><li>老年团附《健康信息表》，75 岁以上需成年直系家属签字</li></ul>
+<hr class="rule">
+<h2 id="h16"><span class="h2num">04</span>平台成交还是私域成交？（这是一道算得清的题）</h2>
+<h3 id="h17">先看核销率</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>渠道</th><th>核销率</th><th>意味着什么</th></tr></thead>
+<tbody>
+<tr><td>抖音酒旅团购（行业整体）</td><td><strong>&lt; 50%</strong></td><td>卖出去 100 单，真正来 50 单</td></tr>
+<tr><td>抖音酒旅（商家自运营）</td><td><strong>&lt; 30%</strong></td><td>卖出去 100 单，来不到 30 单</td></tr>
+<tr><td>携程</td><td class="num">约 90%</td><td>高意向渠道</td></tr>
+</tbody></table></div>
+<p>依据：<a href="https://www.36kr.com/p/3710885092029192" target="_blank" rel="noopener">36氪·抖音酒店券败在核销率</a>、<a href="https://www.huxiu.com/article/4839534.html" target="_blank" rel="noopener">虎嗅·核销率 30% 以下</a>。</p>
+<p><strong>对李总的含义</strong>：抖音团购卖的"多日跟团线路"，会有大量"买了不来"的虚假繁荣。<strong>看起来卖了 200 单，实际成团 50 人，还要占用客服和名额。</strong></p>
+<h3 id="h18">再看费率与门槛</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>渠道</th><th>费率</th><th>保证金</th><th>门槛</th><th>结算</th></tr></thead>
+<tbody>
+<tr><td>抖音（旅游度假）</td><td>技术服务费约 <strong>3%-5%</strong> + 支付 0.6%</td><td>境内社 <strong>10 万</strong>、出境社 20 万</td><td><strong>定向邀约 + 强制报白</strong>，需旅行社许可证、责任险、质保金证明</td><td>核销后 T+1 解冻</td></tr>
+<tr><td>视频号（挂靠第三方上线路）</td><td>扣点约 <strong>3.4%</strong></td><td><strong>1 万</strong></td><td>无旅游类目，需挂靠同程等供货平台</td><td><strong>离团后 T+8</strong></td></tr>
+<tr><td>视频号 POI 团购</td><td>官方零佣金</td><td class="num">—</td><td>仅限景点/门店等<strong>单品</strong>，不能卖多日线路</td><td>直结</td></tr>
+<tr><td><strong>私域对公 + 电子合同</strong></td><td>仅支付通道 0.6%</td><td>无</td><td>自有资质</td><td>即时</td></tr>
+</tbody></table></div>
+<blockquote class="quote"><p>费率与门槛以平台当期公示为准，本表为 2026 年公开信息整理，<strong>签约前请以平台后台为准</strong>。</p></blockquote>
+<h3 id="h19">结论：三段式，不做"平台成交为主"</h3>
+<pre class="code"><code>① 公域种草（抖音 + 视频号）
+   抖音上&quot;景区门票/一日游&quot;这类低决策单品，可以走团购核销，用来跑量、拿平台流量
+   视频号上只做内容，不挂多日线路
+        ↓
+② 私域承接（企微 + 社群 + 车上扫码）
+   一切咨询、报价、报名，都回到自己的池子
+        ↓
+③ 私域成交（对公 + 电子合同 + 纸质合同双轨）
+   省掉 3%-5% 的抽佣，省掉 10 万保证金，核销率接近 100%</code></pre>
+<p><strong>一句话：平台上只卖"门票"，不卖"团"。</strong> 团在自己手里成交。</p>
+<h3 id="h20">老年客群的双轨制合同</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>客群</th><th>合同形式</th><th>付款</th></tr></thead>
+<tbody>
+<tr><td>60 岁以上</td><td><strong>纸质合同</strong>（当面签、可带回家给子女看）</td><td>对公转账 / 子女代付</td></tr>
+<tr><td>60 岁以下</td><td>电子合同（短信签署）</td><td>微信支付</td></tr>
+</tbody></table></div>
+<p>依据：行业实践显示老年人对纸质合同更有安全感（<a href="https://www.yunhetong.com/news/detail28aa.html?id=95" target="_blank" rel="noopener">电子合同推广案例</a>）；文旅部 2025 年 3 月已要求推广电子合同并接入全国旅游监管服务平台，两条腿走不冲突。</p>
+<h3 id="h21">转化基准（用来判断哪一环断了，不是用来承诺）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>环节</th><th>参考值</th><th>可信度</th></tr></thead>
+<tbody>
+<tr><td>播放 → 私信/留资</td><td>≥0.3%（本地服务类）</td><td>行业经验</td></tr>
+<tr><td>公域互动 → 加微</td><td class="num">约 6%</td><td>自媒体案例，中等</td></tr>
+<tr><td>ADQ 投放加企微成本</td><td><strong>40-70 元/人</strong></td><td>实操帖，中等</td></tr>
+<tr><td>ADQ 投放加个人微信成本</td><td>130-180 元/人</td><td>实操帖，中等</td></tr>
+<tr><td>抖音酒旅核销率</td><td>&lt;50%</td><td>媒体，较高</td></tr>
+<tr><td>私域复购率提升</td><td>22% → 41%</td><td>自媒体案例，低</td></tr>
+</tbody></table></div>
+<p>⚠️ <strong>必须说清楚：播放→私信、私信→加微、加微→报名、报名→成团这四段，没有任何平台官方或权威机构公布的分行业基准。</strong> 网上流传的数字多是服务商招揽客户的宣传口径。<strong>李总要做的是自建埋点，用 3 个月跑出自己的基线，再谈优化。</strong></p>
+<hr class="rule">
+<h2 id="h22"><span class="h2num">05</span>三阶变现设计（不把鸡蛋放一个篮子）</h2>
+<p>李总说"以上都可能"，这在本方案里不是模糊，而是<strong>阶梯</strong>：先跑通最低门槛的那一阶，再往上叠。</p>
+<h3 id="h23">第一阶（0-3 个月）：只收车费 / 低价引流</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>设计</th></tr></thead>
+<tbody>
+<tr><td>产品</td><td>只卖车费，吃住门票自理（或代订不加价）</td></tr>
+<tr><td>定价</td><td>按"人均每天车费"报，如 80-120 元/人/天</td></tr>
+<tr><td>毛利</td><td>薄，靠满载率</td></tr>
+<tr><td>目的</td><td><strong>不是赚钱，是把"内容→加微→报名"跑通</strong></td></tr>
+<tr><td>风险</td><td>容易被认定为"不合理低价游"，必须说清"含什么、不含什么"</td></tr>
+</tbody></table></div>
+<p><strong>这一阶的唯一 KPI：成团数，不是利润率。</strong></p>
+<h3 id="h24">第二阶（3-6 个月）：车费 + 打包套餐</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>设计</th></tr></thead>
+<tbody>
+<tr><td>产品</td><td>一价全含（车+住+门票+保险），如 2680 元/6 天</td></tr>
+<tr><td>定价</td><td>中位价，比低价团贵 30%-50%，比高端团便宜 30%</td></tr>
+<tr><td>毛利</td><td class="num">15%-25%</td></tr>
+<tr><td>目的</td><td>提高客单价，把"薄利多销"变成"正常生意"</td></tr>
+<tr><td>前提</td><td>住宿、门票要有稳定协议价</td></tr>
+</tbody></table></div>
+<p><strong>这一阶的关键动作：把"不进购物店、不自费"做成明牌。</strong> 这是李总相对低价团最大的差异化。</p>
+<h3 id="h25">第三阶（6-12 个月）：B端 + 复购 + 转介绍</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>收入源</th><th>说明</th><th>毛利</th></tr></thead>
+<tbody>
+<tr><td><strong>企业包车/团建</strong></td><td>单值高、决策快、可开票</td><td class="num">20%-30%</td></tr>
+<tr><td><strong>学校研学用车</strong></td><td>稳定、季节性</td><td class="num">15%-25%</td></tr>
+<tr><td><strong>工厂/园区通勤</strong></td><td>长期合同，现金流稳</td><td class="num">10%-20%</td></tr>
+<tr><td><strong>老客户复购</strong></td><td>成本几乎为零</td><td class="num">20%-30%</td></tr>
+<tr><td><strong>转介绍</strong></td><td>获客成本最低</td><td class="num">—</td></tr>
+</tbody></table></div>
+<p><strong>第三阶的意义：把 C 端的"看天吃饭"变成 B 端的"稳定现金流"。</strong> 大巴生意的本质是"车不能停"，B端合同是填谷的最佳工具（工作日通勤、淡季包车）。</p>
+<h3 id="h26">收入结构目标（12 个月）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>来源</th><th>占比</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>C 端长线团</td><td class="num">45%</td><td>内容主战场</td></tr>
+<tr><td>C 端短线团</td><td class="num">15%</td><td>本地渗透、复购</td></tr>
+<tr><td>B 端包车/研学/通勤</td><td class="num">35%</td><td>稳定现金流</td></tr>
+<tr><td>代订/其他</td><td class="num">5%</td><td>不加价，做服务</td></tr>
+</tbody></table></div>
+<p><strong>为什么 C 端不能超过 60%</strong>：C 端受季节、天气、舆情影响大，一旦某条视频翻车，收入立刻断。B 端是压舱石。</p>
+<hr class="rule">
+<h2 id="h27"><span class="h2num">06</span>合规风控（这一章比流量重要十倍）</h2>
+<h3 id="h28">四条绝对不能碰的红线</h3>
+<h4>红线一：以"旅游"为名的非法集资</h4>
+<p><strong>判定标准不看名义，看三个要件同时具备</strong>：非法性（未经金融许可）、利诱性（承诺还本付息或投资回报）、社会性（向不特定对象吸收资金）。</p>
+<p>被官方点名的四种形式（<a href="https://www.jsjrb.gov.cn/art/2023/6/8/art_13_37828.html" target="_blank" rel="noopener">江苏省处非办风险提示</a>、<a href="https://whlyw.cq.gov.cn/zwgk_221/fdzdgknr/yjgl/fxts/202607/t20260707_15806000.html" target="_blank" rel="noopener">重庆文旅委 2026-07 风险提示</a>）：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>形式</th><th>外观</th><th>李总绝对不能做的表述</th></tr></thead>
+<tbody>
+<tr><td><strong>会员卡游</strong></td><td>办"旅游会员卡/贵宾卡"，承诺免费低价游 + 定期分红返利</td><td>"充 1 万送 2000""会员每年分红""存钱送旅游"</td></tr>
+<tr><td><strong>预付款游</strong></td><td>卖"旅游套餐"先交钱，承诺不游玩可高价回购/退款</td><td>"预付锁定名额，随时可退可升值"</td></tr>
+<tr><td><strong>投资项目游</strong></td><td>"分时度假""旅游地产"份额化</td><td>"投资一条线路，按比例分成"</td></tr>
+<tr><td><strong>旅游传销</strong></td><td>拉人头返利</td><td>"拉一个人返 300，拉十个升级"</td></tr>
+</tbody></table></div>
+<p><strong>一句话记住：只要出现"钱能生钱"，就从消费变成融资。</strong></p>
+<p>⚠️ <strong>周导的"精神股东、留编号、每月股东专线"这套玩法，本质上踩在这条线附近。李总不要抄。</strong> 想做身份感，用<strong>"首发体验官""线路共建人"</strong>——不收钱、不分红、只给优先报名权和行程建议权。</p>
+<h4>红线二：预付式消费的新规则（2025-05-01 起）</h4>
+<p>最高法《关于审理预付式消费民事纠纷案件适用法律若干问题的解释》（法释〔2025〕4 号）：</p>
+<ul><li><strong>第一条明确把"旅游"列入适用范围</strong></li><li><strong>第十四条</strong>：付款后 <strong>7 日内</strong>可要求退还预付款本金（除非订约时已获得过相同商品或服务）</li><li><strong>第九条</strong>：排除退款权、丢卡不补、限制转卡、单方变更价格等<strong>霸王条款一律无效</strong></li><li><strong>第二十三条</strong>：卷款跑路构成欺诈，要惩罚性赔偿，涉刑移送</li><li><strong>第二十五条</strong>：消费记录在经营者手里，拒不提交则<strong>按消费者主张认定</strong></li></ul>
+<p>叠加《消费者权益保护法实施条例》第二十二条：收预付款<strong>必须订立书面合同</strong>，写明服务内容、价款、退款方式、违约责任。</p>
+<p><strong>结论：不要做"储值卡"。</strong> 只做"定金 + 尾款"，且定金规则写清、7 日内可退。</p>
+<h4>红线三：旅行社资质与"只收车费"的法律边界</h4>
+<p>《旅游法》第一百一十一条第（三）项：<strong>预先安排行程 + 提供两项以上服务 + 以总价支付 = 包价旅游合同。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>你卖的是什么</th><th>法律性质</th><th>用哪个主体</th></tr></thead>
+<tbody>
+<tr><td>车辆 + 驾驶劳务，按趟/按天，行程客户定，吃住自理</td><td><strong>包车客运</strong></td><td>客运主体，开运输发票</td></tr>
+<tr><td>排行程 + 含住宿门票 + 派导游 + 报总价</td><td><strong>包价旅游</strong></td><td>旅行社主体，签旅游合同、出行程单</td></tr>
+</tbody></table></div>
+<p><strong>处罚</strong>：未经许可经营旅行社业务，责令改正、没收违法所得、罚 1 万-10 万；违法所得 10 万以上，罚 1-5 倍；责任人罚 2000-2 万（《旅游法》第九十五条）。</p>
+<p>⚠️ <strong>李总有双资质，风险不在"没有"，在"混用"</strong>：用旅行社签约、用客运承运，或反之，都属超范围。<strong>两套主体、两套合同、两套发票，一条线都不能串。</strong></p>
+<h4>红线四：广告与口播的禁用词</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>禁用</th><th>依据</th><th>替换</th></tr></thead>
+<tbody>
+<tr><td>最、第一、唯一、顶级、国家级、冠军</td><td>《广告法》第九条第（三）项 + 市场监管总局《广告绝对化用语执法指南》（2023）</td><td>"我们跑了七年这条线"</td></tr>
+<tr><td>保证、承诺、零风险、绝对安全、稳赚、保本</td><td>《广告法》第二十八条（虚假广告）</td><td>"这 23 项我逐项签字"</td></tr>
+<tr><td>100% 成团、绝不购物、绝对无自费、全网最低价</td><td>《旅游法》第三十二条（信息真实准确）、第三十五条（不合理低价）</td><td>"这趟不进购物店""费用含 X 不含 Y"</td></tr>
+<tr><td>政府指定、官方合作（无授权）</td><td>《广告法》</td><td>删除</td></tr>
+</tbody></table></div>
+<p><strong>《旅游法》第九十八条</strong>：以不合理低价组织旅游、靠购物和自费回扣获利的，罚 <strong>3 万-30 万</strong>、停业整顿，情节严重吊销许可证。</p>
+<h3 id="h29">五个具体到条款的坑</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>坑</th><th>依据</th><th>怎么绕</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td><strong>16 天以上的线超了包车单运次期限</strong></td><td>《道路旅客运输及客运站管理规定》第五十七条：包车线路一端应在车籍所在地设区市，<strong>单运次不超过 15 日</strong></td><td>拆成两个运次或分段接驳；并把"我们怎么合规拆段"拍成内容</td></tr>
+<tr><td class="num">2</td><td><strong>"只收车费"可能构成包价旅游</strong></td><td>《旅游法》第 111 条（三）</td><td>见红线三，两套主体严格分开</td></tr>
+<tr><td class="num">3</td><td><strong>线上引流 + 私域成团是 2026 年专项整治靶心</strong></td><td>文旅部 2026-04 发布会：会同网信办开展非法网络招徕专项整治，重点打"线上引流、私域获客、线下成团"</td><td>私域只做咨询预约，成团/收款/签约回到有资质主体；群里不发个人收款码</td></tr>
+<tr><td class="num">4</td><td><strong>合同版本已换代</strong></td><td>《2026 年版团队旅游合同（示范文本）》，2026-03-31 起推行</td><td>立刻换新版；拍一条《我们的合同长这样》</td></tr>
+<tr><td class="num">5</td><td><strong>凌晨 2-5 点必须停车</strong></td><td>长途客运强制休息/接驳规定</td><td>不要为赶行程违规；"我们在服务区睡了 3 小时"是极好的内容</td></tr>
+</tbody></table></div>
+<h3 id="h30">老年团的特殊要求</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>要求</th><th>依据</th><th>内容化用法</th></tr></thead>
+<tbody>
+<tr><td>年龄</td><td>60 岁以上为老年旅游者</td><td>《旅行社老年旅游服务规范》LB/T 052-2016（<strong>推荐性行业标准</strong>）</td><td class="num">—</td></tr>
+<tr><td>健康告知</td><td>采集健康情况、紧急联系人，<strong>当面签字</strong></td><td>同上 5.2.3</td><td>拍"这张表我们逐项问"</td></tr>
+<tr><td>75 岁以上</td><td><strong>成年直系家属签字，宜由家属陪同</strong></td><td>同上</td><td>拍《75 岁以上参团，我们多做三件事》</td></tr>
+<tr><td>保险</td><td>旅行社责任险 + 意外险</td><td>《旅游法》</td><td>拍"一趟团三份保险，分别保什么"</td></tr>
+<tr><td>行程强度</td><td>每天车程/步行量须告知</td><td>《旅游法》第 32 条</td><td>拍"别人一天三个点，我们一天两个"</td></tr>
+</tbody></table></div>
+<p>⚠️ 注意：LB/T 052-2016 是<strong>推荐性行业标准，不能对外宣传成"国家强制规定"</strong>。</p>
+<h3 id="h31">发布前合规自查（每条视频打勾）</h3>
+<ul><li class="task">○ 没有"最/第一/唯一/保证/绝对/零风险/稳赚"</li><li class="task">○ 没有"股东/分红/返利/储值/充值/投资"</li><li class="task">○ 价格说清了含什么、不含什么</li><li class="task">○ 没有承诺"一定有位/必定成团"</li><li class="task">○ 资质表述准确（客运资质 ≠ 旅行社资质，不要混说）</li><li class="task">○ 老人画面已获同意，个人信息已打码</li><li class="task">○ 车牌、身份证、手机号已打码</li><li class="task">○ 涉及票价/里程，标注"以景区当日公示为准"</li></ul>
+<hr class="rule">
+<h2 id="h32"><span class="h2num">07</span>老带新与复购（合规版）</h2>
+<h3 id="h33">可以做</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>机制</th><th>设计</th><th>为什么合规</th></tr></thead>
+<tbody>
+<tr><td><strong>老客户推荐减免</strong></td><td>推荐 1 位新客，双方各减 100 元团费</td><td>一次性消费折扣，不是"拉人头返利"</td></tr>
+<tr><td><strong>二次参团折扣</strong></td><td>第二次参团 95 折，第三次 9 折</td><td>消费激励</td></tr>
+<tr><td><strong>生日/节日关怀</strong></td><td>生日当月参团送一份小礼物</td><td>服务，不是返利</td></tr>
+<tr><td><strong>"体验官"名额</strong></td><td>新线路首发，老客户优先报名、免费提意见</td><td>不收钱、不分红</td></tr>
+</tbody></table></div>
+<h3 id="h34">不能做</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>机制</th><th>风险</th></tr></thead>
+<tbody>
+<tr><td>推荐返现金（拉一人返 300）</td><td>接近"拉人头"，老年人参与易被认定为传销</td></tr>
+<tr><td>推荐满 10 人升级"合伙人"、享分成</td><td>明确的层级返利，踩线</td></tr>
+<tr><td>预付卡/储值卡</td><td>法释〔2025〕4 号 + 消保条例双重约束</td></tr>
+<tr><td>"介绍朋友来，你的团费全免"</td><td>变相返利，且容易引发纠纷</td></tr>
+</tbody></table></div>
+<h3 id="h35">回访 SOP（复购的起点）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>时点</th><th>动作</th><th>谁</th></tr></thead>
+<tbody>
+<tr><td>回程当天</td><td>群里发合影 + 一句"平安到家"</td><td>运营</td></tr>
+<tr><td>回程 3 天</td><td>私信问"身体怎么样、有没有不舒服"</td><td>运营</td></tr>
+<tr><td>回程 7 天</td><td>发一条下条线路的预告（不推销）</td><td>运营</td></tr>
+<tr><td>回程 30 天</td><td>发一条"老客户专属"的优惠</td><td>运营</td></tr>
+<tr><td>生日</td><td>发祝福</td><td>运营</td></tr>
+</tbody></table></div>
+<p><strong>回访的第一句话永远不要是"下次还来吗"，而是"身体怎么样"。</strong> 这一句决定了客户会不会再来。</p>
+<hr class="rule">
+<h2 id="h36"><span class="h2num">08</span>风险预判与应对</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>风险</th><th>概率</th><th>影响</th><th>应对</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td><strong>被认定"不合理低价游"</strong></td><td>中</td><td>高（罚款+停业）</td><td>不喊"最便宜"；价格写清含什么；保留成本核算凭证</td></tr>
+<tr><td class="num">2</td><td><strong>"股东/分红"话术被举报</strong></td><td>低</td><td>极高（刑事风险）</td><td>全号禁用；已发布的删除；改用"体验官"</td></tr>
+<tr><td class="num">3</td><td><strong>老人突发疾病/安全事故</strong></td><td>中</td><td>极高（一条视频毁号+赔偿）</td><td>急救箱、健康表、保险、每 2 小时巡查；建立应急预案并演练</td></tr>
+<tr><td class="num">4</td><td><strong>同行举报/黑粉攻击</strong></td><td>高</td><td>中</td><td>不删评、不对骂；准备一份"资质+保险+合同"的公开说明</td></tr>
+<tr><td class="num">5</td><td><strong>内容同质化，播放下滑</strong></td><td>高</td><td>中</td><td>每月引入 1 个新场景（检修/调度/服务区/司机家庭）</td></tr>
+<tr><td class="num">6</td><td><strong>李总表达状态不稳</strong></td><td>中</td><td>高</td><td>固定"关键词提词法"；不好就重拍，不硬发</td></tr>
+<tr><td class="num">7</td><td><strong>贵州淡季（11-3 月）流量与订单双降</strong></td><td>高</td><td>中</td><td>提前储备"南方避寒线""年货节""春节返乡包车"内容</td></tr>
+<tr><td class="num">8</td><td><strong>1-2 人团队撑不住周更</strong></td><td>高</td><td>高</td><td>一次拍 3 条；空镜一次拍够 1 个月；剪映模板化</td></tr>
+</tbody></table></div>
+<h3 id="h37">最坏情况预案</h3>
+<p><strong>如果出现安全事故/重大投诉，48 小时内必须做三件事：</strong></p>
+<ol><li><strong>停更</strong>，不发任何新内容（继续发会被认为"不当事"）</li><li><strong>发一条说明</strong>：事实、处置、联系方式，不辩解、不甩锅</li><li><strong>线下处理完毕后再复更</strong>，复更第一条讲"我们改了什么"</li></ol>
+<p><strong>这条预案现在就要写下来，贴在办公室。</strong> 出事的时候，人是慌的。</p>
+<hr class="rule">
+<h2 id="h38"><span class="h2num">09</span>这一章的三句话</h2>
+<ol><li><strong>流量在视频号，成交在私域，责任在主体。</strong></li><li><strong>钱只收一次、合同只签一份、人只走一个口。</strong></li><li><strong>所有"让你先交钱再赚钱"的玩法，都不要碰。</strong></li></ol></section>
+<section class="chapter" id="part06"><div class="chapter-label">PART 06</div><h1>90 天执行计划与指标</h1><blockquote class="quote"><p>设计原则：<strong>轻资产启动、以"人"为唯一北极星指标、每月砍一次方向。</strong></p><p>对李总这类有几十台车的老板，最贵的不是钱，是"拍了三个月没结果就不拍了"。所以每个阶段都必须有一个"看得见的结果"。</p></blockquote>
+<hr class="rule">
+<h2 id="h0"><span class="h2num">01</span>三个阶段的总览</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>阶段</th><th>时间</th><th>唯一目标</th><th>成功标准（达不到就停）</th></tr></thead>
+<tbody>
+<tr><td><strong>第一阶段</strong></td><td>第 1-4 周</td><td>把内容模型跑出来</td><td>至少 1 条转发 ≥ 50，加微 ≥ 30</td></tr>
+<tr><td><strong>第二阶段</strong></td><td>第 5-8 周</td><td>把转化链路跑通</td><td>至少 1 个团靠内容招满或接近满</td></tr>
+<tr><td><strong>第三阶段</strong></td><td>第 9-12 周</td><td>把成本压下来、复制放大</td><td>单个加微成本 ≤ 50 元，复购/转介绍 ≥ 30%</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h1">第一阶段（第 1-4 周）：冷启动 + 人设打桩</h2>
+<h3 id="h2">目标</h3>
+<p>不发散、不投流、不直播。只做三件事：<strong>定名、拍片、接人。</strong></p>
+<h3 id="h3">动作清单</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>周</th><th>动作</th><th>负责人</th><th>交付物</th></tr></thead>
+<tbody>
+<tr><td>0（启动周）</td><td>定名（三选一）、改简介、拍头像、做背景图</td><td>李总</td><td>主页装修完成</td></tr>
+<tr><td class="num">0</td><td>买领夹麦、补光灯、手机支架；清出车内第一排机位</td><td>编导</td><td>设备到位</td></tr>
+<tr><td class="num">0</td><td>整理《真实成本表》Excel</td><td>财务</td><td>A4 打印版</td></tr>
+<tr><td class="num">0</td><td>建第一个客户群（老客户 30-50 人）</td><td>运营</td><td>群满 50 人</td></tr>
+<tr><td class="num">1</td><td>拍第 1-3 条，发第 1 条（周一）</td><td>编导</td><td>3 条成片</td></tr>
+<tr><td class="num">1</td><td>建三个合集；置顶第 1 条</td><td>运营</td><td class="num">—</td></tr>
+<tr><td class="num">2</td><td>发第 4-6 条；第一次数据复盘</td><td>编导</td><td>看板第 1 版</td></tr>
+<tr><td class="num">2</td><td>找 5 个老客户各录 30 秒语音评价</td><td>李总</td><td>5 段素材</td></tr>
+<tr><td class="num">3</td><td>发第 7-9 条；定 3 条主推线路（价、含什么、发团日）</td><td>李总+产品</td><td>线路卡</td></tr>
+<tr><td class="num">3</td><td>做《上车点地图》图</td><td>运营</td><td>一张图</td></tr>
+<tr><td class="num">4</td><td>发第 10-12 条；第二次复盘；决定砍哪条线</td><td>全员</td><td>复盘结论</td></tr>
+</tbody></table></div>
+<h3 id="h4">第一阶段的三个"死线"</h3>
+<ol><li><strong>第 7 天必须发出第 1 条。</strong> 不管拍得好不好。完美主义是这个项目最大的敌人。</li><li><strong>第 21 天必须定下 3 条主推线路。</strong> 没有产品，所有流量都接不住。</li><li><strong>第 28 天必须做一次"砍方向"的决定</strong>：5 条内容线里，哪条数据最差，下个月停掉。</li></ol>
+<h3 id="h5">第一阶段指标</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>指标</th><th>保守</th><th>目标</th></tr></thead>
+<tbody>
+<tr><td>发布条数</td><td class="num">12</td><td class="num">12</td></tr>
+<tr><td>单条最高转发</td><td class="num">20</td><td class="num">50+</td></tr>
+<tr><td>单条最高播放</td><td class="num">5,000</td><td>2万+</td></tr>
+<tr><td>粉丝</td><td class="num">300</td><td class="num">800-1,500</td></tr>
+<tr><td>加微</td><td class="num">20</td><td class="num">30-50</td></tr>
+<tr><td>报名咨询</td><td class="num">10</td><td class="num">20-30</td></tr>
+</tbody></table></div>
+<p><strong>注意：粉丝数不是第一阶段的指标。</strong> 一个有 800 粉但加微 50 人的号，比 1 万粉加微 5 人的号值钱 10 倍。</p>
+<h3 id="h6">第一阶段预算</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项目</th><th>金额</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>领夹麦</td><td>100-200 元</td><td>必买</td></tr>
+<tr><td>补光灯</td><td>150-300 元</td><td>车内阴天用</td></tr>
+<tr><td>手机支架/稳定器</td><td>100-200 元</td><td>固定机位</td></tr>
+<tr><td>剪映会员</td><td>200 元/年</td><td>去水印、模板</td></tr>
+<tr><td>抖音企业号认证</td><td>600 元/年</td><td>挂电话+自动回复</td></tr>
+<tr><td><strong>合计</strong></td><td><strong>约 1,150-1,500 元</strong></td><td>几乎零成本</td></tr>
+</tbody></table></div>
+<p><strong>人力</strong>：李总每周 3 小时，编导 15 小时/周。如果编导是内部员工兼任，第一阶段总成本 &lt; 2,000 元。</p>
+<hr class="rule">
+<h2 id="h7">第二阶段（第 5-8 周）：转化 + 直播试水</h2>
+<h3 id="h8">目标</h3>
+<p>从"有人看"到"有人报名"。</p>
+<h3 id="h9">动作清单</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>周</th><th>动作</th><th>交付物</th></tr></thead>
+<tbody>
+<tr><td class="num">5</td><td>按第 03 章日历发第 13-15 条；开通抖音关键词自动回复</td><td>自动回复上线</td></tr>
+<tr><td class="num">5</td><td><strong>第一场直播</strong>：车场实景，60 分钟（见 04 章 7.3）</td><td>直播回放</td></tr>
+<tr><td class="num">6</td><td>直播回放剪 3-5 条短视频二次分发</td><td>3-5 条切片</td></tr>
+<tr><td class="num">6</td><td>私域分层：A（已问价）/B（已加微）/C（只看）</td><td>客户表</td></tr>
+<tr><td class="num">7</td><td><strong>第一次投流测试</strong>：选转发最高的 1 条，投 300 元</td><td>CPL 数据</td></tr>
+<tr><td class="num">7</td><td>老客户转介绍机制上线（见 05 章）</td><td>机制文档</td></tr>
+<tr><td class="num">8</td><td>第二场直播 + 第二次复盘</td><td>复盘结论</td></tr>
+</tbody></table></div>
+<h3 id="h10">第二阶段的关键判断</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>现象</th><th>说明</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td>播放涨、加微不涨</td><td>CTA 太弱 or 私信承接断了</td><td>改结尾话术，检查私信回复速度</td></tr>
+<tr><td>加微涨、报名不涨</td><td>没有明确产品/价格不透明</td><td>把 3 条主推线路做成图，主动发</td></tr>
+<tr><td>报名涨、成团不涨</td><td>发团日期/上车点/人数门槛有问题</td><td>缩短发团周期，做"满 20 人发车"的明确规则</td></tr>
+<tr><td>全都不涨</td><td>选题偏了 or 人设没立住</td><td>回去看第 1 条的转发，重拍一版</td></tr>
+</tbody></table></div>
+<h3 id="h11">第二阶段指标</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>指标</th><th>保守</th><th>目标</th></tr></thead>
+<tbody>
+<tr><td>累计发布</td><td>24 条</td><td>24 条</td></tr>
+<tr><td>粉丝</td><td class="num">1,500</td><td class="num">3,000-5,000</td></tr>
+<tr><td>加微</td><td class="num">80</td><td class="num">150-200</td></tr>
+<tr><td>报名咨询</td><td class="num">50</td><td class="num">80-120</td></tr>
+<tr><td><strong>成团</strong></td><td>1 个</td><td>2-3 个</td></tr>
+<tr><td>直播场均观看</td><td class="num">100</td><td class="num">300-500</td></tr>
+<tr><td>单条最高播放</td><td>3万</td><td>10万+</td></tr>
+</tbody></table></div>
+<h3 id="h12">第二阶段预算</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项目</th><th>金额/月</th></tr></thead>
+<tbody>
+<tr><td>投流测试（1-2 条）</td><td>500-1,000 元</td></tr>
+<tr><td>直播设备（补光/收音升级，可选）</td><td>0-800 元一次性</td></tr>
+<tr><td><strong>合计</strong></td><td><strong>500-1,800 元/月</strong></td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h13">第三阶段（第 9-12 周）：放大 + 复制</h2>
+<h3 id="h14">目标</h3>
+<p>找到"哪一类内容最赚钱"，然后把它变成流水线。</p>
+<h3 id="h15">动作清单</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>周</th><th>动作</th></tr></thead>
+<tbody>
+<tr><td class="num">9</td><td>内容结构定型：算账 30% / 车上 30% / 安全 20% / 路线 15% / B端 5%</td></tr>
+<tr><td class="num">9</td><td>建"素材银行"：所有空镜、客户评价、单据分类归档</td></tr>
+<tr><td class="num">10</td><td>投流放量：CPL ≤ 50 元的内容，月预算提到 2,000-3,000 元</td></tr>
+<tr><td class="num">10</td><td>启动"老带新"：老客户带 1 人减 X 元（见 05 章，注意合规）</td></tr>
+<tr><td class="num">11</td><td>第四场直播；尝试"发车现场直播"（早 6 点）</td></tr>
+<tr><td class="num">11</td><td>抖音同步提速：从每周 2 条到每周 3 条</td></tr>
+<tr><td class="num">12</td><td>季度复盘：定下一季度的 3 条主推线路和内容配比</td></tr>
+</tbody></table></div>
+<h3 id="h16">第三阶段指标</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>指标</th><th>保守</th><th>目标</th></tr></thead>
+<tbody>
+<tr><td>累计发布</td><td>36 条</td><td>36 条</td></tr>
+<tr><td>粉丝</td><td class="num">3,000</td><td class="num">6,000-10,000</td></tr>
+<tr><td>加微</td><td class="num">200</td><td class="num">400-600</td></tr>
+<tr><td>报名咨询</td><td class="num">120</td><td class="num">250-350</td></tr>
+<tr><td>成团</td><td>4 个</td><td>6-10 个</td></tr>
+<tr><td>累计参团人数</td><td>100 人</td><td>200-350 人</td></tr>
+<tr><td>内容带来的营收</td><td>5 万</td><td>15-30 万</td></tr>
+<tr><td>单个加微成本</td><td>100 元</td><td>≤ 50 元</td></tr>
+<tr><td>复购+转介绍占比</td><td class="num">15%</td><td class="num">≥ 30%</td></tr>
+</tbody></table></div>
+<h3 id="h17">第三阶段预算</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项目</th><th>金额/月</th></tr></thead>
+<tbody>
+<tr><td>投流</td><td>2,000-3,000 元</td></tr>
+<tr><td>编导（如外包）</td><td>4,000-6,000 元</td></tr>
+<tr><td><strong>合计</strong></td><td><strong>6,000-9,000 元/月</strong></td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h18"><span class="h2num">05</span>90 天总表</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>指标</th><th>30 天</th><th>60 天</th><th>90 天</th></tr></thead>
+<tbody>
+<tr><td>发布条数</td><td class="num">12</td><td class="num">24</td><td class="num">36</td></tr>
+<tr><td>视频号粉丝</td><td class="num">500</td><td class="num">2,000</td><td class="num">5,000</td></tr>
+<tr><td>抖音粉丝</td><td class="num">300</td><td class="num">1,200</td><td class="num">3,000</td></tr>
+<tr><td>累计加微</td><td class="num">30</td><td class="num">120</td><td class="num">350</td></tr>
+<tr><td>累计报名咨询</td><td class="num">20</td><td class="num">80</td><td class="num">250</td></tr>
+<tr><td>累计成团</td><td class="num">0-1</td><td class="num">2</td><td class="num">6</td></tr>
+<tr><td>累计参团人数</td><td class="num">0-30</td><td class="num">60</td><td class="num">200</td></tr>
+<tr><td>内容带来营收</td><td>0-3万</td><td>5-10万</td><td>15-30万</td></tr>
+<tr><td>月投入</td><td>1,500 元</td><td>1,500 元</td><td>6,000 元</td></tr>
+</tbody></table></div>
+<blockquote class="quote"><p>说明：以上是<strong>基于同类账号公开数据的合理区间</strong>，不是承诺。实际结果取决于发团能力、价格竞争力和李总本人的表达状态。</p></blockquote>
+<hr class="rule">
+<h2 id="h19"><span class="h2num">06</span>三个必须设的"熔断机制"</h2>
+<p>做 IP 最容易犯的错，是"投了钱没效果还硬撑"。提前设好停损线：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>熔断条件</th><th>触发后做什么</th></tr></thead>
+<tbody>
+<tr><td>第 8 周，加微 &lt; 50 人</td><td>停下来，重拍第 1 条（人设没立住），不要继续加量</td></tr>
+<tr><td>第 12 周，没有一个团靠内容招到人</td><td>内容方向错了，改成纯 B 端（包车/研学），C 端先放</td></tr>
+<tr><td>单个加微成本 &gt; 150 元，持续 2 周</td><td>停止投流，回到自然流量，先把内容改好</td></tr>
+</tbody></table></div>
+<p><strong>熔断不是失败，是省钱。</strong> 一个 90 天烧掉 5 万、什么都没跑出来的 IP，比一个 30 天就停下来的项目，损失大 10 倍。</p>
+<hr class="rule">
+<h2 id="h20"><span class="h2num">07</span>每周一次的 10 分钟复盘会（固定动作）</h2>
+<p><strong>只问四个问题：</strong></p>
+<ol><li>上周哪条转发最多？为什么？（不是"哪条播放最多"）</li><li>上周加了几个人？从哪条来的？</li><li>有没有人问"多少钱"但没加微？为什么？</li><li>下周三条拍什么？谁拍？什么时候拍？</li></ol>
+<p><strong>会议纪律</strong>：不超过 10 分钟，不做 PPT，不汇报播放量。</p></section>
+<section class="chapter" id="part07"><div class="chapter-label">PART 07</div><h1>附录：对标清单、数据来源与待核事项</h1><blockquote class="quote"><p>这份附录的作用：<strong>任何一个数字，你都能点回去看它从哪来。</strong></p><p>方案里凡是标了「待核」的，都在 D 节，请李总拍板后替换。</p></blockquote>
+<hr class="rule">
+<h2 id="h0"><span class="h2num">01</span>A. 对标样本清单（9 个「取结构」+ 4 个「只看不取」）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>代号</th><th>账号</th><th>平台</th><th>可核验量级</th><th>取哪一块</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>周导带队只收车费</td><td>视频号（湖北）</td><td>13 条样本：最高转发 377、点赞 418、评论 219、爱心 371</td><td>成本摊开的动作</td><td>客户提供的 TikHub 采集报告</td></tr>
+<tr><td>B</td><td>玩拍管家向山</td><td>抖音</td><td>近 30 万粉、近 140 万赞</td><td>老板亲自算账</td><td><a href="https://e.xzxw.com/xzrbpad/202604/09/content_353667.html" target="_blank" rel="noopener">新华日报（徐州）报道</a></td></tr>
+<tr><td>C</td><td>农村客运小飞机（万利军，37 岁）</td><td>抖音</td><td>约 42 万粉</td><td>固定场景反复拍</td><td><a href="https://www.sohu.com/a/966935169_121206832" target="_blank" rel="noopener">搜狐报道</a></td></tr>
+<tr><td>D</td><td>度假的阿智</td><td>抖音</td><td>播放上千万（媒体口径，单条数据未公开）</td><td>替观众问出不敢问的话</td><td><a href="http://mp.weixin.qq.com/s?__biz=Mzg5MDcyNTMzNg==&amp;mid=2247582793&amp;idx=1&amp;sn=71b5c386ff65517a19a0443934a02bc1" target="_blank" rel="noopener">案例拆解</a></td></tr>
+<tr><td>E</td><td>黄山查理</td><td>抖音</td><td>单场直播 31 万（平台案例）</td><td>老板 IP + 直播成交</td><td><a href="http://www.investorscn.com/2025/04/29/121119/" target="_blank" rel="noopener">中金在线/抖音生活服务案例</a></td></tr>
+<tr><td>F</td><td>老娄旅行（无锡青旅）</td><td>视频号</td><td>711 条原创、单场约 200 万</td><td>熬 + 可核验承诺</td><td><a href="https://wxrb.com/doc/2025/07/03/408634.shtml" target="_blank" rel="noopener">无锡日报</a></td></tr>
+<tr><td>G</td><td>徽子墨的旅途见闻</td><td>视频号+抖音</td><td>全平台百万粉，视频号几乎每条万赞</td><td>用可验证数字讲勇气</td><td><a href="https://m.cbndata.com/information/294030" target="_blank" rel="noopener">CBNData/AgeClub</a></td></tr>
+<tr><td>H</td><td>董哥修宝马</td><td>抖音</td><td>39.4 万粉，月更 1-2 条，70%-80% 到店客户来自抖音</td><td>反向裁判者姿态</td><td><a href="https://www.ncarzone.com/?news_23/2416.html" target="_blank" rel="noopener">汽车服务世界</a></td></tr>
+<tr><td>I</td><td>老徐包车（贵阳）</td><td>抖音</td><td>2.0 万粉</td><td>报价单即内容 / 搜索打法</td><td><a href="https://www.douyin.com/note/7503578349572099363" target="_blank" rel="noopener">抖音笔记</a></td></tr>
+<tr><td class="num">—</td><td>李福贵</td><td>抖音</td><td>千万粉，单条近 900 万赞</td><td>只看不取：素人善举不可设计</td><td><a href="http://hk.cns.hk/sh/2025/08-29/10473286.shtml" target="_blank" rel="noopener">中新社</a></td></tr>
+<tr><td class="num">—</td><td>徐州飞燕 / 湘西中巴女司机</td><td>抖音</td><td>38.6 万 / 67.8 万粉</td><td>只看不取：性别反差李总没有</td><td><a href="https://dy.feigua.cn/bloggeropen/929F779975C065DE" target="_blank" rel="noopener">飞瓜数据</a></td></tr>
+<tr><td class="num">—</td><td>丽江涛哥</td><td>抖音</td><td>全网近百万，单条最高 2300 万浏览</td><td>只看不取：目的地导游路线</td><td><a href="https://www.lijiang.cn/article/183639.html" target="_blank" rel="noopener">丽江日报</a></td></tr>
+<tr><td class="num">—</td><td>程昊天（浩盛紧固件）</td><td>抖音/视频号</td><td>5.7 万 / 8.1 万粉，3000+ 线索、300 万成交</td><td>只看不取：工业品逻辑不同</td><td><a href="https://finance.sina.cn/2026-03-26/detail-inhshtey6168973.d.html" target="_blank" rel="noopener">新浪财经</a></td></tr>
+</tbody></table></div>
+<h3 id="h1">A.1 关于"周导"这个样本，必须说清楚的三件事</h3>
+<ol><li><strong>它不是唯一的参照，也不是最好的参照。</strong> 9 个样本里，它的数据量级最小（13 条、最高 377 转发），但它是唯一一个把"成本"当内容的同赛道样本，所以有价值。</li><li><strong>它的模型没有可复制的成功先例。</strong> 我们没查到第二个靠"只收车费"跑出稳定爆款的账号。</li><li><strong>它的部分玩法有合规风险。</strong> "精神股东、留编号、每月股东专线"接近"会员卡游/投资项目游"的外观，本方案不采用。</li></ol>
+<hr class="rule">
+<h2 id="h2"><span class="h2num">02</span>B. 关键数据与规则来源</h2>
+<h3 id="h3">B.1 平台机制</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>结论</th><th>依据</th></tr></thead>
+<tbody>
+<tr><td>视频号权重：转发 &gt; 评论 &gt; 点赞；平台越来越偏中长视频</td><td><a href="http://mp.weixin.qq.com/s?__biz=MzI1MDIwNjcyOQ==&amp;mid=2650634623&amp;idx=1&amp;sn=7a36ad02c7842ac14140ca1b0d5bc9ca" target="_blank" rel="noopener">2026 视频号算法变化</a></td></tr>
+<tr><td>视频号核心是"社交驱动 + 内容深度 + 私域飞轮"；转发触达约 50% 直接好友</td><td><a href="https://mp.weixin.qq.com/s?__biz=MzYzOTcwNjAzNQ==&amp;mid=2247484356&amp;idx=2&amp;sn=98f36d5d29ae3e2d5f1402e38988c2d4" target="_blank" rel="noopener">2026 视频号流量底层逻辑</a></td></tr>
+<tr><td>银发客群在视频号转化效率是抖音的 2-3 倍（行业访谈口径）</td><td><a href="https://m.thepaper.cn/newsDetail_forward_31520870" target="_blank" rel="noopener">澎湃·知识矩阵访谈</a></td></tr>
+<tr><td>抖音酒旅团购核销率 &lt;50%，商家自运营 &lt;30%，携程约 90%</td><td><a href="https://www.36kr.com/p/3710885092029192" target="_blank" rel="noopener">36氪</a>、<a href="https://www.huxiu.com/article/4839534.html" target="_blank" rel="noopener">虎嗅</a></td></tr>
+<tr><td>抖音旅游度假类目需定向邀约 + 报白，境内社保证金 10 万</td><td><a href="https://developer.open-douyin.com/docs/resource/zh-CN/thirdparty/SA/POI/group-purchase-review-guidelines" target="_blank" rel="noopener">抖音开放平台审核规则</a></td></tr>
+<tr><td>抖音处置违规低价游：2025 年 1.4 万个直播间；2026 Q1 封禁 444 个达人团购权限</td><td><a href="https://eu.36kr.com/zh/p/3834091796014978" target="_blank" rel="noopener">36氪/旅界</a></td></tr>
+<tr><td>某平台服务银发游客超 200 万，80% 订单在私域完成（单一平台口径）</td><td><a href="https://k.sina.com.cn/article_5787187353_158f1789902001rgn4.html" target="_blank" rel="noopener">羊城派报道</a></td></tr>
+</tbody></table></div>
+<h3 id="h4">B.2 贵州与银发市场</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>数据</th><th>口径</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>2025 年前三季度接待游客 6.24 亿人次、旅游总花费 7632.71 亿元，同比 +8.8%、+11.0%</td><td>贵州省文旅厅</td><td><a href="https://www.guizhou.gov.cn/ztzl/lycyh/zxdt/202510/t20251029_88879314.html" target="_blank" rel="noopener">贵州省政府</a></td></tr>
+<tr><td>2025 年贵州旅居 15 天以上人群 <strong>238 万人次</strong></td><td>人民日报海外版</td><td><a href="http://paper.people.com.cn/rmrbhwb/pc/content/202608/28/content_30177732.html" target="_blank" rel="noopener">人民日报海外版</a></td></tr>
+<tr><td>花果园旅游大巴集散地旺季单日发车突破 100 辆</td><td>贵阳日报</td><td><a href="https://www.gywb.cn/pages/web/2025/04/28/149049b89cdd4311b518bdfcaf4799d5.html" target="_blank" rel="noopener">贵阳日报</a></td></tr>
+<tr><td>2025 年全国银发国内出游 10.05 亿人次、收入 1.14 万亿元</td><td>中国旅游研究院</td><td><a href="http://news.e23.cn/jnnews/2026-08-22/2026082200016.html" target="_blank" rel="noopener">济南日报转述</a></td></tr>
+<tr><td>60 岁以上老人超 60% 选择 200 元以下低价团</td><td>《中国国内旅游发展年度报告（2023—2024）》</td><td>转引自 AgeClub 报道</td></tr>
+</tbody></table></div>
+<h3 id="h5">B.3 景区与线路（口播用，必须标"以景区当日公示为准"）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>目的地</th><th>距贵阳</th><th>车程</th><th>门票（OTA 口径，2026）</th></tr></thead>
+<tbody>
+<tr><td>黄果树</td><td>约 130 km</td><td>约 1.5-2 h</td><td>门票 160（旺季）+ 观光车 50</td></tr>
+<tr><td>荔波小七孔</td><td>约 300 km</td><td>约 3.5-4 h</td><td>门票 120 + 观光车 40</td></tr>
+<tr><td>西江千户苗寨</td><td>约 200 km</td><td>约 2.5-3 h</td><td>门票 65 + 观光车 20</td></tr>
+<tr><td>梵净山（江口东门）</td><td>约 300 km</td><td>约 4 h</td><td>门票 100 + 观光车 48 + 索道往返 140</td></tr>
+</tbody></table></div>
+<p>⚠️ 上述票价为 OTA/攻略口径，<strong>非景区官网公示价</strong>，且淡旺季不同（黄果树淡季 150）。口播涉及价格必须加"以景区当日公示为准"。</p>
+<hr class="rule">
+<h2 id="h6"><span class="h2num">03</span>C. 法规条文清单（合规章节的依据）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>事项</th><th>条文/文件</th><th>链接</th></tr></thead>
+<tbody>
+<tr><td>非法集资三要件；会员卡游、预付款游</td><td>《防范和处置非法集资条例》第二条</td><td><a href="https://www.hebswjrb.gov.cn/content/1085/114.html" target="_blank" rel="noopener">全文</a></td></tr>
+<tr><td>预付式消费 7 日退款、霸王条款无效、举证倒置</td><td>法释〔2025〕4 号（2025-05-01 施行）第一、九、十四、二十三、二十五条；第一条明确含"旅游"</td><td><a href="https://www.gov.cn/yaowen/liebiao/202503/content_7020334.htm" target="_blank" rel="noopener">中国政府网</a></td></tr>
+<tr><td>预付款须书面合同</td><td>《消费者权益保护法实施条例》第二十二条</td><td class="num">—</td></tr>
+<tr><td>包价旅游定义（两项以上服务 + 总价）</td><td>《旅游法》第一百一十一条第（三）项</td><td><a href="http://www.npc.gov.cn/zgrdw/huiyi/lfzt/lyflfzt/2013-04/26/content_1793537_2.htm" target="_blank" rel="noopener">中国人大网</a></td></tr>
+<tr><td>无证经营旅行社业务罚则</td><td>《旅游法》第九十五条</td><td>同上</td></tr>
+<tr><td>不合理低价游、购物回扣罚则（3-30 万）</td><td>《旅游法》第三十五、九十八条</td><td>同上</td></tr>
+<tr><td>包车单运次不超 15 日、线路一端在车籍地、包车牌</td><td>《道路旅客运输及客运站管理规定》第五十七、九十九条</td><td><a href="https://www.gov.cn/gongbao/2024/issue_11166/202402/content_6931878.html" target="_blank" rel="noopener">国务院公报</a></td></tr>
+<tr><td>凌晨 2-5 时停驶 / 接驳</td><td>同上第四十四条</td><td>同上</td></tr>
+<tr><td>广告绝对化用语</td><td>《广告法》第九条第（三）项 + 市场监管总局《广告绝对化用语执法指南》（2023）</td><td class="num">—</td></tr>
+<tr><td>老年旅游服务（60 岁以上、75 岁以上家属签字）</td><td>《旅行社老年旅游服务规范》LB/T 052-2016（<strong>推荐性</strong>）</td><td><a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_58955.html" target="_blank" rel="noopener">北京市政府</a></td></tr>
+<tr><td>2026 年版团队旅游合同（2026-03-31 起推行）</td><td>文旅部、市场监管总局</td><td><a href="https://www.mct.gov.cn/gtb/index.jsp?url=https%3A%2F%2Fwww.mct.gov.cn%2Fwhzx%2Fwhyw%2F202601%2Ft20260119_964187.htm" target="_blank" rel="noopener">文旅部</a></td></tr>
+<tr><td>非法网络招徕专项整治（线上引流、私域获客、线下成团）</td><td>文旅部 2026-04 发布会</td><td><a href="https://www.ctnews.com.cn/jujiao/content/2026-04/27/content_186533.html" target="_blank" rel="noopener">中国旅游报</a></td></tr>
+<tr><td>电子合同推广并接入全国旅游监管服务平台</td><td>文旅部 2025-03 通知</td><td><a href="https://hhcredit.heihe.gov.cn/m_316/8590.html" target="_blank" rel="noopener">转载</a></td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h7"><span class="h2num">04</span>D. 待核事项清单（请李总逐条拍板）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>待核内容</th><th>出现在</th><th>影响</th><th>谁来填</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>车队实际台数、主力车型与座位数</td><td>脚本 1/4/7、简介</td><td>数字说错会被评论区抓</td><td>李总</td></tr>
+<tr><td class="num">2</td><td>贵阳—荔波等线路的真实成本（油/过路/司机/车损/空驶）</td><td>脚本 1/4</td><td>成本表是核心道具</td><td>财务</td></tr>
+<tr><td class="num">3</td><td>在售线路、天数、发团日、价格与包含项</td><td>全案</td><td>没有产品，流量接不住</td><td>李总/产品</td></tr>
+<tr><td class="num">4</td><td>各城市上车点与集合时间</td><td>脚本 8</td><td>地域内容是流量入口</td><td>调度</td></tr>
+<tr><td class="num">5</td><td>司机准入制度（几道关、具体标准）</td><td>脚本 9</td><td>承诺必须真实</td><td>安全员</td></tr>
+<tr><td class="num">6</td><td>急救箱实际清单</td><td>脚本 10</td><td>同上</td><td>安全员</td></tr>
+<tr><td class="num">7</td><td>长线座位政策（是否真的只卖 36 位）</td><td>脚本 7</td><td>这是差异化卖点，必须属实</td><td>李总</td></tr>
+<tr><td class="num">8</td><td>公司成立年限、李总从业年限</td><td>人设故事</td><td><strong>没写死，留空给李总填</strong></td><td>李总</td></tr>
+<tr><td class="num">9</td><td>16 天以上长线的合规拆段方案</td><td>合规 6.1</td><td>单运次不得超 15 日</td><td>计调/法务</td></tr>
+<tr><td class="num">10</td><td>合同主体（客运 vs 旅行社）与发票口径</td><td>合规 6.1、05 三</td><td>混用即超范围</td><td>法务/财务</td></tr>
+</tbody></table></div>
+<hr class="rule">
+<h2 id="h8"><span class="h2num">05</span>E. 本方案的边界</h2>
+<ol><li><strong>对标账号只作结构性参考。</strong> 所有命名、定位、脚本、机制均为针对本项目重新设计，未复制任何账号的名称、话术、案例与经营数据。</li><li><strong>文中引用的平台规则、费率、法规条文均来自公开来源</strong>，但平台规则变化快，<strong>签约与投放前请以平台后台和正式文件为准</strong>。</li><li><strong>未核实的信息一律标注「待核」</strong>，不做估算、不编造。</li><li><strong>本方案不构成法律意见。</strong> 涉及合同、预付、广告用语的最终口径，请由公司法务或外部律师复核。</li><li><strong>转化率与业绩目标为合理区间，不是承诺。</strong> 实际结果取决于发团能力、价格竞争力与李总本人的表达状态。</li></ol>
+<hr class="rule">
+<h2 id="h9"><span class="h2num">06</span>F. 一句话收尾</h2>
+<blockquote class="quote"><p>这个号能做成，不靠"更便宜"，靠<strong>"敢让人算账"</strong>。</p><p>几十台车是入场券，敢把成本摊在桌上，才是护城河。</p></blockquote></section></main>
+</div>
+<footer>
+  <b>关于本方案</b>
+  对标账号仅作结构性参考，所有定位、命名、脚本、机制均为针对本项目重新设计，不复制任何账号的名称、话术、案例与数据。<br>
+  文中引用的平台规则、法规条文与行业数据均标注来源；未核实的信息已标注「待核」，请在实际拍摄前替换为真实数据。<br>
+  本方案不构成法律意见，涉及合同、预付、广告用语的最终口径，请由公司法务或外部律师复核。
+</footer>
+</body>
+</html>
