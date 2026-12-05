@@ -139,6 +139,9 @@ td.num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-
 /* callout: 用 blockquote 里带 emoji/符号的自动变化略过，保持简洁 */
 
 /* ---------- footer ---------- */
+/* 打印专用目录页：屏幕上隐藏 */
+.toc-page{display:none}
+
 footer{
   background:#0b1220;color:rgba(255,255,255,.45);padding:44px 8vw;font-size:12.5px;line-height:2;
 }
@@ -159,11 +162,39 @@ footer b{color:#fff;font-weight:600;display:block;margin-bottom:8px;font-size:13
   .cover .meta{gap:22px}
 }
 @media print{
+  @page{size:A4;margin:13mm 12mm}
+  body{background:#fff;font-size:10.4pt;line-height:1.72;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   nav.toc{display:none}
-  .wrap{display:block;max-width:none}
-  .cover{min-height:auto;padding:40px}
-  h2{page-break-after:avoid}
-  .table-wrap,blockquote{page-break-inside:avoid}
+  .wrap{display:block;max-width:none;padding:0}
+  main{padding:0}
+  .cover{min-height:262mm;padding:26mm 12mm;page-break-after:always;justify-content:center}
+  .toc-page{display:block;page-break-after:always}
+  .toc-page h4{font-size:13pt;margin:0 0 8pt;color:#111}
+  .toc-page .trow{display:flex;align-items:baseline;gap:6pt;font-size:9.6pt;padding:3.2pt 0;border-bottom:1px dotted #d8d4cc}
+  .toc-page .trow .tt{white-space:nowrap}
+  .toc-page .trow .td{flex:1;border-bottom:1px dotted #ccc;transform:translateY(-3px)}
+  .toc-page .tpart{font-weight:700;font-size:10.4pt;margin-top:9pt;color:#7c2d12}
+  .cover h1{font-size:28pt}
+  .cover .sub{font-size:11pt}
+  h1{font-size:17pt;margin:0 0 10pt}
+  h2{font-size:13.5pt;margin:16pt 0 8pt;page-break-after:avoid}
+  h3{font-size:11.2pt;margin:12pt 0 6pt;page-break-after:avoid}
+  h4{font-size:10.4pt;page-break-after:avoid}
+  p{max-width:none;margin-bottom:6pt}
+  ul,ol{margin:6pt 0 8pt}
+  li{margin:2pt 0}
+  .chapter{page-break-before:always}
+  .chapter:first-of-type{page-break-before:avoid}
+  .table-wrap{page-break-inside:auto;box-shadow:none;margin:8pt 0}
+  table{font-size:8.3pt}
+  thead th{font-size:8pt;padding:4pt 5pt;white-space:normal}
+  tbody td{padding:3.5pt 5pt;line-height:1.5}
+  tr{page-break-inside:avoid}
+  blockquote.quote{padding:8pt 12pt;margin:8pt 0;page-break-inside:avoid}
+  pre.code{font-size:8pt;padding:8pt 10pt}
+  hr.rule{margin:14pt 0}
+  a{color:var(--accent2);text-decoration:none;border-bottom:none}
+  footer{page-break-before:always;background:#fff;color:#444;padding:0}
 }
 </style>
 </head>
@@ -175,20 +206,21 @@ footer b{color:#fff;font-weight:600;display:block;margin-bottom:8px;font-size:13
   <p class="sub">
     一个 37 岁、有几十台自营大巴、客运与旅行社双资质的贵阳人，
     如何在不打价格战、不碰合规红线的前提下，
-    用视频号把「跑不掉」变成一门可持续的生意。
+    用短视频把「跑不掉」变成一门可持续的生意。
   </p>
   <div class="tags">
-    <span>视频号主战场</span><span>12 周内容日历</span><span>12 条完整口播</span>
-    <span>50 条选题库</span><span>多对标综合</span><span>合规风控</span>
+    <span>抖音爆款结构</span><span>12 条口播</span><span>50 条选题</span>
+    <span>12 周日历</span><span>双平台 SOP</span><span>合规风控</span>
   </div>
   <div class="meta">
     <div>对象<b>李总 · 贵阳 · 37 岁</b></div>
     <div>资产<b>几十台自营大巴 · 双资质</b></div>
     <div>版本<b>v1.0</b></div>
-    <div>生成<b>2026.12.04</b></div>
+    <div>生成<b>2026.12.05</b></div>
   </div>
 </header>
 
+<section class="toc-page"><h4>目　录</h4><div class="trow tpart"><span class="tt">01 · 主案：定位与内容战略</span><span class="td"></span></div><div class="trow"><span class="tt">执行摘要</span><span class="td"></span></div><div class="trow"><span class="tt">对标综合：九个真样本，各取一块，拼一个别人没有的东西</span><span class="td"></span></div><div class="trow"><span class="tt">IP 定位</span><span class="td"></span></div><div class="trow"><span class="tt">内容战略：一个母题，五条线</span><span class="td"></span></div><div class="trow"><span class="tt">选题库（50条）</span><span class="td"></span></div><div class="trow"><span class="tt">首批 12 条的发布顺序</span><span class="td"></span></div><div class="trow"><span class="tt">口播语言配方（李总专属）</span><span class="td"></span></div><div class="trow"><span class="tt">视觉与剪辑规范</span><span class="td"></span></div><div class="trow"><span class="tt">合规红线（这一章比流量更重要）</span><span class="td"></span></div><div class="trow"><span class="tt">下一步（本方案的落地入口）</span><span class="td"></span></div><div class="trow tpart"><span class="tt">02 · 首批 12 条口播脚本</span><span class="td"></span></div><div class="trow"><span class="tt">六段式母版（背下来，所有选题往里套）</span><span class="td"></span></div><div class="trow"><span class="tt">钩子公式库（每条从这三类里选一个）</span><span class="td"></span></div><div class="trow"><span class="tt">收口公式（三种，轮着用）</span><span class="td"></span></div><div class="trow"><span class="tt">节奏铁律（剪辑时逐条对）</span><span class="td"></span></div><div class="trow"><span class="tt">事实校准表（拍摄前必须先填）</span><span class="td"></span></div><div class="trow"><span class="tt">第 1 条｜几十台大巴，我为什么不敢说最便宜</span><span class="td"></span></div><div class="trow"><span class="tt">第 2 条｜坐我们车的老人，我最怕三件事</span><span class="td"></span></div><div class="trow"><span class="tt">第 3 条｜早上五点二十，我在贵阳北站接了三十二位老人</span><span class="td"></span></div><div class="trow"><span class="tt">第 4 条｜跑一趟荔波，我把票据摊桌上了</span><span class="td"></span></div><div class="trow"><span class="tt">第 5 条｜替爸妈报团，先问这五句</span><span class="td"></span></div><div class="trow"><span class="tt">第 6 条｜999 块的贵州团，钱从哪儿赚回来</span><span class="td"></span></div><div class="trow"><span class="tt">第 7 条｜49 座的车，我只卖 36 个位</span><span class="td"></span></div><div class="trow"><span class="tt">第 8 条｜铜仁的、毕节的、遵义的，能不能上车</span><span class="td"></span></div><div class="trow"><span class="tt">第 9 条｜我们的司机，一年要刷掉几个人</span><span class="td"></span></div><div class="trow"><span class="tt">第 10 条｜车上那个红箱子，今天打开给你看</span><span class="td"></span></div><div class="trow"><span class="tt">第 11 条｜贵州几月来最好？有一个月我劝你别来</span><span class="td"></span></div><div class="trow"><span class="tt">第 12 条｜公司包车，为什么别找中介</span><span class="td"></span></div><div class="trow"><span class="tt">这 12 条怎么排（每条只干一件事）</span><span class="td"></span></div><div class="trow"><span class="tt">拍摄执行清单</span><span class="td"></span></div><div class="trow"><span class="tt">十个最容易翻车的点</span><span class="td"></span></div><div class="trow tpart"><span class="tt">03 · 12 周内容日历与拍摄排产</span><span class="td"></span></div><div class="trow"><span class="tt">12 周主线设计</span><span class="td"></span></div><div class="trow"><span class="tt">12 周日历（36 条）</span><span class="td"></span></div><div class="trow"><span class="tt">拍摄排产（每周半天，拍 3 条）</span><span class="td"></span></div><div class="trow"><span class="tt">发布时间与频率</span><span class="td"></span></div><div class="trow"><span class="tt">第 1-4 周的额外动作（除发视频外）</span><span class="td"></span></div><div class="trow"><span class="tt">每月复盘模板（每月最后一个周五填）</span><span class="td"></span></div><div class="trow tpart"><span class="tt">04 · 视频号 + 抖音 双平台运营 SOP</span><span class="td"></span></div><div class="trow"><span class="tt">两个平台不是&quot;发两遍&quot;，是&quot;干两件事&quot;</span><span class="td"></span></div><div class="trow"><span class="tt">账号装修（第 1 周必须做完）</span><span class="td"></span></div><div class="trow"><span class="tt">发布 SOP（每条视频照做）</span><span class="td"></span></div><div class="trow"><span class="tt">评论区运营（这是转化的主战场）</span><span class="td"></span></div><div class="trow"><span class="tt">搜索流量（被严重低估的一块）</span><span class="td"></span></div><div class="trow"><span class="tt">投流（第二阶段再开，别一上来就烧钱）</span><span class="td"></span></div><div class="trow"><span class="tt">直播（第 2 个月起，每月 2 场）</span><span class="td"></span></div><div class="trow"><span class="tt">数据看板（每周一填，5 分钟）</span><span class="td"></span></div><div class="trow"><span class="tt">团队分工（1-2 人怎么转）</span><span class="td"></span></div><div class="trow tpart"><span class="tt">05 · 私域承接 · 变现 · 合规</span><span class="td"></span></div><div class="trow"><span class="tt">转化漏斗（每一层都要有人管）</span><span class="td"></span></div><div class="trow"><span class="tt">私域承接：企微 + 社群</span><span class="td"></span></div><div class="trow"><span class="tt">报名与收款（把&quot;最后一公里&quot;做顺）</span><span class="td"></span></div><div class="trow"><span class="tt">平台成交还是私域成交？（这是一道算得清的题）</span><span class="td"></span></div><div class="trow"><span class="tt">三阶变现设计（不把鸡蛋放一个篮子）</span><span class="td"></span></div><div class="trow"><span class="tt">合规风控（这一章比流量重要十倍）</span><span class="td"></span></div><div class="trow"><span class="tt">老带新与复购（合规版）</span><span class="td"></span></div><div class="trow"><span class="tt">风险预判与应对</span><span class="td"></span></div><div class="trow"><span class="tt">这一章的三句话</span><span class="td"></span></div><div class="trow tpart"><span class="tt">06 · 90 天执行计划与指标</span><span class="td"></span></div><div class="trow"><span class="tt">三个阶段的总览</span><span class="td"></span></div><div class="trow"><span class="tt">第一阶段（第 1-4 周）：冷启动 + 人设打桩</span><span class="td"></span></div><div class="trow"><span class="tt">第二阶段（第 5-8 周）：转化 + 直播试水</span><span class="td"></span></div><div class="trow"><span class="tt">第三阶段（第 9-12 周）：放大 + 复制</span><span class="td"></span></div><div class="trow"><span class="tt">90 天总表</span><span class="td"></span></div><div class="trow"><span class="tt">三个必须设的&quot;熔断机制&quot;</span><span class="td"></span></div><div class="trow"><span class="tt">每周一次的 10 分钟复盘会（固定动作）</span><span class="td"></span></div><div class="trow tpart"><span class="tt">07 · 附录：对标清单、数据来源与待核事项</span><span class="td"></span></div><div class="trow"><span class="tt">A. 对标样本清单（9 个「取结构」+ 4 个「只看不取」）</span><span class="td"></span></div><div class="trow"><span class="tt">B. 关键数据与规则来源</span><span class="td"></span></div><div class="trow"><span class="tt">C. 法规条文清单（合规章节的依据）</span><span class="td"></span></div><div class="trow"><span class="tt">D. 待核事项清单（请李总逐条拍板）</span><span class="td"></span></div><div class="trow"><span class="tt">E. 本方案的边界</span><span class="td"></span></div><div class="trow"><span class="tt">F. 一句话收尾</span><span class="td"></span></div></section>
 <div class="wrap">
 <nav class="toc"><div class="t">目录</div><a class="grp" href="#part01">01 · 主案：定位与内容战略</a><a class="lv3" href="#h0">执行摘要</a><a class="lv3" href="#h1">对标综合：九个真样本，各取一块，拼一个别人没有的东西</a><a class="lv3" href="#h8">IP 定位</a><a class="lv3" href="#h15">内容战略：一个母题，五条线</a><a class="lv3" href="#h19">选题库（50条）</a><a class="lv3" href="#h25">首批 12 条的发布顺序</a><a class="lv3" href="#h26">口播语言配方（李总专属）</a><a class="lv3" href="#h31">视觉与剪辑规范</a><a class="lv3" href="#h35">合规红线（这一章比流量更重要）</a><a class="lv3" href="#h41">下一步（本方案的落地入口）</a><a class="grp" href="#part02">02 · 首批 12 条口播脚本</a><a class="lv3" href="#h0">六段式母版（背下来，所有选题往里套）</a><a class="lv3" href="#h1">钩子公式库（每条从这三类里选一个）</a><a class="lv3" href="#h2">收口公式（三种，轮着用）</a><a class="lv3" href="#h3">节奏铁律（剪辑时逐条对）</a><a class="lv3" href="#h4">事实校准表（拍摄前必须先填）</a><a class="lv3" href="#h5">第 1 条｜几十台大巴，我为什么不敢说最便宜</a><a class="lv3" href="#h9">第 2 条｜坐我们车的老人，我最怕三件事</a><a class="lv3" href="#h13">第 3 条｜早上五点二十，我在贵阳北站接了三十二位老人</a><a class="lv3" href="#h16">第 4 条｜跑一趟荔波，我把票据摊桌上了</a><a class="lv3" href="#h19">第 5 条｜替爸妈报团，先问这五句</a><a class="lv3" href="#h22">第 6 条｜999 块的贵州团，钱从哪儿赚回来</a><a class="lv3" href="#h25">第 7 条｜49 座的车，我只卖 36 个位</a><a class="lv3" href="#h28">第 8 条｜铜仁的、毕节的、遵义的，能不能上车</a><a class="lv3" href="#h31">第 9 条｜我们的司机，一年要刷掉几个人</a><a class="lv3" href="#h34">第 10 条｜车上那个红箱子，今天打开给你看</a><a class="lv3" href="#h37">第 11 条｜贵州几月来最好？有一个月我劝你别来</a><a class="lv3" href="#h40">第 12 条｜公司包车，为什么别找中介</a><a class="lv3" href="#h43">这 12 条怎么排（每条只干一件事）</a><a class="lv3" href="#h44">拍摄执行清单</a><a class="lv3" href="#h45">十个最容易翻车的点</a><a class="grp" href="#part03">03 · 12 周内容日历与拍摄排产</a><a class="lv3" href="#h0">12 周主线设计</a><a class="lv3" href="#h1">12 周日历（36 条）</a><a class="lv3" href="#h14">拍摄排产（每周半天，拍 3 条）</a><a class="lv3" href="#h18">发布时间与频率</a><a class="lv3" href="#h22">第 1-4 周的额外动作（除发视频外）</a><a class="lv3" href="#h23">每月复盘模板（每月最后一个周五填）</a><a class="grp" href="#part04">04 · 视频号 + 抖音 双平台运营 SOP</a><a class="lv3" href="#h0">两个平台不是&quot;发两遍&quot;，是&quot;干两件事&quot;</a><a class="lv3" href="#h1">账号装修（第 1 周必须做完）</a><a class="lv3" href="#h5">发布 SOP（每条视频照做）</a><a class="lv3" href="#h11">评论区运营（这是转化的主战场）</a><a class="lv3" href="#h16">搜索流量（被严重低估的一块）</a><a class="lv3" href="#h20">投流（第二阶段再开，别一上来就烧钱）</a><a class="lv3" href="#h24">直播（第 2 个月起，每月 2 场）</a><a class="lv3" href="#h29">数据看板（每周一填，5 分钟）</a><a class="lv3" href="#h30">团队分工（1-2 人怎么转）</a><a class="grp" href="#part05">05 · 私域承接 · 变现 · 合规</a><a class="lv3" href="#h0">转化漏斗（每一层都要有人管）</a><a class="lv3" href="#h3">私域承接：企微 + 社群</a><a class="lv3" href="#h11">报名与收款（把&quot;最后一公里&quot;做顺）</a><a class="lv3" href="#h16">平台成交还是私域成交？（这是一道算得清的题）</a><a class="lv3" href="#h22">三阶变现设计（不把鸡蛋放一个篮子）</a><a class="lv3" href="#h27">合规风控（这一章比流量重要十倍）</a><a class="lv3" href="#h32">老带新与复购（合规版）</a><a class="lv3" href="#h36">风险预判与应对</a><a class="lv3" href="#h38">这一章的三句话</a><a class="grp" href="#part06">06 · 90 天执行计划与指标</a><a class="lv3" href="#h0">三个阶段的总览</a><a class="lv3" href="#h1">第一阶段（第 1-4 周）：冷启动 + 人设打桩</a><a class="lv3" href="#h7">第二阶段（第 5-8 周）：转化 + 直播试水</a><a class="lv3" href="#h13">第三阶段（第 9-12 周）：放大 + 复制</a><a class="lv3" href="#h18">90 天总表</a><a class="lv3" href="#h19">三个必须设的&quot;熔断机制&quot;</a><a class="lv3" href="#h20">每周一次的 10 分钟复盘会（固定动作）</a><a class="grp" href="#part07">07 · 附录：对标清单、数据来源与待核事项</a><a class="lv3" href="#h0">A. 对标样本清单（9 个「取结构」+ 4 个「只看不取」）</a><a class="lv3" href="#h2">B. 关键数据与规则来源</a><a class="lv3" href="#h6">C. 法规条文清单（合规章节的依据）</a><a class="lv3" href="#h7">D. 待核事项清单（请李总逐条拍板）</a><a class="lv3" href="#h8">E. 本方案的边界</a><a class="lv3" href="#h9">F. 一句话收尾</a></nav>
 <main><section class="chapter" id="part01"><div class="chapter-label">PART 01</div><h1>主案：定位与内容战略</h1><blockquote class="quote"><p>对象：李总，37 岁，贵阳，自有客运公司（道路旅客运输资质）+ 自有旅行社资质，几十台自营大巴</p><p>参照：9 个跨平台、跨行业的可核验样本（含视频号「周导带队只收车费」13 条样本数据）</p><p>目标：12 周内跑通「内容 → 加微 → 报名 → 成团」的完整闭环</p></blockquote>
